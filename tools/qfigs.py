@@ -1,0 +1,368 @@
+"""Service figures (sfig) for the BasedNode redesign.
+
+Each composer receives the text elements of the figure it replaces and returns a
+new <svg>. The text layer is preserved verbatim (same data-i18n keys, same
+strings), only the drawing underneath changes: the UI mock becomes a physics
+diagram in the same thin-stroke language as the rest of the site.
+"""
+import math
+import re
+
+from qmotifs import (P, C, B, T, T2, T3, LINE, SURF, BG, WHITE, SW, SW2,
+                     node, ring, line, path, rect, arrow, wave, packet, barrier,
+                     levels, lattice, honeycomb, fringes, curve, well, orbital,
+                     chain, retext, svg, panel, f)
+
+
+class Texts:
+    """Retained text elements, addressable by i18n key or by document order."""
+
+    def __init__(self, tags):
+        self.tags = tags
+        self.keys = {}
+        for i, tag in enumerate(tags):
+            m = re.search(r'data-i18n="([^"]+)"', tag)
+            if m:
+                self.keys[m.group(1)] = i
+
+    def k(self, key, **kw):
+        return retext(self.tags[self.keys[key]], **kw)
+
+    def i(self, idx, **kw):
+        return retext(self.tags[idx], **kw)
+
+    def u(self, n, **kw):
+        """The n-th text without an i18n key, in document order."""
+        unkeyed = [t for t in self.tags if "data-i18n=" not in t.split(">", 1)[0]]
+        return retext(unkeyed[n], **kw)
+
+
+def _hdr(t, key, x, y, **kw):
+    return t.k(key, x=x, y=y, **kw)
+
+
+# --------------------------------------------------------------- 1 missed calls
+def fig_missed(t):
+    o = []
+    o.append(_hdr(t, "f_mc_t1", 12, 18, fill=T3))
+    o.append(_hdr(t, "f_mc_t2", 232, 18, fill=P, anchor="end"))
+    # before: a wave train stopped by a high barrier
+    o.append(wave(12, 46, 128, 5.5, 0.55, 0.0, T3, SW))
+    o.append(barrier(146, 30, 9, 32, T3, SW))
+    o.append(packet(96, 46, 44, 4.0, 0.55, 118, 9, T3, SW2, op=0.75))
+    o.append(line(12, 62, 232, 62, LINE, SW2))
+    # after: the barrier is low, the packets go through
+    o.append(_hdr(t, "f_mc_t3", 12, 75, fill=T))
+    o.append(t.u(0, x=232, y=75, fill=P, anchor="end"))
+    o.append(wave(12, 96, 220, 6.5, 0.55, 0.0, P, SW))
+    o.append(barrier(146, 90, 9, 12, P, SW, hatch=False))
+    o.append(line(12, 110, 232, 110, LINE, SW2))
+    for x in (12, 122, 232):
+        o.append(line(x, 107, x, 113, T3, SW2))
+    o.append(t.u(1, x=12, y=118, fill=T3))
+    o.append(t.u(2, x=122, y=118, fill=T3, anchor="middle"))
+    o.append(t.u(3, x=232, y=118, fill=T3, anchor="end"))
+    # the SMS as an emitted photon: a card with a node and an outgoing arrow
+    o.append(panel(242, 26, 70, 88, P, SW, SURF, 4))
+    o.append(node(250, 34, 2.2, P))
+    o.append(arrow(254, 34, 268, 34, P, SW2, 2.6))
+    o.append(t.u(4, x=272, y=36, fill=P, size=6.6))
+    o.append(t.k("f_mc_s1", x=250, y=52, fill=T, size=7.0))
+    o.append(t.k("f_mc_s2", x=250, y=62, fill=T, size=7.0))
+    o.append(t.k("f_mc_s3", x=250, y=72, fill=T, size=7.0))
+    o.append(rect(256, 81, 44, 14, P, SW2, fill="var(--accent-text)", rx=7))
+    o.append(t.k("f_mc_btn", x=278, y=90.5, fill=BG, anchor="middle"))
+    o.append(t.k("f_mc_sent", x=250, y=106, fill=T3, size=6.5))
+    return svg("0 0 320 128", "".join(o),
+               label="Wave packets stopped by a barrier before, passing through after")
+
+
+# ------------------------------------------------------------- 2 local visibility
+def fig_local(t):
+    o = []
+    o.append(_hdr(t, "f_loc_b", 10, 18, fill=T3))
+    o.append(_hdr(t, "f_loc_a", 164, 18, fill=T))
+    # before: a diffuse pattern, the site sits at #14
+    before = [0.16, 0.22, 0.18, 0.26, 0.2, 0.3, 0.24, 0.2, 0.28, 0.22, 0.18, 0.26,
+              0.2, 0.24, 0.16, 0.22, 0.18, 0.26, 0.2, 0.22, 0.16, 0.14]
+    o.append(fringes(12, 28, 132, 56, before, T3, T3, sw=1.8))
+    o.append(line(12, 84, 144, 84, LINE, SW2))
+    o.append(line(60, 28, 60, 90, T3, SW2, dash="2 2.5", op=0.8))
+    o.append(ring(60, 90, 2.6, T3, SW2, dash="1.6 1.6"))
+    o.append(t.k("f_loc_14", x=68, y=99, fill=T3))
+    # after: three sharp principal maxima
+    after = [0.2, 0.34, 0.92, 0.34, 0.2, 0.2, 0.36, 0.98, 0.36, 0.2, 0.22, 0.4, 0.86, 0.36, 0.2]
+    o.append(fringes(164, 26, 146, 40, after, P, T3, sw=2.2))
+    o.append(line(164, 66, 310, 66, LINE, SW2))
+    o.append(node(184, 44, 7.5, "var(--accent-text)"))
+    o.append(t.u(0, x=184, y=47, fill=BG, anchor="middle"))
+    o.append(t.k("f_loc_p1", x=196, y=42, fill=T))
+    o.append(t.k("f_loc_rev", x=196, y=52.5, fill=P))
+    o.append(node(180, 76, 2.2, C))
+    o.append(t.k("f_loc_p2", x=188, y=79, fill=T))
+    o.append(node(180, 99, 2.2, C))
+    o.append(t.k("f_loc_p3", x=188, y=102, fill=T3))
+    return svg("0 0 320 128", "".join(o),
+               label="A diffuse pattern before, three sharp maxima after")
+
+
+# ------------------------------------------------------------------- 3 marketing
+def fig_marketing(t):
+    o = []
+    o.append(_hdr(t, "f_mkt_b", 14, 15, fill=T3))
+    # before: two sources out of phase, the sum cancels
+    o.append(wave(14, 26, 186, 4.0, 0.42, 0.0, T3, SW2))
+    o.append(wave(14, 26, 186, 4.0, 0.42, math.pi, T3, SW2, op=0.7))
+    o.append(line(14, 38, 200, 38, T3, SW2, dash="2 3", op=0.7))
+    o.append(_hdr(t, "f_mkt_a", 14, 68, fill=T))
+    # after: in phase, the sum adds up
+    o.append(wave(14, 80, 186, 4.0, 0.42, 0.0, P, SW2))
+    o.append(wave(14, 80, 186, 4.0, 0.42, 0.0, C, SW2, op=0.8))
+    o.append(wave(14, 100, 186, 9.0, 0.42, 0.0, P, SW))
+    o.append(node(262, 88, 8.5, "var(--accent-text)"))
+    o.append(t.u(0, x=262, y=91, fill=BG, anchor="middle"))
+    o.append(t.k("f_mkt_ok", x=262, y=106, fill=T, anchor="middle"))
+    for i, x in enumerate((16, 24, 32)):
+        o.append(node(x, 118, 1.9, C if i == 2 else T3))
+    o.append(t.k("f_mkt_ft", x=42, y=121, fill=T3))
+    return svg("0 0 320 128", "".join(o),
+               label="Two waves out of phase before, in phase after")
+
+
+# -------------------------------------------------------------------- 4 workflow
+def fig_workflow(t):
+    o = []
+    o.append(_hdr(t, "f_wf_b", 14, 15, fill=T3))
+    # before: fourteen loose nodes, no phase relation
+    xs = [16 + i * 21 for i in range(14)]
+    ys = [30 + (7 if i % 2 else -5) + (3 if i % 3 == 0 else 0) for i in range(14)]
+    for i in range(13):
+        o.append(line(xs[i], ys[i], xs[i + 1], ys[i + 1], LINE, SW2, dash="2 2.5"))
+    for x, y in zip(xs, ys):
+        o.append(ring(x, y, 1.8, T3, SW2))
+    o.append(line(14, 46, 306, 46, LINE, SW2))
+    # after: one coherent flow through three couplers
+    o.append(_hdr(t, "f_wf_a", 152, 60, fill=T))
+    o.append(wave(152, 72, 154, 5.0, 0.5, 0.0, P, SW))
+    for x in (164, 229, 294):
+        o.append(node(x, 72, 2.6, P))
+    o.append(t.k("f_wf_s1", x=164, y=86, fill=T3))
+    o.append(t.k("f_wf_s2", x=229, y=86, fill=T3, anchor="middle"))
+    o.append(t.k("f_wf_s3", x=294, y=86, fill=C, anchor="end"))
+    o.append(t.k("f_wf_ft", x=152, y=114, fill=T3))
+    return svg("0 0 320 128", "".join(o),
+               label="Fourteen loose nodes before, one coherent flow after")
+
+
+# ---------------------------------------------------------------------- 5 agents
+def fig_agents(t):
+    o = []
+    # quadrant 1: a parameter sweep, one point is the optimum
+    o.append(_hdr(t, "f_ag_c1", 10, 15, fill=T2))
+    o.append(lattice(16, 28, 6, 2, 20, 13, LINE, T3, accent={(3, 1)}))
+    o.append(t.u(0, x=112, y=42, fill=P, size=7.4))
+    o.append(_hdr(t, "f_ag_c1s", 10, 61, fill=T3))
+    o.append(line(160, 6, 160, 68, LINE, SW2))
+    # quadrant 2: a replication curve against a target
+    o.append(_hdr(t, "f_ag_c2", 176, 15, fill=T2))
+    o.append(curve([(176, 48), (190, 40), (204, 34), (218, 30), (232, 28)], T3, SW2))
+    o.append(curve([(176, 50), (190, 41), (204, 35), (218, 31), (232, 29)], P, SW))
+    o.append(t.u(1, x=240, y=33, fill=T3, size=6.6))
+    o.append(t.u(2, x=240, y=44, fill=B, size=7.0))
+    o.append(_hdr(t, "f_ag_c2s", 176, 61, fill=T3))
+    o.append(line(8, 72, 312, 72, LINE, SW2))
+    # quadrant 3: a resonance peak
+    o.append(_hdr(t, "f_ag_c3", 10, 80, fill=T2))
+    o.append(curve([(12, 116), (36, 114), (60, 104), (84, 88), (96, 86), (110, 100), (130, 112), (150, 116)], P, SW))
+    o.append(node(96, 86, 2.4, P))
+    o.append(t.u(3, x=104, y=96, fill=T, size=9))
+    o.append(t.u(4, x=104, y=107, fill=T3, size=6.2))
+    o.append(_hdr(t, "f_ag_c3s", 10, 126, fill=T3))
+    o.append(line(156, 74, 156, 130, LINE, SW2))
+    # quadrant 4: the loss stepping down through levels
+    o.append(_hdr(t, "f_ag_c4", 156, 80, fill=T2))
+    for i, y in enumerate((91, 102, 113)):
+        o.append(line(290, y, 308, y, P if i == 2 else T3, SW2))
+        o.append(node(290, y, 1.9, P if i == 2 else T3))
+    o.append(path("M290 91L290 102L290 113", T3, SW2, op=0.6))
+    o.append(t.u(5, x=156, y=94, fill=T3, size=6.8))
+    o.append(t.u(6, x=156, y=105, fill=T2, size=6.8))
+    o.append(t.u(7, x=156, y=116, fill=P, size=6.8))
+    o.append(_hdr(t, "f_ag_c4s", 156, 126, fill=T3))
+    return svg("0 0 320 134", "".join(o),
+               label="Sweep lattice, replication curve, resonance peak and a descending loss")
+
+
+# --------------------------------------------------------------------- 6 digital
+def fig_digital(t):
+    o = []
+    o.append(_hdr(t, "f_dig_b", 8, 13, fill=T3))
+    for i, key in enumerate(("f_dig_a1", "f_dig_a2", "f_dig_a3", "f_dig_a4")):
+        y = 32 + i * 26
+        o.append(ring(11, y, 2.0, T3, SW2))
+        o.append(line(14, y, 106, y, LINE, SW2))
+        o.append(t.k(key, x=18, y=y + 2.5, fill=T3))
+    # the core: a quantum dot that the sources couple into
+    o.append(panel(112, 8, 200, 142, LINE, SW2, SURF, 5))
+    o.append(_hdr(t, "f_dig_hdr", 122, 17.5, fill=T))
+    o.append(node(300, 15, 2.0, B))
+    o.append(t.u(0, x=294, y=17.5, fill=B, anchor="end", size=6.5))
+    o.append(packet(122, 32, 120, 4.5, 0.5, 150, 16, P, SW))
+    o.append(t.k("f_dig_q1", x=136, y=43, fill=T, size=7.3))
+    o.append(t.k("f_dig_q2", x=136, y=54, fill=T, size=7.3))
+    o.append(t.k("f_dig_q3", x=136, y=64.5, fill=T, size=7.3))
+    o.append(node(125, 86, 6.5, P))
+    o.append(t.u(1, x=125, y=88.5, fill=WHITE, anchor="middle", size=6.4))
+    o.append(t.k("f_dig_r0", x=137, y=88.5, fill=T, size=7.1))
+    for i, (key, y) in enumerate((("f_dig_r1", 104), ("f_dig_r2", 118), ("f_dig_r3", 132))):
+        o.append(line(114, y + 4, 306, y + 4, LINE, SW2))
+        o.append(node(119, y - 1.5, 1.9, P))
+        o.append(t.k(key, x=126, y=y, fill=T if i != 1 else B, size=6.9))
+    o.append(t.k("f_dig_r4", x=126, y=146, fill=T3, size=6.2))
+    return svg("0 0 320 158", "".join(o),
+               label="Four sources coupled into one core, the answers returned as levels")
+
+
+# ------------------------------------------------------------------- 7 pipelines
+def fig_pipelines(t):
+    o = []
+    o.append(_hdr(t, "f_pip_b", 12, 15, fill=T3))
+    o.append(_hdr(t, "f_pip_a", 172, 15, fill=T))
+    ys = [32, 49, 66, 83, 100]
+    for i, y in enumerate(ys):
+        o.append(ring(12, y, 2.0, T3, SW2))
+        o.append(line(15, y, 150, 76, LINE, SW2))
+        o.append(t.u(i, x=18, y=y + 2.5, fill=T3, size=6.5))
+    # collimator
+    o.append(line(150, 62, 150, 90, T3, SW))
+    o.append(line(156, 62, 156, 90, T3, SW))
+    o.append(arrow(158, 76, 176, 76, P, SW, 3.0))
+    # detector array: the clean table
+    for r_ in range(5):
+        for c in range(7):
+            x, y = 184 + c * 17, 32 + r_ * 17
+            o.append(rect(x, y, 13, 11, LINE, SW2, rx=1.5))
+    for c in (0, 2, 4, 6):
+        o.append(node(190 + c * 17, 37, 2.0, P))
+    o.append(line(184, 118, 300, 118, LINE, SW2))
+    return svg("0 0 320 128", "".join(o),
+               label="Five raw sources collimated into one clean table")
+
+
+# ------------------------------------------------------------------------ 8 cost
+def fig_cost(t):
+    o = []
+    o.append(_hdr(t, "f_cst_t", 12, 14, fill=T3))
+    # before: a tall ladder, every rung costs
+    o.append(t.k("f_cst_b", x=22, y=38, fill=T3))
+    o.append(t.u(0, x=124, y=38, fill=T3, anchor="end"))
+    for i in range(8):
+        y = 48 + i * 7
+        o.append(line(14, y, 24, y, T3, SW2))
+    o.append(line(14, 48, 14, 104, T3, SW2))
+    o.append(t.k("f_cst_w1", x=30, y=56.5, fill=T, size=6.5))
+    o.append(t.k("f_cst_w2", x=30, y=76, fill=T3, size=6.5))
+    o.append(t.k("f_cst_bf", x=22, y=108, fill=T3))
+    # the saving badge between the two ladders
+    o.append(rect(140, 50, 38, 16, P, SW2, fill="var(--accent-text)", rx=8))
+    o.append(t.u(1, x=159, y=61, fill=BG, anchor="middle"))
+    # after: a short ladder, one clean transition
+    o.append(t.k("f_cst_a", x=194, y=38, fill=B))
+    o.append(t.u(2, x=298, y=38, fill=B, anchor="end"))
+    for i in range(3):
+        y = 52 + i * 9
+        o.append(line(186, y, 196, y, P, SW))
+    o.append(line(186, 52, 186, 78, P, SW))
+    o.append(t.k("f_cst_sav", x=246, y=58.5, fill=B, anchor="middle", size=6.6))
+    o.append(rect(196, 72, 76, 14, P, SW2, fill="var(--accent-text)", rx=7))
+    o.append(t.k("f_cst_ok", x=234, y=81.5, fill=BG, anchor="middle", size=6.7))
+    o.append(t.k("f_cst_q", x=194, y=108, fill=T))
+    return svg("0 0 320 132", "".join(o),
+               label="A tall costly ladder before, a short one after")
+
+
+# --------------------------------------------------------------------- 9 hosting
+def fig_hosting(t):
+    o = []
+    o.append(ring(24, 19, 3.0, T3, SW2, dash="1.5 1.5"))
+    o.append(t.k("f_hst_b", x=33, y=21.5, fill=T3))
+    # the three rows are bound states of one well, with a backup well and a photon
+    o.append(path("M10 42V124H40V42", T3, SW))
+    for i, y in enumerate((66, 93, 120)):
+        o.append(line(14, y, 36, y, P if i == 1 else T3, SW2))
+        o.append(node(40, y, 2.2, C if i == 0 else P if i == 1 else B))
+    o.append(path("M226 82V94H240V82", T3, SW2, op=0.8))
+    o.append(arrow(58, 60, 74, 48, B, SW2, 2.6))
+    o.append(t.k("f_hst_r1", x=50, y=60, fill=T))
+    o.append(rect(242, 49, 56, 16, C, SW2, fill=C, rx=8, op=0.2))
+    o.append(t.u(0, x=270, y=59.5, fill=C, anchor="middle"))
+    o.append(t.k("f_hst_r2", x=50, y=87, fill=T))
+    o.append(t.k("f_hst_r2v", x=298, y=87, fill=T3, anchor="end"))
+    o.append(t.k("f_hst_r3", x=50, y=114, fill=T))
+    o.append(t.k("f_hst_r3v", x=298, y=114, fill=B, anchor="end"))
+    return svg("0 0 320 132", "".join(o),
+               label="A shared server before, a bound state with backup and alerts after")
+
+
+# -------------------------------------------------------------------- 10 products
+def fig_products(t):
+    o = []
+    # scope: a nucleus
+    o.append(t.k("f_prd_t1", x=16, y=18, fill=T3))
+    ncx, ncy = 46, 56
+    ring_pts = [(ncx + 17 * math.cos(math.radians(a)), ncy + 14 * math.sin(math.radians(a)))
+                for a in range(0, 360, 72)]
+    for i, (x, y) in enumerate(ring_pts):
+        x2, y2 = ring_pts[(i + 1) % len(ring_pts)]
+        o.append(line(x, y, x2, y2, LINE, SW2))
+        o.append(line(x, y, ncx, ncy, LINE, SW2))
+        o.append(ring(x, y, 2.2, T3, SW2))
+    o.append(node(ncx, ncy, 3.0, P))
+    o.append(t.k("f_prd_n1", x=16, y=105, fill=T))
+    o.append(t.k("f_prd_s1", x=16, y=116, fill=T3))
+    # build: a crystal growing
+    o.append(t.k("f_prd_t2", x=118, y=18, fill=T3))
+    o.append(honeycomb(124, 34, 4, 3, 11, LINE, T3, missing={(3, 0), (3, 1), (2, 2)}))
+    o.append(t.k("f_prd_n2", x=118, y=105, fill=T))
+    o.append(t.k("f_prd_s2", x=118, y=116, fill=T3))
+    # ship: the finished lattice, one node is yours
+    o.append(t.k("f_prd_t3", x=220, y=18, fill=T))
+    o.append(honeycomb(226, 34, 4, 3, 11, LINE, T3, accent={(2, 1)}))
+    o.append(t.u(0, x=304, y=33.5, fill=BG, anchor="end", size=6.2))
+    o.append(t.k("f_prd_ui", x=234, y=90, fill=T, size=7.0))
+    o.append(t.k("f_prd_n3", x=220, y=105, fill=T))
+    o.append(t.k("f_prd_s3", x=220, y=116, fill=B))
+    return svg("0 0 320 128", "".join(o),
+               label="A nucleus, a growing crystal and the finished lattice")
+
+
+# -------------------------------------------------------------------- 11 security
+def fig_security(t):
+    o = []
+    o.append(_hdr(t, "f_sec_b", 14, 16, fill=T3))
+    o.append(_hdr(t, "f_sec_a", 178, 16, fill=T))
+    o.append(lattice(20, 30, 6, 4, 22, 17, LINE, T3,
+                     missing={(1, 1), (4, 0), (2, 3), (5, 2)}))
+    o.append(lattice(184, 30, 6, 4, 22, 17, LINE, T3,
+                     accent={(1, 1), (4, 0), (2, 3), (5, 2)}))
+    # the written report: three ruled lines
+    for i, y in enumerate((96, 101, 106)):
+        o.append(line(184 + i * 4, y, 232 - i * 6, y, P if i == 0 else T3, SW2))
+    o.append(t.k("f_sec_ft", x=14, y=118, fill=T3))
+    return svg("0 0 320 128", "".join(o),
+               label="A lattice with four vacancies before, sealed after")
+
+
+FIGS = {
+    "v3_missed-call": fig_missed,
+    "v3_local": fig_local,
+    "v3_marketing": fig_marketing,
+    "v3_workflow": fig_workflow,
+    "v3_agents": fig_agents,
+    "v3_digital": fig_digital,
+    "v3_pipelines": fig_pipelines,
+    "v3_cost": fig_cost,
+    "v3_hosting": fig_hosting,
+    "v3_products": fig_products,
+    "v3_security": fig_security,
+}

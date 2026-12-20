@@ -38,6 +38,12 @@
   display: none;
 }
 
+/* The mark is an atom: thinner orbits than the live molecule mark, so the
+   electrons stay readable at 28px. */
+.logo__links path {
+  stroke-width: 2.4;
+}
+
 /* ---------- glass panels ---------- */
 
 .card,
