@@ -67,6 +67,7 @@
     let mouseX = 0.5, mouseY = 0.5;
     let time = 0;
     let visible = true;
+    let userPaused = false;
     let rafId = null;
     let lastTs = 0;
 
@@ -360,7 +361,7 @@
     let io = null;
     if ('IntersectionObserver' in window) {
       io = new IntersectionObserver((entries) => {
-        visible = entries[0].isIntersecting;
+        visible = entries[0].isIntersecting && !userPaused;
         if (visible) start();
       }, { threshold: 0.02 });
       io.observe(canvas);
@@ -374,10 +375,15 @@
       canvas: canvas,
       mode: mode,
       pause: function () {
+        userPaused = true;
         visible = false;
         if (rafId) { cancelAnimationFrame(rafId); rafId = null; }
       },
-      resume: function () { visible = true; start(); },
+      resume: function () {
+        userPaused = false;
+        visible = true;
+        start();
+      },
       destroy: function () {
         this.pause();
         window.removeEventListener('pointermove', onPointer);

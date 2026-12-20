@@ -20,6 +20,22 @@
   --ok: #38bdf8;
   --shadow: 0 24px 60px -24px rgba(0, 0, 0, 0.75);
   color-scheme: dark;
+
+  /* Second token set from styles.css: the service-category hues. The warm
+     defaults clash with a purple and cyan accent, so they move into the same
+     cool family while staying distinguishable. */
+  --surface: #11142b;
+  --c-g1: #7c5cfc;
+  --c-g2: #38bdf8;
+  --c-g3: #818cf8;
+  --c-g4: #2dd4bf;
+  --c-g5: #a78bfa;
+}
+
+/* The wave engine paints on #0b0d17, so this preview has one theme only.
+   The toggle would switch tokens that are overridden anyway, i.e. do nothing. */
+#themeToggle {
+  display: none;
 }
 
 /* ---------- glass panels ---------- */
@@ -30,6 +46,87 @@
   border-color: rgba(255, 255, 255, 0.08);
   -webkit-backdrop-filter: blur(18px);
   backdrop-filter: blur(18px);
+}
+
+/* ---------- illustration and spectrum colours ----------
+   The inline SVGs hardcode the old warm accent, and the prism spectrum in
+   styles.css runs red to magenta. Presentation attributes lose to any CSS rule,
+   so the same shapes follow the new accent without touching the markup. */
+
+[fill="#cf372b"],
+[fill="#d94826"],
+[fill="#c84624"] { fill: #7c5cfc; }
+
+[stroke="#cf372b"],
+[stroke="#d94826"],
+[stroke="#c84624"] { stroke: #7c5cfc; }
+
+[stop-color="#cf372b"],
+[stop-color="#d94826"],
+[stop-color="#c84624"] { stop-color: #7c5cfc; }
+
+[fill="#e08a1e"] { fill: #38bdf8; }
+[stroke="#e08a1e"] { stroke: #38bdf8; }
+[stop-color="#e08a1e"] { stop-color: #38bdf8; }
+
+[fill="#ffedd5"] { fill: #ddd6fe; }
+[stroke="#ffedd5"] { stroke: #ddd6fe; }
+
+.sec,
+.pagehead--prism,
+.topics--prism,
+.svc {
+  --p1: #7c5cfc;
+  --p2: #818cf8;
+  --p3: #60a5fa;
+  --p4: #38bdf8;
+  --p5: #2dd4bf;
+  --p6: #a78bfa;
+  --p7: #c084fc;
+}
+
+/* Greens in the inline SVGs follow the semantic colour, which is cyan now.
+   The replacements keep the luminance of the originals, so contrast is unchanged. */
+[fill="#147a5e"] { fill: #0f766e; }
+[stroke="#147a5e"] { stroke: #0f766e; }
+[stop-color="#147a5e"] { stop-color: #0f766e; }
+
+[fill="#6ee7b7"] { fill: #67e8f9; }
+[stroke="#6ee7b7"] { stroke: #67e8f9; }
+[stop-color="#6ee7b7"] { stop-color: #67e8f9; }
+
+[fill="#a7f3d0"] { fill: #a5f3fc; }
+[stroke="#a7f3d0"] { stroke: #a5f3fc; }
+[stop-color="#a7f3d0"] { stop-color: #a5f3fc; }
+
+/* Long tokens such as the email address in the page header must wrap instead of
+   running into the edge on a narrow screen. */
+.pagehead__meta > * {
+  min-width: 0;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}
+
+/* Gradients that were hardcoded to the warm accent. */
+.calc {
+  --prism: linear-gradient(90deg, #7c5cfc, #38bdf8, #283578);
+}
+
+.catjump__pill--g5 .catjump__dot,
+.catv3--g5 .catv3__bar {
+  background: linear-gradient(90deg, #7c5cfc, #38bdf8, #283578);
+}
+
+.catv3--g1 .catv3__bar {
+  background: linear-gradient(90deg, var(--c-g1), #38bdf8);
+}
+
+.drw[data-cat="g1"] {
+  --cat-bar: linear-gradient(90deg, var(--c-g1), #38bdf8);
+}
+
+.drw[data-cat="g5"] {
+  --cat-bar: linear-gradient(90deg, #7c5cfc, #38bdf8, #283578);
 }
 
 /* ---------- wave canvases ----------
