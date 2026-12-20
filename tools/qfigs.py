@@ -196,11 +196,13 @@ def fig_agents(t):
 # --------------------------------------------------------------------- 6 digital
 def fig_digital(t):
     o = []
+    # both halves get a panel, so neither side reads as the one that is lit
+    o.append(panel(2, 8, 104, 142, LINE, SW2, SURF, 5))
     o.append(_hdr(t, "f_dig_b", 8, 13, fill=T3))
     for i, key in enumerate(("f_dig_a1", "f_dig_a2", "f_dig_a3", "f_dig_a4")):
         y = 32 + i * 26
         o.append(ring(11, y, 2.0, T3, SW2))
-        o.append(line(14, y, 106, y, LINE, SW2))
+        o.append(line(14, y, 100, y, LINE, SW2))
         o.append(t.k(key, x=18, y=y + 2.5, fill=T3))
     # the core: a quantum dot that the sources couple into
     o.append(panel(112, 8, 200, 142, LINE, SW2, SURF, 5))

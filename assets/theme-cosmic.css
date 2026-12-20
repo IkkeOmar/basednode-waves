@@ -397,3 +397,114 @@
     height: 120px;
   }
 }
+
+/* ---------- always-on shine on the service figures ---------- */
+/* Both halves of each service figure glow continuously, so the before and after
+   comparison reads on a phone, where there is no hover to trigger it. */
+.scard__fig,
+.catv3__fig {
+  position: relative;
+}
+
+.scard__fig::before,
+.scard__fig::after,
+.catv3__fig::before,
+.catv3__fig::after {
+  content: '';
+  position: absolute;
+  top: 5%;
+  bottom: 5%;
+  width: 48%;
+  border-radius: 10px;
+  pointer-events: none;
+  z-index: 0;
+  animation: q-pane-shine 7s ease-in-out infinite;
+  will-change: opacity, transform;
+}
+
+.scard__fig::before,
+.catv3__fig::before {
+  left: 0;
+  background: radial-gradient(closest-side, rgba(56, 189, 248, 0.50), rgba(56, 189, 248, 0.16) 55%, rgba(56, 189, 248, 0));
+}
+
+.scard__fig::after,
+.catv3__fig::after {
+  right: 0;
+  background: radial-gradient(closest-side, rgba(124, 92, 252, 0.50), rgba(124, 92, 252, 0.16) 55%, rgba(124, 92, 252, 0));
+}
+
+.scard__fig .sfig,
+.catv3__fig .sfig {
+  position: relative;
+  z-index: 1;
+}
+
+@keyframes q-pane-shine {
+  0%, 100% { opacity: 0.72; transform: scale(0.97); }
+  50%      { opacity: 1;    transform: scale(1.04); }
+}
+
+/* the category rule is always lit and sweeps, instead of waiting for hover */
+.scard::before {
+  background: linear-gradient(90deg, transparent, var(--cat-c), transparent);
+  background-size: 220% 100%;
+  animation: q-rule-sweep 6s linear infinite;
+}
+
+.scard:hover::before {
+  background: var(--cat-c);
+  background-size: 100% 100%;
+  animation: none;
+}
+
+@keyframes q-rule-sweep {
+  from { background-position: 220% 0; }
+  to   { background-position: -120% 0; }
+}
+
+@media (max-width: 767px) {
+  .scard__fig .sfig,
+  .catv3__fig .sfig {
+    padding: 6px;
+    background: rgba(17, 20, 43, 0.26);
+  }
+}
+
+@media (max-width: 767px) {
+  .scard__fig::before,
+  .catv3__fig::before {
+    background: radial-gradient(closest-side, rgba(56, 189, 248, 0.44), rgba(56, 189, 248, 0.14) 55%, rgba(56, 189, 248, 0));
+  }
+
+  .scard__fig::after,
+  .catv3__fig::after {
+    background: radial-gradient(closest-side, rgba(146, 126, 255, 0.82), rgba(124, 92, 252, 0.3) 55%, rgba(124, 92, 252, 0));
+  }
+}
+
+/* the header is fixed, so anchored sections must not land underneath it */
+html {
+  scroll-padding-top: 88px;
+}
+
+/* the header was translucent enough for the section above to ghost through it */
+.header {
+  background: var(--bg);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .scard__fig::before,
+  .scard__fig::after,
+  .catv3__fig::before,
+  .catv3__fig::after {
+    animation: none;
+    opacity: 0.75;
+  }
+
+  .scard::before {
+    animation: none;
+    background: var(--cat-c);
+    background-size: 100% 100%;
+  }
+}
