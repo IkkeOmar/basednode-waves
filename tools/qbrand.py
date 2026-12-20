@@ -5,6 +5,7 @@ colours are kept, only the geometry changes, so nothing in the CSS or app.js
 needs to know that the artwork was redrawn.
 """
 import math
+import random
 import re
 
 from qmotifs import (P, C, B, T, T2, T3, LINE, SURF, BG, WHITE, SW, SW2,
@@ -13,22 +14,60 @@ from qmotifs import (P, C, B, T, T2, T3, LINE, SURF, BG, WHITE, SW, SW2,
                      retext, svg, f)
 
 # --------------------------------------------------------------------- the mark
-ORBITS = ((25, 9, 0), (25, 9, 60), (25, 9, 120))
-SATS = ((32, 7), (53.7, 44.5), (10.3, 44.5))
+# One atom that is also a network: a nucleus wrapped in an electron cloud,
+# three bonds out to three nodes, and a faint shell joining the nodes.
+CX = CY = 32
+SHELL_R = 24
+HUB_R = 6.5
+SAT_R = 3.6
+NODE_ANG = (-90, 30, 150)
 
 
-def _ellipse_path(cx, cy, rx, ry, rot):
-    r = math.radians(rot)
-    dx, dy = rx * math.cos(r), rx * math.sin(r)
-    return (f"M{f(cx - dx)} {f(cy - dy)}A{f(rx)} {f(ry)} {f(rot)} 1 0 {f(cx + dx)} {f(cy + dy)}"
-            f"A{f(rx)} {f(ry)} {f(rot)} 1 0 {f(cx - dx)} {f(cy - dy)}Z")
+def _nodes():
+    out = []
+    for a in NODE_ANG:
+        r = math.radians(a)
+        out.append((CX + SHELL_R * math.cos(r), CY + SHELL_R * math.sin(r)))
+    return out
+
+
+def _bond_paths(nodes):
+    """Bonds run from the edge of the nucleus to the edge of each node."""
+    out = []
+    for x, y in nodes:
+        dx, dy = x - CX, y - CY
+        d = math.hypot(dx, dy)
+        ux, uy = dx / d, dy / d
+        x1, y1 = CX + ux * (HUB_R + 0.3), CY + uy * (HUB_R + 0.3)
+        x2, y2 = CX + ux * (d - SAT_R - 0.3), CY + uy * (d - SAT_R - 0.3)
+        out.append(f"M{f(x1)} {f(y1)}L{f(x2)} {f(y2)}")
+    return out
+
+
+def _cloud(n=30, seed=11):
+    """Probability-density dots: dense and bright near the nucleus, thin at the rim."""
+    rnd = random.Random(seed)
+    inner, outer = HUB_R + 1.6, SHELL_R + 1.6
+    dots = []
+    for _ in range(n):
+        t = rnd.random() ** 0.72
+        rad = inner + (outer - inner) * t
+        ang = rnd.uniform(0, 2 * math.pi)
+        dots.append((CX + rad * math.cos(ang), CY + rad * math.sin(ang),
+                     1.25 - 0.75 * t, 0.78 - 0.62 * t))
+    return dots
 
 
 def mark_body():
-    links = "".join(f'<path d="{_ellipse_path(32, 32, rx, ry, rot)}"/>' for rx, ry, rot in ORBITS)
-    sats = "".join(f'<circle class="logo__sat" cx="{f(x)}" cy="{f(y)}" r="3.2"/>' for x, y in SATS)
-    return (f'<g class="logo__links">{links}</g><g class="logo__sats">{sats}</g>'
-            f'<circle class="logo__hub" cx="32" cy="32" r="6"/>')
+    nodes = _nodes()
+    cloud = "".join(f'<circle cx="{f(x)}" cy="{f(y)}" r="{f(r)}" style="--o:{op:.2f}"/>'
+                    for x, y, r, op in _cloud())
+    shell = f'<circle class="logo__shell" cx="{CX}" cy="{CY}" r="{SHELL_R}"/>'
+    links = "".join(f'<path d="{d}"/>' for d in _bond_paths(nodes))
+    sats = "".join(f'<circle class="logo__sat" cx="{f(x)}" cy="{f(y)}" r="{SAT_R}"/>' for x, y in nodes)
+    return (f'<g class="logo__cloud">{cloud}</g>{shell}'
+            f'<g class="logo__links">{links}</g><g class="logo__sats">{sats}</g>'
+            f'<circle class="logo__hub" cx="{CX}" cy="{CY}" r="{HUB_R}"/>')
 
 
 def mark():
@@ -37,14 +76,21 @@ def mark():
 
 
 def favicon():
-    links = "".join(f'<path d="{_ellipse_path(32, 32, rx, ry, rot)}"/>' for rx, ry, rot in ORBITS)
-    sats = "".join(f'<circle cx="{f(x)}" cy="{f(y)}" r="3.4"/>' for x, y in SATS)
+    nodes = _nodes()
+    cloud = "".join(f'<circle cx="{f(x)}" cy="{f(y)}" r="{f(r)}" fill="#7c5cfc" '
+                    f'fill-opacity="{op:.2f}"/>' for x, y, r, op in _cloud())
+    links = "".join(f'<path d="{d}"/>' for d in _bond_paths(nodes))
+    sats = "".join(f'<circle cx="{f(x)}" cy="{f(y)}" r="{SAT_R}"/>' for x, y in nodes)
     return ('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" '
             'aria-label="BasedNode">\n'
             '  <rect width="64" height="64" rx="14" fill="#0b0d17"/>\n'
-            f'  <g fill="none" stroke="#7c5cfc" stroke-width="2.2" stroke-linecap="round">{links}</g>\n'
+            f'  <g>{cloud}</g>\n'
+            f'  <circle cx="{CX}" cy="{CY}" r="{SHELL_R}" fill="none" stroke="#ffffff" '
+            'stroke-opacity="0.22" stroke-width="1"/>\n'
+            f'  <g fill="none" stroke="#7c5cfc" stroke-opacity="0.8" stroke-width="2.2" '
+            f'stroke-linecap="round">{links}</g>\n'
             f'  <g fill="#f3f0ea">{sats}</g>\n'
-            '  <circle cx="32" cy="32" r="6.5" fill="#7c5cfc"/>\n'
+            f'  <circle cx="{CX}" cy="{CY}" r="{HUB_R}" fill="#7c5cfc"/>\n'
             '</svg>\n')
 
 
