@@ -1,0 +1,411 @@
+/**
+ * quantum-waves.js — Lightweight dark-cosmic quantum wave background engine
+ * Zero dependencies. Auto-initializes on any <canvas data-quantum-wave="...">.
+ *
+ * Modes: double-slit | tunneling | harmonic | aharonov-bohm | talbot
+ * Optional data attributes:
+ *   data-opacity="0.30"   Canvas CSS opacity (default: 0.35)
+ *   data-speed="0.7"      Time multiplier (default: 0.7)
+ *   data-gain="1.0"       Brightness multiplier (default: 1.0)
+ *   data-mix="0.5"        0 = purple (#7c5cfc) dominant, 1 = cyan (#38bdf8) dominant
+ *   data-v0="0.62"        Barrier height for tunneling mode (0.15 - 1.0)
+ */
+(function () {
+  'use strict';
+
+  const BG_R = 11, BG_G = 13, BG_B = 23; // #0b0d17
+  const reducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  function sampleCosmic(val, phaseNorm, gain, mix) {
+    const g = Math.max(0, Math.min(1, val * gain));
+    const pBias = Math.max(0, Math.min(1, mix + 0.42 * phaseNorm));
+    const rBase = 124 * (1 - pBias) + 56 * pBias;
+    const gBase = 92 * (1 - pBias) + 189 * pBias;
+    const bBase = 252 * (1 - pBias) + 248 * pBias;
+    const glow = Math.pow(g, 1.35);
+    const core = Math.pow(g, 3.0) * 180;
+
+    return [
+      Math.min(255, BG_R + rBase * glow + core),
+      Math.min(255, BG_G + gBase * glow + core),
+      Math.min(255, BG_B + bBase * glow + core)
+    ];
+  }
+
+  function hermite(n, x) {
+    if (n === 0) return 1;
+    if (n === 1) return 2 * x;
+    if (n === 2) return 4 * x * x - 2;
+    if (n === 3) return 8 * x * x * x - 12 * x;
+    return 16 * Math.pow(x, 4) - 48 * x * x + 12;
+  }
+
+  function factorial(n) {
+    let r = 1;
+    for (let i = 2; i <= n; i++) r *= i;
+    return r;
+  }
+
+  function initCanvas(canvas) {
+    const mode = (canvas.dataset.quantumWave || 'double-slit').toLowerCase();
+    const speed = parseFloat(canvas.dataset.speed || '0.7');
+    const gain = parseFloat(canvas.dataset.gain || '1.0');
+    const mix = parseFloat(canvas.dataset.mix || '0.5');
+    const v0 = parseFloat(canvas.dataset.v0 || '0.62');
+    // data-scale shrinks the off-screen pixel field (CPU cost), not the canvas size.
+    const scale = parseFloat(canvas.dataset.scale || '1');
+    if (canvas.dataset.opacity) canvas.style.opacity = canvas.dataset.opacity;
+
+    const ctx = canvas.getContext('2d', { alpha: false });
+    const fieldCanvas = document.createElement('canvas');
+    const fieldCtx = fieldCanvas.getContext('2d');
+
+    let W = 0, H = 0, DPR = 1;
+    let fieldW = 200, fieldH = 120;
+    let fieldImg = null, fieldData = null;
+
+    let mouseX = 0.5, mouseY = 0.5;
+    let time = 0;
+    let visible = true;
+    let rafId = null;
+    let lastTs = 0;
+
+    // Tunneling state
+    const packets = [{ x: 0.1, age: 0, sigma: 0.05, k: 42 }];
+
+    function resize() {
+      const rect = canvas.getBoundingClientRect();
+      W = Math.max(1, Math.floor(rect.width));
+      H = Math.max(1, Math.floor(rect.height));
+      DPR = Math.min(window.devicePixelRatio || 1, 2);
+      canvas.width = Math.floor(W * DPR);
+      canvas.height = Math.floor(H * DPR);
+      ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
+
+      const targetCols = Math.max(60, Math.round((W < 640 ? 150 : 220) * scale));
+      fieldW = targetCols;
+      fieldH = Math.max(60, Math.round(targetCols * (H / Math.max(1, W))));
+      fieldCanvas.width = fieldW;
+      fieldCanvas.height = fieldH;
+      fieldImg = fieldCtx.createImageData(fieldW, fieldH);
+      fieldData = fieldImg.data;
+    }
+
+    function renderDoubleSlit() {
+      const s1x = 0.34 * fieldW, s1y = 0.40 * fieldH;
+      const s2x = 0.34 * fieldW, s2y = 0.60 * fieldH;
+      const k = 0.42, omega = 3.8;
+      // The relative phase drifts with time as well as the pointer: without the
+      // time term the summed magnitude is time-invariant and the mode renders a still image.
+      const phi = (mouseX - 0.5) * 3.0 + time * 0.9;
+      let idx = 0;
+
+      for (let y = 0; y < fieldH; y++) {
+        const dy1 = y - s1y, dy2 = y - s2y;
+        for (let x = 0; x < fieldW; x++) {
+          const r1 = Math.hypot(x - s1x, dy1) + 0.001;
+          const r2 = Math.hypot(x - s2x, dy2) + 0.001;
+          const a1 = 1 / (0.14 * r1 + 1.0);
+          const a2 = 1 / (0.14 * r2 + 1.0);
+          const p1 = k * r1 - omega * time;
+          const p2 = k * r2 - omega * time + phi;
+          const re = a1 * Math.cos(p1) + a2 * Math.cos(p2);
+          const im = a1 * Math.sin(p1) + a2 * Math.sin(p2);
+          const col = sampleCosmic(Math.hypot(re, im) * 1.15, Math.sin(p1 - p2), gain, mix);
+          fieldData[idx++] = col[0];
+          fieldData[idx++] = col[1];
+          fieldData[idx++] = col[2];
+          fieldData[idx++] = 255;
+        }
+      }
+      fieldCtx.putImageData(fieldImg, 0, 0);
+      ctx.imageSmoothingEnabled = true;
+      ctx.drawImage(fieldCanvas, 0, 0, W, H);
+    }
+
+    function renderTalbot() {
+      const emitters = 13;
+      const spacing = (fieldH / (emitters - 2)) * (0.92 + (mouseY - 0.5) * 0.28);
+      const startY = (fieldH - (emitters - 1) * spacing) / 2;
+      const k = 0.62 + (mouseX - 0.5) * 0.18;
+      const omega = 2.4;
+      let idx = 0;
+
+      for (let py = 0; py < fieldH; py++) {
+        for (let px = 0; px < fieldW; px++) {
+          const x = px + 6;
+          let re = 0, im = 0;
+          for (let e = 0; e < emitters; e++) {
+            const dy = py - (startY + e * spacing);
+            const r = Math.hypot(x, dy);
+            const phase = k * r - omega * time;
+            const atten = 1 / Math.sqrt(r + 6);
+            re += Math.cos(phase) * atten;
+            im += Math.sin(phase) * atten;
+          }
+          const fadeX = Math.max(0, 1 - Math.pow(px / fieldW, 2.2));
+          const col = sampleCosmic(Math.hypot(re, im) * 0.92 * fadeX, Math.atan2(im, re) / Math.PI, gain, mix);
+          fieldData[idx++] = col[0];
+          fieldData[idx++] = col[1];
+          fieldData[idx++] = col[2];
+          fieldData[idx++] = 255;
+        }
+      }
+      fieldCtx.putImageData(fieldImg, 0, 0);
+      ctx.imageSmoothingEnabled = true;
+      ctx.drawImage(fieldCanvas, 0, 0, W, H);
+    }
+
+    function renderHarmonic() {
+      const n1 = 2, m1 = 1, n2 = 1, m2 = 3;
+      const E1 = n1 + m1 + 1, E2 = n2 + m2 + 1;
+      const c1 = 1 / Math.sqrt(Math.pow(2, n1 + m1) * factorial(n1) * factorial(m1));
+      const c2 = 1 / Math.sqrt(Math.pow(2, n2 + m2) * factorial(n2) * factorial(m2));
+      const cos1 = Math.cos(-E1 * time), sin1 = Math.sin(-E1 * time);
+      const cos2 = Math.cos(-E2 * time), sin2 = Math.sin(-E2 * time);
+      const aspect = fieldW / fieldH;
+      const range = 3.2;
+      let idx = 0;
+
+      for (let py = 0; py < fieldH; py++) {
+        const y = ((py / fieldH) * 2 - 1) * range;
+        const gy = Math.exp(-0.5 * y * y);
+        const hy1 = hermite(m1, y), hy2 = hermite(m2, y);
+        for (let px = 0; px < fieldW; px++) {
+          const x = ((px / fieldW) * 2 - 1) * range * aspect * 0.72;
+          const env = Math.exp(-0.5 * x * x) * gy;
+          const psi1 = c1 * hermite(n1, x) * hy1 * env;
+          const psi2 = c2 * hermite(n2, x) * hy2 * env;
+          const re = psi1 * cos1 + psi2 * cos2;
+          const im = psi1 * sin1 + psi2 * sin2;
+          const prob = Math.hypot(re, im) * 1.65;
+          const contour = 0.85 + 0.15 * Math.cos(prob * 26);
+          const col = sampleCosmic(prob * contour, Math.atan2(im, re) / Math.PI, gain, mix);
+          fieldData[idx++] = col[0];
+          fieldData[idx++] = col[1];
+          fieldData[idx++] = col[2];
+          fieldData[idx++] = 255;
+        }
+      }
+      fieldCtx.putImageData(fieldImg, 0, 0);
+      ctx.imageSmoothingEnabled = true;
+      ctx.drawImage(fieldCanvas, 0, 0, W, H);
+    }
+
+    function renderTunneling(dt) {
+      ctx.fillStyle = '#0b0d17';
+      ctx.fillRect(0, 0, W, H);
+
+      const bx1 = W * 0.48;
+      const bWidth = Math.max(20, W * 0.055);
+      const centerY = H / 2;
+
+      // Glass barrier
+      const bGrad = ctx.createLinearGradient(bx1, 0, bx1 + bWidth, H);
+      bGrad.addColorStop(0, 'rgba(124, 92, 252, 0.16)');
+      bGrad.addColorStop(0.5, 'rgba(56, 189, 248, 0.10)');
+      bGrad.addColorStop(1, 'rgba(124, 92, 252, 0.20)');
+      ctx.fillStyle = bGrad;
+      ctx.fillRect(bx1, H * 0.12, bWidth, H * 0.76);
+      ctx.strokeStyle = 'rgba(124, 92, 252, 0.42)';
+      ctx.lineWidth = 1;
+      ctx.strokeRect(bx1, H * 0.12, bWidth, H * 0.76);
+
+      if (packets[packets.length - 1].age > 3.6 && packets.length < 2) {
+        packets.push({ x: 0.06, age: 0, sigma: 0.05, k: 42 });
+      }
+
+      const barrierNorm = 0.48;
+      const bwNorm = bWidth / W;
+      const tAmp = Math.min(0.85, Math.max(0.2, Math.exp(-v0 * 1.4)));
+      const rAmp = Math.sqrt(Math.max(0.08, 1 - tAmp * tAmp));
+      const samples = W < 640 ? 160 : 280;
+
+      for (let i = packets.length - 1; i >= 0; i--) {
+        const p = packets[i];
+        p.age += dt * speed;
+        p.x += dt * speed * 0.16;
+
+        const sigmaPx = p.sigma * W * (1 + p.age * 0.07);
+        ctx.beginPath();
+        for (let s = 0; s <= samples; s++) {
+          const xn = s / samples;
+          const x = xn * W;
+          let amp = 0;
+          if (xn < barrierNorm) {
+            const dInc = (xn - p.x) * W;
+            amp += Math.exp(-(dInc * dInc) / (2 * sigmaPx * sigmaPx)) * Math.cos(p.k * xn - time * 9.0);
+            const dRefl = (xn - (2 * barrierNorm - p.x)) * W;
+            amp -= rAmp * Math.exp(-(dRefl * dRefl) / (2 * sigmaPx * sigmaPx)) * Math.cos(-p.k * xn - time * 9.0);
+          } else if (xn <= barrierNorm + bwNorm) {
+            const local = (xn - barrierNorm) / bwNorm;
+            const dEdge = (barrierNorm - p.x) * W;
+            amp += Math.exp(-(dEdge * dEdge) / (2 * sigmaPx * sigmaPx)) * Math.exp(-local * 2.2 * v0) * Math.cos(p.k * barrierNorm - time * 9.0);
+          } else {
+            const dTrans = (xn - p.x) * W;
+            amp += tAmp * Math.exp(-(dTrans * dTrans) / (2 * sigmaPx * sigmaPx)) * Math.cos(p.k * xn - time * 9.0);
+          }
+          const y = centerY - amp * (H * 0.34) * gain;
+          if (s === 0) ctx.moveTo(x, y);
+          else ctx.lineTo(x, y);
+        }
+
+        const wg = ctx.createLinearGradient(0, centerY, W, centerY);
+        wg.addColorStop(0, '#7c5cfc');
+        wg.addColorStop(0.5, '#38bdf8');
+        wg.addColorStop(1, '#7c5cfc');
+        ctx.strokeStyle = wg;
+        ctx.lineWidth = 2;
+        ctx.stroke();
+
+        if (p.age > 9.0) packets.splice(i, 1);
+      }
+    }
+
+    function renderAharonovBohm() {
+      ctx.fillStyle = '#0b0d17';
+      ctx.fillRect(0, 0, W, H);
+      const cx = W / 2, cy = H / 2;
+      const R = Math.min(W, H) * 0.32;
+      const fluxPhi = ((mouseX - 0.5) * 2) * Math.PI * 2;
+      const intensity = Math.pow(Math.cos(fluxPhi * 0.5), 2);
+
+      // Ring
+      ctx.strokeStyle = 'rgba(255, 255, 255, 0.14)';
+      ctx.lineWidth = 6;
+      ctx.beginPath();
+      ctx.arc(cx, cy, R, 0, Math.PI * 2);
+      ctx.stroke();
+
+      ctx.strokeStyle = 'rgba(56, 189, 248, 0.38)';
+      ctx.lineWidth = 1.25;
+      ctx.beginPath();
+      ctx.arc(cx, cy, R, 0, Math.PI * 2);
+      ctx.stroke();
+
+      // Core solenoid
+      ctx.strokeStyle = 'rgba(124, 92, 252, 0.5)';
+      ctx.setLineDash([3, 3]);
+      ctx.beginPath();
+      ctx.arc(cx, cy, R * 0.24, 0, Math.PI * 2);
+      ctx.stroke();
+      ctx.setLineDash([]);
+
+      // Traveling pulses
+      const phase = (time * 0.45) % 1;
+      [Math.PI + phase * Math.PI, Math.PI - phase * Math.PI].forEach((a, i) => {
+        const px = cx + Math.cos(a) * R;
+        const py = cy + Math.sin(a) * R;
+        const pg = ctx.createRadialGradient(px, py, 1, px, py, 16);
+        pg.addColorStop(0, '#ffffff');
+        pg.addColorStop(0.35, i === 0 ? '#38bdf8' : '#7c5cfc');
+        pg.addColorStop(1, 'rgba(11,13,23,0)');
+        ctx.fillStyle = pg;
+        ctx.beginPath();
+        ctx.arc(px, py, 16, 0, Math.PI * 2);
+        ctx.fill();
+      });
+
+      // Output glow
+      const ex = cx + R;
+      const eg = ctx.createRadialGradient(ex, cy, 1, ex, cy, 14 + intensity * 22);
+      eg.addColorStop(0, `rgba(255,255,255,${0.25 + intensity * 0.7})`);
+      eg.addColorStop(0.45, `rgba(56,189,248,${intensity * 0.75})`);
+      eg.addColorStop(1, 'rgba(11,13,23,0)');
+      ctx.fillStyle = eg;
+      ctx.beginPath();
+      ctx.arc(ex, cy, 14 + intensity * 22, 0, Math.PI * 2);
+      ctx.fill();
+    }
+
+    function drawFrame(dt) {
+      if (mode === 'double-slit') renderDoubleSlit();
+      else if (mode === 'talbot') renderTalbot();
+      else if (mode === 'harmonic') renderHarmonic();
+      else if (mode === 'tunneling') renderTunneling(dt);
+      else if (mode === 'aharonov-bohm') renderAharonovBohm();
+    }
+
+    function loop(ts) {
+      if (!visible) {
+        rafId = null;
+        return;
+      }
+      const dt = Math.min(0.05, (ts - lastTs) / 1000 || 0.016);
+      lastTs = ts;
+      time += dt * speed;
+      drawFrame(dt);
+      rafId = requestAnimationFrame(loop);
+    }
+
+    function start() {
+      if (!rafId && visible && !reducedMotion) {
+        lastTs = performance.now();
+        rafId = requestAnimationFrame(loop);
+      }
+    }
+
+    // Track pointer subtly on window so pointer-events: none canvases still react
+    function onPointer(e) {
+      const rect = canvas.getBoundingClientRect();
+      if (rect.width > 0 && rect.height > 0) {
+        mouseX = Math.max(0, Math.min(1, (e.clientX - rect.left) / rect.width));
+        mouseY = Math.max(0, Math.min(1, (e.clientY - rect.top) / rect.height));
+      }
+    }
+    window.addEventListener('pointermove', onPointer, { passive: true });
+    window.addEventListener('resize', resize, { passive: true });
+
+    // Pause when scrolled out of view
+    let io = null;
+    if ('IntersectionObserver' in window) {
+      io = new IntersectionObserver((entries) => {
+        visible = entries[0].isIntersecting;
+        if (visible) start();
+      }, { threshold: 0.02 });
+      io.observe(canvas);
+    }
+
+    resize();
+    drawFrame(0.016); // Always paint initial frame (also covers reduced motion)
+    start();
+
+    return {
+      canvas: canvas,
+      mode: mode,
+      pause: function () {
+        visible = false;
+        if (rafId) { cancelAnimationFrame(rafId); rafId = null; }
+      },
+      resume: function () { visible = true; start(); },
+      destroy: function () {
+        this.pause();
+        window.removeEventListener('pointermove', onPointer);
+        window.removeEventListener('resize', resize);
+        if (io) io.disconnect();
+        canvas.remove();
+      }
+    };
+  }
+
+  const instances = [];
+
+  function boot() {
+    document.querySelectorAll('canvas[data-quantum-wave]').forEach(function (c) {
+      instances.push(initCanvas(c));
+    });
+  }
+
+  window.QuantumWaves = {
+    instances: instances,
+    pause: function () { instances.forEach(function (i) { i.pause(); }); },
+    resume: function () { instances.forEach(function (i) { i.resume(); }); },
+    destroy: function () { instances.forEach(function (i) { i.destroy(); }); }
+  };
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', boot);
+  } else {
+    boot();
+  }
+})();

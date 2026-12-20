@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="BasedNode">
+  <rect width="64" height="64" rx="14" fill="#0c0c0b"/>
+  <g fill="none" stroke="#857f75" stroke-width="3.4" stroke-linecap="round"><path d="M32 22V12.5"/><path d="M41.5 38.5L49.7 43.25"/><path d="M22.5 38.5L14.3 43.25"/></g>
+  <g fill="#f3f0ea"><circle cx="32" cy="7" r="5.5"/><circle cx="54.5" cy="46" r="5.5"/><circle cx="9.5" cy="46" r="5.5"/></g>
+  <circle cx="32" cy="33" r="11" fill="#f26b1f"/>
+</svg>

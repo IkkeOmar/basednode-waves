@@ -1,0 +1,86 @@
+/* BasedNode — cosmic theme layer and quantum wave atmosphere (redesign preview).
+   Loaded after styles.css. It remaps the design tokens, turns the card surfaces
+   into glass panels, and adds the layout rules for the wave canvases. */
+
+:root,
+[data-theme="light"],
+[data-theme="dark"] {
+  --bg: #0b0d17;
+  --bg-2: #11142b;
+  --bg-3: #171b36;
+  --line: rgba(233, 236, 245, 0.12);
+  --line-2: rgba(233, 236, 245, 0.22);
+  --text: #e9ecf5;
+  --text-2: #aab2c8;
+  --text-3: #8088a0;
+  --accent: #7c5cfc;
+  --accent-soft: rgba(124, 92, 252, 0.16);
+  --accent-text: #a890ff;
+  --accent-ink: #ffffff;
+  --ok: #38bdf8;
+  --shadow: 0 24px 60px -24px rgba(0, 0, 0, 0.75);
+  color-scheme: dark;
+}
+
+/* ---------- glass panels ---------- */
+
+.card,
+.sys {
+  background: rgba(15, 20, 35, 0.55);
+  border-color: rgba(255, 255, 255, 0.08);
+  -webkit-backdrop-filter: blur(18px);
+  backdrop-filter: blur(18px);
+}
+
+/* ---------- wave canvases ----------
+   Always behind the content, never in the way of a click. */
+
+.hero,
+.pagehead,
+.wave-bg {
+  position: relative;
+  overflow: hidden;
+}
+
+.hero > canvas,
+.pagehead > canvas,
+.wave-bg > canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.hero__grid,
+.pagehead__inner,
+.wave-bg > .container {
+  position: relative;
+  z-index: 1;
+}
+
+.wave-divider {
+  position: relative;
+  height: clamp(90px, 11vw, 140px);
+  overflow: hidden;
+}
+
+.wave-divider > canvas {
+  width: 100%;
+  height: 100%;
+  display: block;
+  pointer-events: none;
+}
+
+.card--wave {
+  padding: 14px;
+}
+
+.card--wave > canvas {
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  border-radius: 10px;
+  display: block;
+}
