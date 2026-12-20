@@ -347,3 +347,53 @@
     transform: scaleX(1);
   }
 }
+
+/* ---------- tunneling divider band (artifact-tunneling) ---------- */
+.q-divider {
+  position: relative;
+  height: 180px;
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+  background: rgba(255, 255, 255, 0.015);
+  overflow: hidden;
+  cursor: pointer;
+}
+
+.q-divider canvas {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+/* ---------- Aharonov-Bohm ring card (artifact-aharonov-bohm) ---------- */
+.card--ring {
+  position: relative;
+  min-height: 320px;
+  padding: 0;
+  overflow: hidden;
+}
+
+.card--ring canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.card__readout {
+  position: absolute;
+  left: 1.25rem;
+  bottom: 1.1rem;
+  font-family: var(--mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.06em;
+  color: var(--c-g2);
+  pointer-events: none;
+}
+
+@media (max-width: 640px) {
+  .q-divider {
+    height: 120px;
+  }
+}

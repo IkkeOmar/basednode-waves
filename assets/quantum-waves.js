@@ -2,13 +2,15 @@
  * quantum-waves.js — Lightweight dark-cosmic quantum wave background engine
  * Zero dependencies. Auto-initializes on any <canvas data-quantum-wave="...">.
  *
- * Modes: double-slit | tunneling | harmonic | aharonov-bohm | talbot
+ * Modes: double-slit | coherent | tunneling | harmonic | aharonov-bohm | talbot
  * Optional data attributes:
  *   data-opacity="0.30"   Canvas CSS opacity (default: 0.35)
  *   data-speed="0.7"      Time multiplier (default: 0.7)
  *   data-gain="1.0"       Brightness multiplier (default: 1.0)
  *   data-mix="0.5"        0 = purple (#7c5cfc) dominant, 1 = cyan (#38bdf8) dominant
  *   data-v0="0.62"        Barrier height for tunneling mode (0.15 - 1.0)
+ *   data-scale="0.45"     Off-screen field resolution multiplier (default: 1.0)
+ *   data-cols="320"      Explicit field width in pixels, overrides data-scale
  */
 (function () {
   'use strict';
@@ -84,7 +86,12 @@
       canvas.height = Math.floor(H * DPR);
       ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
 
-      const targetCols = Math.max(60, Math.round((W < 640 ? 150 : 220) * scale));
+      // data-cols overrides the field resolution, and drops on narrow screens so
+      // phones never pay desktop pixel cost.
+      const colsAttr = parseFloat(canvas.dataset.cols || '0');
+      const targetCols = colsAttr > 0
+        ? Math.max(60, Math.round(colsAttr * (W < 640 ? 0.55 : 1)))
+        : Math.max(60, Math.round((W < 640 ? 150 : 220) * scale));
       fieldW = targetCols;
       fieldH = Math.max(60, Math.round(targetCols * (H / Math.max(1, W))));
       fieldCanvas.width = fieldW;
@@ -117,6 +124,43 @@
           fieldData[idx++] = col[0];
           fieldData[idx++] = col[1];
           fieldData[idx++] = col[2];
+          fieldData[idx++] = 255;
+        }
+      }
+      fieldCtx.putImageData(fieldImg, 0, 0);
+      ctx.imageSmoothingEnabled = true;
+      ctx.drawImage(fieldCanvas, 0, 0, W, H);
+    }
+
+    // Hero variant of the double slit, ported from artifact-double-slit.html:
+    // sources far left so the fringes sweep the whole viewport, slower and wider
+    // than the section field, and the pointer modulates the relative phase.
+    function renderCoherent() {
+      const x1 = 0.16 * fieldW;
+      const sep = fieldH * (0.14 + 0.035 * Math.sin(time * 0.35));
+      const y1 = fieldH * 0.5 - sep;
+      const y2 = fieldH * 0.5 + sep;
+      const phi = (mouseX - 0.5) * Math.PI * 2.5 + time * 0.25;
+      const k = 0.23, omega = 2.0;
+      let idx = 0;
+
+      for (let y = 0; y < fieldH; y++) {
+        const dy1 = y - y1, dy2 = y - y2;
+        for (let x = 0; x < fieldW; x++) {
+          const dx = x - x1;
+          const r1 = Math.sqrt(dx * dx + dy1 * dy1) + 1e-3;
+          const r2 = Math.sqrt(dx * dx + dy2 * dy2) + 1e-3;
+          const a1 = Math.sin(k * r1 - omega * time) / Math.pow(r1 * 0.055 + 1, 0.55);
+          const a2 = Math.sin(k * r2 - omega * time + phi) / Math.pow(r2 * 0.055 + 1, 0.55);
+          const amp = (a1 + a2) * 0.5;
+          const intensity = Math.min(1, amp * amp * 1.55) * gain;
+          // The artifact mixes purple to cyan by path difference and scales the
+          // colour directly by intensity. The shared glow curve used by the
+          // section fields dims this mode to a smudge, so it is not used here.
+          const m = Math.max(0, Math.min(1, mix + (r1 - r2) * 0.018));
+          fieldData[idx++] = Math.min(255, BG_R + (124 + (56 - 124) * m) * intensity);
+          fieldData[idx++] = Math.min(255, BG_G + (92 + (189 - 92) * m) * intensity);
+          fieldData[idx++] = Math.min(255, BG_B + (252 + (248 - 252) * m) * intensity);
           fieldData[idx++] = 255;
         }
       }
@@ -322,6 +366,7 @@
 
     function drawFrame(dt) {
       if (mode === 'double-slit') renderDoubleSlit();
+      else if (mode === 'coherent') renderCoherent();
       else if (mode === 'talbot') renderTalbot();
       else if (mode === 'harmonic') renderHarmonic();
       else if (mode === 'tunneling') renderTunneling(dt);

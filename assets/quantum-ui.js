@@ -182,6 +182,8 @@
       if (on) QW.pause();
       else QW.resume();
     }
+    var QA = global.QuantumArtifacts;
+    if (QA) QA.setPaused(on);
     if (pauseBtn) {
       pauseBtn.setAttribute('aria-pressed', on ? 'true' : 'false');
       pauseBtn.classList.toggle('is-paused', on);

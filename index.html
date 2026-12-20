@@ -106,7 +106,7 @@
 
   <main id="main">
     <section class="hero">
-      <canvas data-quantum-wave="double-slit" data-opacity="0.30" data-speed="0.65" data-gain="0.95" data-mix="0.55" data-scale="0.45" aria-hidden="true"></canvas>
+      <canvas data-quantum-wave="coherent" data-opacity="0.45" data-speed="1.0" data-gain="1.15" data-mix="0.5" data-cols="320" aria-hidden="true"></canvas>
       <div class="container hero__grid">
         <div class="hero__copy">
           <span class="eyebrow" data-i18n="hero_eyebrow">Copenhagen · AI &amp; automation</span>
@@ -140,7 +140,11 @@
       </div>
     </section>
 
-    <section class="section section--plain sec" id="security" aria-labelledby="secTitle">
+        <div class="q-divider" data-quantum-divider aria-hidden="true">
+      <canvas></canvas>
+    </div>
+
+<section class="section section--plain sec" id="security" aria-labelledby="secTitle">
       <span class="sec__prism" aria-hidden="true"></span>
       <div class="container">
         <div class="sec__head">
@@ -1449,6 +1453,7 @@
     })();
   </script>
   <script src="assets/quantum-waves.js" defer></script>
-  <script src="assets/quantum-ui.js" defer></script>
+  <script src="assets/quantum-artifacts.js" defer></script>
+    <script src="assets/quantum-ui.js" defer></script>
 </body>
 </html>

@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Quantum Artifact: Aharonov-Bohm Ring Card</title>
+  <style>
+    :root {
+      --bg: #0b0d17;
+      --purple: #7c5cfc;
+      --cyan: #38bdf8;
+      --glass: rgba(255, 255, 255, 0.03);
+      --border: rgba(255, 255, 255, 0.08);
+      --text: #e2e8f0;
+      --muted: #94a3b8;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      min-height: 100vh;
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", sans-serif;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 2rem;
+    }
+    .card {
+      position: relative;
+      width: 340px;
+      height: 360px;
+      border-radius: 16px;
+      background: var(--glass);
+      border: 1px solid var(--border);
+      backdrop-filter: blur(14px);
+      overflow: hidden;
+      padding: 1.5rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08);
+    }
+    canvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+    .top, .bottom {
+      position: relative;
+      z-index: 2;
+      pointer-events: none;
+    }
+    .top h2 {
+      font-size: 1.1rem;
+      font-weight: 600;
+    }
+    .top p {
+      margin-top: 0.25rem;
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+    .bottom {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.78rem;
+      color: var(--cyan);
+    }
+  </style>
+</head>
+<body>
+  <div class="card" id="card">
+    <canvas id="c"></canvas>
+    <div class="top">
+      <h2>Aharonov-Bohm Ring</h2>
+      <p>Sweep across the card to tune enclosed magnetic flux.</p>
+    </div>
+    <div class="bottom" id="readout">flux: 0.00 phi0</div>
+  </div>
+  <script>
+    (function () {
+      const card = document.getElementById('card');
+      const canvas = document.getElementById('c');
+      const ctx = canvas.getContext('2d');
+      const readout = document.getElementById('readout');
+      const purple = [124, 92, 252];
+      const cyan = [56, 189, 248];
+      let w = 0, h = 0;
+      let pointer = { x: 0.5, active: false };
+      let t0 = performance.now();
+
+      function resize() {
+        const rect = card.getBoundingClientRect();
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        w = Math.floor(rect.width * dpr);
+        h = Math.floor(rect.height * dpr);
+        canvas.width = w;
+        canvas.height = h;
+      }
+
+      card.addEventListener('pointermove', (e) => {
+        const rect = card.getBoundingClientRect();
+        pointer.x = Math.max(0, Math.min(1, (e.clientX - rect.left) / rect.width));
+        pointer.active = true;
+      });
+      card.addEventListener('pointerleave', () => { pointer.active = false; });
+      window.addEventListener('resize', resize);
+
+      function frame(now) {
+        const t = (now - t0) * 0.001;
+        ctx.clearRect(0, 0, w, h);
+
+        const cx = w * 0.5;
+        const cy = h * 0.52;
+        const r = Math.min(w, h) * 0.28;
+        const flux = pointer.active ? (pointer.x - 0.5) * 4 * Math.PI : t * 0.9;
+        const vis = Math.cos(flux * 0.5);
+        const intensity = vis * vis;
+
+        readout.textContent = 'flux: ' + (flux / (2 * Math.PI)).toFixed(2) + ' phi0';
+
+        // Base ring
+        ctx.beginPath();
+        ctx.arc(cx, cy, r, 0, Math.PI * 2);
+        ctx.strokeStyle = 'rgba(124, 92, 252, 0.28)';
+        ctx.lineWidth = Math.max(1.5, r * 0.035);
+        ctx.stroke();
+
+        // Phase wave ring
+        const segs = 140;
+        ctx.beginPath();
+        for (let i = 0; i <= segs; i++) {
+          const ang = (i / segs) * Math.PI * 2;
+          const wave = Math.sin(ang * 9 - t * 2.8 + flux * 0.5) * r * 0.06 * (0.35 + 0.65 * intensity);
+          const px = cx + (r + wave) * Math.cos(ang);
+          const py = cy + (r + wave) * Math.sin(ang);
+          if (i === 0) ctx.moveTo(px, py);
+          else ctx.lineTo(px, py);
+        }
+        ctx.closePath();
+        const col = [
+          Math.round(purple[0] + (cyan[0] - purple[0]) * intensity),
+          Math.round(purple[1] + (cyan[1] - purple[1]) * intensity),
+          Math.round(purple[2] + (cyan[2] - purple[2]) * intensity),
+        ];
+        ctx.strokeStyle = 'rgba(' + col.join(',') + ',' + (0.3 + 0.65 * intensity) + ')';
+        ctx.lineWidth = Math.max(1.8, r * 0.045);
+        ctx.stroke();
+
+        // Output node glow
+        const ex = cx + r;
+        const ey = cy;
+        const glow = ctx.createRadialGradient(ex, ey, 0, ex, ey, r * 0.42);
+        glow.addColorStop(0, 'rgba(56, 189, 248,' + (0.85 * intensity) + ')');
+        glow.addColorStop(1, 'rgba(56, 189, 248, 0)');
+        ctx.fillStyle = glow;
+        ctx.beginPath();
+        ctx.arc(ex, ey, r * 0.42, 0, Math.PI * 2);
+        ctx.fill();
+
+        requestAnimationFrame(frame);
+      }
+
+      resize();
+      requestAnimationFrame(frame);
+    })();
+  </script>
+</body>
+</html>

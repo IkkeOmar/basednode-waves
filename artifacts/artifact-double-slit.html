@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Quantum Artifact: Double-Slit Interference</title>
+  <style>
+    :root {
+      --bg: #0b0d17;
+      --purple: #7c5cfc;
+      --cyan: #38bdf8;
+      --glass: rgba(11, 13, 23, 0.55);
+      --border: rgba(255, 255, 255, 0.08);
+      --text: #e2e8f0;
+      --muted: #94a3b8;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      width: 100%;
+      height: 100%;
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", sans-serif;
+      overflow: hidden;
+    }
+    canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      display: block;
+      cursor: crosshair;
+    }
+    .overlay {
+      position: fixed;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 2rem;
+      pointer-events: none;
+    }
+    .badge {
+      align-self: flex-start;
+      padding: 0.4rem 0.85rem;
+      border-radius: 999px;
+      background: var(--glass);
+      border: 1px solid var(--border);
+      backdrop-filter: blur(12px);
+      font-size: 0.78rem;
+      letter-spacing: 0.04em;
+      color: var(--cyan);
+    }
+    .hero-copy {
+      max-width: 560px;
+      margin: auto 0;
+    }
+    .hero-copy h1 {
+      font-size: clamp(2rem, 4.5vw, 3.4rem);
+      font-weight: 600;
+      letter-spacing: -0.025em;
+      line-height: 1.08;
+      background: linear-gradient(135deg, #f8fafc 20%, var(--cyan) 65%, var(--purple) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .hero-copy p {
+      margin-top: 0.85rem;
+      color: var(--muted);
+      font-size: 1rem;
+      line-height: 1.55;
+    }
+    .meta {
+      display: flex;
+      gap: 1.25rem;
+      flex-wrap: wrap;
+      font-size: 0.8rem;
+      color: var(--muted);
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    }
+  </style>
+</head>
+<body>
+  <canvas id="c"></canvas>
+  <div class="overlay">
+    <div class="badge">artifact-double-slit / hero background</div>
+    <div class="hero-copy">
+      <h1>Coherent by Design</h1>
+      <p>Two point sources interfering across the viewport. Move cursor to modulate relative phase and fringe sweep. Subtle enough to sit behind hero typography at 35-45% opacity.</p>
+    </div>
+    <div class="meta">
+      <span id="phase-readout">delta_phi: 0.00 rad</span>
+      <span>scale: 0.45</span>
+      <span>target: full-bleed hero</span>
+    </div>
+  </div>
+  <script>
+    (function () {
+      const canvas = document.getElementById('c');
+      const ctx = canvas.getContext('2d', { alpha: true });
+      const off = document.createElement('canvas');
+      const offCtx = off.getContext('2d');
+      const phaseEl = document.getElementById('phase-readout');
+
+      const scale = 0.45;
+      const purple = [124, 92, 252];
+      const cyan = [56, 189, 248];
+      let w = 0, h = 0, rw = 0, rh = 0, imgData = null;
+      let pointer = { x: 0.5, y: 0.5, active: false };
+      let t0 = performance.now();
+
+      function resize() {
+        const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
+        w = Math.max(1, Math.floor(window.innerWidth * dpr));
+        h = Math.max(1, Math.floor(window.innerHeight * dpr));
+        canvas.width = w;
+        canvas.height = h;
+        rw = Math.max(80, Math.floor(window.innerWidth * scale));
+        rh = Math.max(80, Math.floor(window.innerHeight * scale));
+        off.width = rw;
+        off.height = rh;
+        imgData = offCtx.createImageData(rw, rh);
+      }
+
+      window.addEventListener('resize', resize);
+      window.addEventListener('pointermove', (e) => {
+        pointer.x = e.clientX / Math.max(1, window.innerWidth);
+        pointer.y = e.clientY / Math.max(1, window.innerHeight);
+        pointer.active = true;
+      });
+      window.addEventListener('pointerleave', () => { pointer.active = false; });
+
+      function frame(now) {
+        const t = (now - t0) * 0.001;
+        const data = imgData.data;
+        const x1 = rw * 0.16;
+        const sep = rh * (0.14 + 0.035 * Math.sin(t * 0.35));
+        const y1 = rh * 0.5 - sep;
+        const y2 = rh * 0.5 + sep;
+        const pShift = pointer.active ? (pointer.x - 0.5) * Math.PI * 2.5 : Math.sin(t * 0.25) * 0.8;
+        phaseEl.textContent = 'delta_phi: ' + pShift.toFixed(2) + ' rad';
+
+        const k = 0.23;
+        const omega = 2.0;
+        let idx = 0;
+        for (let py = 0; py < rh; py++) {
+          for (let px = 0; px < rw; px++) {
+            const dx = px - x1;
+            const dy1 = py - y1;
+            const dy2 = py - y2;
+            const r1 = Math.sqrt(dx * dx + dy1 * dy1) + 1e-3;
+            const r2 = Math.sqrt(dx * dx + dy2 * dy2) + 1e-3;
+            const a1 = Math.sin(k * r1 - omega * t) / Math.pow(r1 * 0.055 + 1, 0.55);
+            const a2 = Math.sin(k * r2 - omega * t + pShift) / Math.pow(r2 * 0.055 + 1, 0.55);
+            const amp = (a1 + a2) * 0.5;
+            const intensity = Math.min(1, amp * amp * 1.55);
+            const mix = Math.max(0, Math.min(1, 0.5 + (r1 - r2) * 0.018));
+            data[idx++] = (purple[0] + (cyan[0] - purple[0]) * mix) * intensity;
+            data[idx++] = (purple[1] + (cyan[1] - purple[1]) * mix) * intensity;
+            data[idx++] = (purple[2] + (cyan[2] - purple[2]) * mix) * intensity;
+            data[idx++] = Math.floor(255 * intensity * 0.45);
+          }
+        }
+        offCtx.putImageData(imgData, 0, 0);
+        ctx.clearRect(0, 0, w, h);
+        ctx.imageSmoothingEnabled = true;
+        ctx.drawImage(off, 0, 0, w, h);
+        requestAnimationFrame(frame);
+      }
+
+      resize();
+      requestAnimationFrame(frame);
+    })();
+  </script>
+</body>
+</html>
