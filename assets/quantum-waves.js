@@ -66,6 +66,7 @@
 
     let mouseX = 0.5, mouseY = 0.5;
     let time = 0;
+    let scrollP = 0;
     let visible = true;
     let userPaused = false;
     let rafId = null;
@@ -361,8 +362,9 @@
     let io = null;
     if ('IntersectionObserver' in window) {
       io = new IntersectionObserver((entries) => {
-        visible = entries[0].isIntersecting && !userPaused;
-        if (visible) start();
+        visible = entries[0].isIntersecting;
+        if (visible && !userPaused) start();
+        else if (!visible && rafId) { cancelAnimationFrame(rafId); rafId = null; }
       }, { threshold: 0.02 });
       io.observe(canvas);
     }
@@ -376,13 +378,17 @@
       mode: mode,
       pause: function () {
         userPaused = true;
-        visible = false;
         if (rafId) { cancelAnimationFrame(rafId); rafId = null; }
       },
       resume: function () {
         userPaused = false;
-        visible = true;
-        start();
+        if (visible) start();
+      },
+      // scrolling scrubs the field: the animation clock advances with the scroll
+      // position, so the interference pattern moves while the page moves
+      setScroll: function (p) {
+        time += (p - scrollP) * 6.0;
+        scrollP = p;
       },
       destroy: function () {
         this.pause();

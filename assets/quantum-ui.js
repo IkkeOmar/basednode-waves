@@ -133,36 +133,108 @@
   }
 
   // ---------------------------------------------------------------- scroll
-  var ticking = false;
+  var ticking = false, bar = null, fill = null, head = null, barW = 0;
+  var fields = [], fieldMid = [];
+
+  // Offsets are measured once, never per scroll frame: reading layout inside the
+  // scroll loop forces a synchronous reflow on every tick.
+  function measure() {
+    fields = Array.prototype.slice.call(document.querySelectorAll('[data-quantum-wave]'));
+    fieldMid = fields.map(function (c) {
+      var r = c.getBoundingClientRect();
+      return r.top + global.scrollY + r.height / 2;
+    });
+    barW = bar ? bar.getBoundingClientRect().width : 0;
+  }
+
   function onScroll() {
     if (ticking) return;
     ticking = true;
     requestAnimationFrame(function () {
       ticking = false;
-      var doc = document.documentElement;
-      var max = Math.max(1, doc.scrollHeight - global.innerHeight);
-      var p = Math.min(1, Math.max(0, global.scrollY / max));
-      doc.style.setProperty('--q-scroll', p.toFixed(4));
-      doc.style.setProperty('--q-y-scroll', global.scrollY.toFixed(1) + 'px');
-      // the background fields drift with the page, so scrolling reads as motion in the field
-      var fields = document.querySelectorAll('[data-quantum-wave]');
-      for (var i = 0; i < fields.length; i++) {
-        var r = fields[i].getBoundingClientRect();
-        var mid = (r.top + r.height / 2) / global.innerHeight;   // 0 top .. 1 bottom
+      var max = Math.max(1, document.documentElement.scrollHeight - global.innerHeight);
+      var y = global.scrollY;
+      var p = Math.min(1, Math.max(0, y / max));
+
+      // transform only: the compositor can move these without a layout pass
+      if (fill) fill.style.transform = 'scaleX(' + p.toFixed(4) + ')';
+      if (head) head.style.transform = 'translate3d(' + (p * barW).toFixed(1) + 'px,0,0)';
+
+      var inst = global.QuantumWaves && global.QuantumWaves.instances;
+      if (inst) for (var i = 0; i < inst.length; i++) if (inst[i].setScroll) inst[i].setScroll(p);
+
+      for (var j = 0; j < fields.length; j++) {
+        var mid = (fieldMid[j] - y) / global.innerHeight;   // 0 top .. 1 bottom
         if (mid < 0) mid = 0; else if (mid > 1) mid = 1;
-        fields[i].style.setProperty('--q-drift', (mid - 0.5).toFixed(3));
+        fields[j].style.transform = 'translate3d(0,' + ((mid - 0.5) * 10).toFixed(2) + 'px,0) scale(1.06)';
       }
     });
+  }
+
+  // ------------------------------------------------------------ pause control
+  // Continuous ambient motion needs a way to stop it (WCAG 2.2.2).
+  var PAUSE_KEY = 'bn-waves-paused';
+  var pauseBtn = null;
+
+  function setPaused(on, remember) {
+    var QW = global.QuantumWaves;
+    if (QW) {
+      if (on) QW.pause();
+      else QW.resume();
+    }
+    if (pauseBtn) {
+      pauseBtn.setAttribute('aria-pressed', on ? 'true' : 'false');
+      pauseBtn.classList.toggle('is-paused', on);
+      pauseBtn.setAttribute('aria-label', label(on));
+    }
+    if (remember) { try { localStorage.setItem(PAUSE_KEY, on ? '1' : '0'); } catch (e) {} }
+  }
+
+  // The control has no visible text, so the label follows the page language.
+  function label(paused) {
+    var da = (document.documentElement.lang || 'en').toLowerCase().indexOf('da') === 0;
+    if (da) return paused ? 'Start bølgerne' : 'Sæt bølgerne på pause';
+    return paused ? 'Start the background waves' : 'Pause the background waves';
+  }
+
+  function buildPause() {
+    pauseBtn = document.createElement('button');
+    pauseBtn.type = 'button';
+    pauseBtn.className = 'q-pause';
+    pauseBtn.innerHTML = '<span class="q-pause__ico" aria-hidden="true"></span>';
+    pauseBtn.addEventListener('click', function () {
+      setPaused(pauseBtn.getAttribute('aria-pressed') !== 'true', true);
+    });
+    var host = document.querySelector('.footer__bottom') ||
+               document.querySelector('footer') || document.body;
+    host.appendChild(pauseBtn);
+    var saved = null;
+    try { saved = localStorage.getItem(PAUSE_KEY); } catch (e) {}
+    setPaused(saved === '1', false);
+    if (global.MutationObserver) {
+      new MutationObserver(function () {
+        var on = pauseBtn.getAttribute('aria-pressed') === 'true';
+        pauseBtn.setAttribute('aria-label', label(on));
+      }).observe(document.documentElement, { attributes: true, attributeFilter: ['lang'] });
+    }
   }
 
   function init() {
     var hosts = document.querySelectorAll('.btn, .scard, .chip');
     for (var i = 0; i < hosts.length; i++) hosts[i].setAttribute('data-q-hover', '');
-    var bar = document.createElement('div');
+    bar = document.createElement('div');
     bar.className = 'q-progress';
     bar.setAttribute('aria-hidden', 'true');
-    bar.appendChild(document.createElement('span'));
+    fill = document.createElement('span');
+    fill.className = 'q-progress__fill';
+    head = document.createElement('i');
+    head.className = 'q-progress__head';
+    bar.appendChild(fill);
+    bar.appendChild(head);
     document.body.appendChild(bar);
+    buildPause();
+    measure();
+    global.addEventListener('resize', measure, { passive: true });
 
     var sections = document.querySelectorAll('section, .sec, .pagehead');
     for (var j = 0; j < sections.length; j++) sections[j].setAttribute('data-q-reveal', '');
@@ -189,5 +261,5 @@
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
   else init();
 
-  global.QuantumUI = { enter: enter, leave: leave, refresh: onScroll };
+  global.QuantumUI = { enter: enter, leave: leave, refresh: onScroll, setPaused: setPaused };
 })(window);

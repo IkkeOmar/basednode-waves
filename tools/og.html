@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<style>
+  :root {
+    --bg: #0b0d17; --surface: #10131f; --line: #1e2336; --line-2: #2c3350;
+    --text: #e6e9f5; --text-2: #b9c0d4; --text-3: #8f96ad;
+    --accent: #7c5cfc; --accent-text: #a890ff;
+    --c-g2: #38bdf8; --c-g3: #818cf8;
+  }
+  html, body { margin: 0; padding: 0; background: var(--bg); }
+  body { width: 1200px; height: 630px; overflow: hidden; position: relative;
+         font-family: "Inter", "Segoe UI", system-ui, sans-serif; color: var(--text); }
+  .glow { position: absolute; inset: 0;
+          background:
+            radial-gradient(900px 520px at 78% 18%, rgba(124,92,252,0.30), transparent 60%),
+            radial-gradient(760px 520px at 12% 92%, rgba(56,189,248,0.20), transparent 62%),
+            var(--bg); }
+  .grid { position: absolute; inset: 0; opacity: .5;
+           background-image:
+             linear-gradient(rgba(255,255,255,.035) 1px, transparent 1px),
+             linear-gradient(90deg, rgba(255,255,255,.035) 1px, transparent 1px);
+           background-size: 60px 60px; }
+  .ghost { position: absolute; right: -120px; top: 90px; width: 620px; height: 620px;
+            opacity: .20; }
+  .ghost svg { width: 100%; height: 100%; }
+  .logo__links path { fill: none; stroke: #8f96ad; stroke-width: 2.4; stroke-linecap: round; }
+  .logo__sats circle { fill: #e6e9f5; }
+  .logo__hub { fill: #7c5cfc; }
+  .ghost .logo__links path { stroke: #a890ff; }
+  .ghost .logo__sats circle { fill: #38bdf8; }
+  .wrap { position: absolute; inset: 0; padding: 84px 92px; display: flex;
+           flex-direction: column; justify-content: space-between; }
+  .top { display: flex; align-items: center; gap: 22px; }
+  .top svg { width: 76px; height: 76px; }
+  .word { font-size: 40px; font-weight: 600; letter-spacing: -0.02em; }
+  h1 { margin: 0; font-size: 66px; line-height: 1.06; font-weight: 600;
+        letter-spacing: -0.03em; max-width: 760px; }
+  h1 em { font-style: normal; color: var(--accent-text); }
+  .foot { display: flex; align-items: center; gap: 18px; font-size: 24px;
+           color: #a9b0c4; letter-spacing: .01em; }
+  .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--c-g2); }
+</style></head>
+<body>
+  <div class="glow"></div><div class="grid"></div>
+  <div class="ghost"><svg class="logo__mark" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><g class="logo__links"><path d="M7 32A25 9 0 1 0 57 32A25 9 0 1 0 7 32Z"/><path d="M19.5 10.3A25 9 60 1 0 44.5 53.7A25 9 60 1 0 19.5 10.3Z"/><path d="M44.5 10.3A25 9 120 1 0 19.5 53.7A25 9 120 1 0 44.5 10.3Z"/></g><g class="logo__sats"><circle class="logo__sat" cx="32" cy="7" r="3.2"/><circle class="logo__sat" cx="53.7" cy="44.5" r="3.2"/><circle class="logo__sat" cx="10.3" cy="44.5" r="3.2"/></g><circle class="logo__hub" cx="32" cy="32" r="6"/></svg></div>
+  <div class="wrap">
+    <div class="top"><svg class="logo__mark" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><g class="logo__links"><path d="M7 32A25 9 0 1 0 57 32A25 9 0 1 0 7 32Z"/><path d="M19.5 10.3A25 9 60 1 0 44.5 53.7A25 9 60 1 0 19.5 10.3Z"/><path d="M44.5 10.3A25 9 120 1 0 19.5 53.7A25 9 120 1 0 44.5 10.3Z"/></g><g class="logo__sats"><circle class="logo__sat" cx="32" cy="7" r="3.2"/><circle class="logo__sat" cx="53.7" cy="44.5" r="3.2"/><circle class="logo__sat" cx="10.3" cy="44.5" r="3.2"/></g><circle class="logo__hub" cx="32" cy="32" r="6"/></svg><div class="word">BasedNode</div></div>
+    <h1>More customers, lower costs, and <em>less administration</em>.</h1>
+    <div class="foot"><span class="dot"></span>basednode.xyz</div>
+  </div>
+</body></html>
