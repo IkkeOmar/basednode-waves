@@ -176,6 +176,20 @@
   var PAUSE_KEY = 'bn-waves-paused';
   var pauseBtn = null;
 
+  // SMIL animation inside the figures follows the pause control and the
+  // reduced-motion setting, exactly like the canvases do.
+  function setSvgMotion(on) {
+    var svgs = document.querySelectorAll('svg');
+    for (var i = 0; i < svgs.length; i++) {
+      var s = svgs[i];
+      if (!s.pauseAnimations) continue;
+      try {
+        if (on) s.unpauseAnimations();
+        else s.pauseAnimations();
+      } catch (e) { /* older engines */ }
+    }
+  }
+
   function setPaused(on, remember) {
     var QW = global.QuantumWaves;
     if (QW) {
@@ -184,6 +198,7 @@
     }
     var QA = global.QuantumArtifacts;
     if (QA) QA.setPaused(on);
+    setSvgMotion(!on);
     if (pauseBtn) {
       pauseBtn.setAttribute('aria-pressed', on ? 'true' : 'false');
       pauseBtn.classList.toggle('is-paused', on);

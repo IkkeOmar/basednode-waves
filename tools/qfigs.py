@@ -41,6 +41,20 @@ def _hdr(t, key, x, y, **kw):
     return t.k(key, x=x, y=y, **kw)
 
 
+# ------------------------------------------------------------------ animation
+def travel(d, dur=3.2, begin=0.0, r=1.5, fill=C):
+    """A dot that runs along path d: the signal moving through the diagram."""
+    return (f'<circle r="{f(r)}" fill="{fill}"><animateMotion dur="{dur}s" '
+            f'begin="{begin}s" repeatCount="indefinite" path="{d}"/></circle>')
+
+
+def breathe(cx, cy, r, fill, dur=2.4, begin=0.0, grow=1.7):
+    """A node that breathes, so the eye has somewhere to rest."""
+    return (f'<circle cx="{f(cx)}" cy="{f(cy)}" r="{f(r)}" fill="{fill}">'
+            f'<animate attributeName="r" values="{f(r)};{f(r * grow)};{f(r)}" dur="{dur}s" '
+            f'begin="{begin}s" repeatCount="indefinite"/></circle>')
+
+
 # --------------------------------------------------------------- 1 missed calls
 def fig_missed(t):
     o = []
@@ -160,6 +174,8 @@ def fig_agents(t):
     # quadrant 1: a parameter sweep, one point is the optimum
     o.append(_hdr(t, "f_ag_c1", 10, 15, fill=T2))
     o.append(lattice(16, 28, 6, 2, 20, 13, LINE, T3, accent={(3, 1)}))
+    # the sweep scans the lattice, row by row
+    o.append(travel("M16 28L116 28L16 41L116 41", dur=4.4, r=1.4, fill=C))
     o.append(t.u(0, x=112, y=42, fill=P, size=7.4))
     o.append(_hdr(t, "f_ag_c1s", 10, 61, fill=T3))
     o.append(line(160, 6, 160, 68, LINE, SW2))
@@ -167,6 +183,8 @@ def fig_agents(t):
     o.append(_hdr(t, "f_ag_c2", 176, 15, fill=T2))
     o.append(curve([(176, 48), (190, 40), (204, 34), (218, 30), (232, 28)], T3, SW2))
     o.append(curve([(176, 50), (190, 41), (204, 35), (218, 31), (232, 29)], P, SW))
+    # the agent walks the curve toward the target
+    o.append(travel("M176 50L190 41L204 35L218 31L232 29", dur=3.4, r=1.5, fill=B))
     o.append(t.u(1, x=240, y=33, fill=T3, size=6.6))
     o.append(t.u(2, x=240, y=44, fill=B, size=7.0))
     o.append(_hdr(t, "f_ag_c2s", 176, 61, fill=T3))
@@ -174,7 +192,7 @@ def fig_agents(t):
     # quadrant 3: a resonance peak
     o.append(_hdr(t, "f_ag_c3", 10, 80, fill=T2))
     o.append(curve([(12, 116), (36, 114), (60, 104), (84, 88), (96, 86), (110, 100), (130, 112), (150, 116)], P, SW))
-    o.append(node(96, 86, 2.4, P))
+    o.append(breathe(96, 86, 2.4, P, dur=2.2))
     o.append(t.u(3, x=104, y=96, fill=T, size=9))
     o.append(t.u(4, x=104, y=107, fill=T3, size=6.2))
     o.append(_hdr(t, "f_ag_c3s", 10, 126, fill=T3))
@@ -185,6 +203,7 @@ def fig_agents(t):
         o.append(line(290, y, 308, y, P if i == 2 else T3, SW2))
         o.append(node(290, y, 1.9, P if i == 2 else T3))
     o.append(path("M290 91L290 102L290 113", T3, SW2, op=0.6))
+    o.append(travel("M290 91L290 102L290 113", dur=3.0, r=1.5, fill=P))
     o.append(t.u(5, x=156, y=94, fill=T3, size=6.8))
     o.append(t.u(6, x=156, y=105, fill=T2, size=6.8))
     o.append(t.u(7, x=156, y=116, fill=P, size=6.8))
@@ -204,16 +223,18 @@ def fig_digital(t):
         o.append(ring(11, y, 2.0, T3, SW2))
         o.append(line(14, y, 100, y, LINE, SW2))
         o.append(t.k(key, x=18, y=y + 2.5, fill=T3))
+        o.append(travel(f"M14 {f(y)}L100 {y}", dur=2.8, begin=round(i * 0.42, 2), r=1.2, fill=C))
     # the core: a quantum dot that the sources couple into
     o.append(panel(112, 8, 200, 142, LINE, SW2, SURF, 5))
     o.append(_hdr(t, "f_dig_hdr", 122, 17.5, fill=T))
-    o.append(node(300, 15, 2.0, B))
+    o.append(breathe(300, 15, 2.0, B, dur=2.0))
     o.append(t.u(0, x=294, y=17.5, fill=B, anchor="end", size=6.5))
     o.append(packet(122, 32, 120, 4.5, 0.5, 150, 16, P, SW))
+    o.append(travel("M122 32L242 32", dur=3.0, r=1.3, fill=C))
     o.append(t.k("f_dig_q1", x=136, y=43, fill=T, size=7.3))
     o.append(t.k("f_dig_q2", x=136, y=54, fill=T, size=7.3))
     o.append(t.k("f_dig_q3", x=136, y=64.5, fill=T, size=7.3))
-    o.append(node(125, 86, 6.5, P))
+    o.append(breathe(125, 86, 6.5, P, dur=3.2, grow=1.12))
     o.append(t.u(1, x=125, y=88.5, fill=WHITE, anchor="middle", size=6.4))
     o.append(t.k("f_dig_r0", x=137, y=88.5, fill=T, size=7.1))
     for i, (key, y) in enumerate((("f_dig_r1", 104), ("f_dig_r2", 118), ("f_dig_r3", 132))):
@@ -235,10 +256,12 @@ def fig_pipelines(t):
         o.append(ring(12, y, 2.0, T3, SW2))
         o.append(line(15, y, 150, 76, LINE, SW2))
         o.append(t.u(i, x=18, y=y + 2.5, fill=T3, size=6.5))
+        o.append(travel(f"M15 {f(y)}L150 76", dur=2.6, begin=round(i * 0.38, 2), r=1.3, fill=C))
     # collimator
     o.append(line(150, 62, 150, 90, T3, SW))
     o.append(line(156, 62, 156, 90, T3, SW))
     o.append(arrow(158, 76, 176, 76, P, SW, 3.0))
+    o.append(travel("M158 76L176 76", dur=1.4, begin=1.9, r=1.5, fill=P))
     # detector array: the clean table
     for r_ in range(5):
         for c in range(7):
@@ -319,6 +342,9 @@ def fig_products(t):
         o.append(line(x, y, x2, y2, LINE, SW2))
         o.append(line(x, y, ncx, ncy, LINE, SW2))
         o.append(ring(x, y, 2.2, T3, SW2))
+    # an electron runs round the nucleus
+    ring_d = "M" + "L".join(f"{f(x)} {f(y)}" for x, y in ring_pts) + "Z"
+    o.append(travel(ring_d, dur=4.2, r=1.4, fill=C))
     o.append(node(ncx, ncy, 3.0, P))
     o.append(t.k("f_prd_n1", x=16, y=105, fill=T))
     o.append(t.k("f_prd_s1", x=16, y=116, fill=T3))

@@ -212,7 +212,7 @@ def retext(tag, x=None, y=None, size=None, fill=None, anchor=None, weight=None, 
            extra=None):
     """Re-emit a retained <text> element at new coordinates, keeping its i18n key."""
     head = tag.split(">", 1)[0]
-    attrs = dict(re.findall(r'([a-zA-Z-]+)="([^"]*)"', head))
+    attrs = dict(re.findall(r'([a-zA-Z0-9_-]+)="([^"]*)"', head))
     inner = re.sub(r"^<text\b[^>]*>", "", tag, flags=re.S)
     inner = re.sub(r"</text>\s*$", "", inner, flags=re.S).strip()
     if x is not None:
