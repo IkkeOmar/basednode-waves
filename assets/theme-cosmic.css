@@ -744,3 +744,15 @@ html.is-motion-off *::after {
   border-radius: 50%;
   background: var(--text-3);
 }
+
+
+.faq__fig {
+  margin: 18px 0 6px;
+  max-width: 520px;
+}
+
+.faq__fig .sfig {
+  display: block;
+  width: 100%;
+  height: auto;
+}

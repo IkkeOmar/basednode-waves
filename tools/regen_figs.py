@@ -15,6 +15,8 @@ FIG_KEYS = {
     "f_pip_b": "v3_pipelines", "f_cst_t": "v3_cost", "f_hst_b": "v3_hosting",
     "f_prd_t1": "v3_products", "f_sec_b": "v3_security",
     "cc_b": "case-cost", "cd_in": "case-docs", "ct_in": "case-triage",
+    "fc_call": "faq-call", "fw_l1": "faq-who", "ft_1": "faq-time",
+    "fp_1": "faq-pay", "fg_in": "faq-gdpr", "fa_a1": "faq-ai",
 }
 SVG_RE = re.compile(r"<svg\b.*?</svg>", re.S)
 TEXT_RE = re.compile(r"<text\b.*?</text>", re.S)

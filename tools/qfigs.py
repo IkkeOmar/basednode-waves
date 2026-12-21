@@ -476,6 +476,118 @@ def fig_case_triage(t):
     return svg("0 0 320 94", "".join(o),
                label="A lattice of tickets, most closed in place, three handed to a person")
 
+
+# -------------------------------------------------------------- faq figures
+# Six answers carried a wall of text. Each one now has a diagram that shows the
+# structure of the answer, using the same vocabulary as the service figures.
+
+def fig_faq_call(t):
+    """A call comes in, splits into three steps, and ends in a booked slot."""
+    o = []
+    o.append(ring(44, 68, 7, P, SW))
+    o.append(node(44, 68, 2.4, P))
+    o.append(t.k("fc_call", x=44, y=46, fill=T, anchor="middle", size=10))
+    for i, y in enumerate((34, 68, 102)):
+        o.append(line(52, 68, 202, y, LINE, SW))
+        o.append(ring(210, y, 6, T3, SW))
+        o.append(node(210, y, 2.0, C))
+        o.append(travel(f"M52 68L202 {f(y)}", dur=2.6, begin=round(i * 0.4, 2), r=1.4, fill=C))
+        o.append(t.k(f"fc_n{i + 1}", x=226, y=f(y + 4), fill=T2, size=10))
+        o.append(line(330, y, 360, 68, LINE, SW))
+        o.append(travel(f"M330 {f(y)}L360 68", dur=1.8, begin=round(0.7 + i * 0.4, 2), r=1.3, fill=P))
+    o.append(rect(360, 46, 144, 44, P, SW2, rx=6, fill=SURF))
+    o.append(path("M376 68l6 6 12-12", P, SW2))
+    o.append(t.k("fc_booked", x=402, y=72, fill=T, size=10))
+    o.append(t.k("fc_sms", x=14, y=128, fill=T3, size=9))
+    return svg("0 0 520 136", "".join(o),
+               label="A call splitting into three steps and ending in a booked slot")
+
+
+def fig_faq_who(t):
+    """Five kinds of small business, and one idea that has no systems yet."""
+    o = []
+    xs = (24, 104, 184, 264, 344, 424)
+    counts = (3, 5, 4, 6, 8, 1)
+    for i, x in enumerate(xs):
+        last = i == 5
+        if last:
+            o.append(ring(x + 36, 48, 22, P, SW, dash="3 4"))
+            o.append(pulse(node(x + 36, 48, 2.6, P), dur=2.8, values="1;0.45;1"))
+        else:
+            o.append(rect(x, 22, 72, 52, LINE, SW2, rx=6, fill=SURF))
+            for j in range(counts[i]):
+                o.append(node(x + 16 + (j % 3) * 20, 34 + (j // 3) * 16,
+                              2.0, C if j % 2 == 0 else T3))
+        o.append(t.k(f"fw_l{i + 1}", x=x + 36, y=96,
+                     fill=T if last else T2, anchor="middle", size=9.5))
+    return svg("0 0 520 108", "".join(o),
+               label="Five kinds of small business, and one idea with no systems yet")
+
+
+def fig_faq_time(t):
+    """Three packets of increasing length on one time axis."""
+    o = []
+    o.append(line(14, 86, 506, 86, LINE, SW))
+    for x in (14, 126, 238, 350, 462):
+        o.append(line(x, 82, x, 90, LINE, SW))
+    for y, w, key in ((26, 60, "ft_1"), (50, 190, "ft_2"), (74, 300, "ft_3")):
+        o.append(packet(14, y, w, 7, 0.42, w / 2, w / 5, P, SW))
+        o.append(t.k(key, x=14 + w + 12, y=y + 4, fill=T2, size=10))
+        o.append(travel(f"M14 {f(y)}L{f(14 + w)} {f(y)}", dur=round(w / 60, 2), r=1.4, fill=P))
+    return svg("0 0 520 100", "".join(o),
+               label="Three wave packets of increasing length on one time axis")
+
+
+def fig_faq_pay(t):
+    """Three ways to settle: a fixed block, or a share that grows."""
+    o = []
+    for i, (key, y, dim) in enumerate((("fp_1", 20, False), ("fp_2", 52, False), ("fp_3", 84, True))):
+        op = 0.55 if dim else 1.0
+        o.append(rect(14, y, 492, 26, LINE, SW2, rx=6, fill=SURF, op=op))
+        o.append(t.k(key, x=30, y=y + 17, fill=T3 if dim else T2, size=10))
+        if i == 0:
+            o.append(rect(300, y + 8, 70, 10, P, SW2, rx=2, fill="var(--accent-text)", op=op))
+        else:
+            o.append(curve([(300, y + 19), (360, y + 17), (430, y + 13), (490, y + 7)], P, SW2, op=op))
+            o.append(travel(f"M300 {f(y + 19)}L490 {f(y + 7)}", dur=2.4, r=1.3,
+                            fill=T3 if dim else P))
+    return svg("0 0 520 112", "".join(o),
+               label="Three ways to settle: a fixed block, or a share that grows")
+
+
+def fig_faq_gdpr(t):
+    """Your data inside a closed boundary, with one documented line out."""
+    o = []
+    o.append(rect(14, 20, 300, 76, P, SW2, rx=8, fill=SURF))
+    o.append(t.k("fg_in", x=30, y=42, fill=T, size=10))
+    pts = ((60, 70), (110, 62), (160, 74), (210, 64), (260, 72))
+    for i, (cx, cy) in enumerate(pts):
+        o.append(node(cx, cy, 2.4, C if i % 2 == 0 else T3))
+        if i:
+            o.append(line(pts[i - 1][0], pts[i - 1][1], cx, cy, LINE, SW))
+    o.append(line(314, 58, 384, 58, T3, SW, dash="3 4"))
+    o.append(travel("M314 58L384 58", dur=2.6, r=1.4, fill=P))
+    o.append(ring(396, 58, 7, T3, SW))
+    o.append(node(396, 58, 2.2, T3))
+    o.append(t.k("fg_out", x=400, y=38, fill=T2, anchor="middle", size=9.5))
+    o.append(t.k("fg_note", x=14, y=114, fill=T3, size=9))
+    return svg("0 0 520 124", "".join(o),
+               label="Your data inside a closed boundary, with one documented line out")
+
+
+def fig_faq_ai(t):
+    """Two legal duties, each with its tick."""
+    o = []
+    for k1, k2, y in (("fa_a1", "fa_a2", 20), ("fa_b1", "fa_b2", 58)):
+        o.append(rect(14, y, 492, 30, LINE, SW2, rx=6, fill=SURF))
+        o.append(pulse(rect(28, y + 8, 14, 14, P, SW2, rx=3, fill="var(--accent-text)"),
+                       dur=3.0, begin=0.0 if y < 40 else 1.2, values="1;0.6;1"))
+        o.append(path(f"M32 {f(y + 15)}l3 3 6-6", BG, SW2))
+        o.append(t.k(k1, x=54, y=y + 19, fill=T, size=10))
+        o.append(t.k(k2, x=250, y=y + 19, fill=T2, size=10))
+    return svg("0 0 520 100", "".join(o),
+               label="Two legal duties, each with a tick")
+
 FIGS = {
     "v3_missed-call": fig_missed,
     "v3_local": fig_local,
@@ -491,6 +603,12 @@ FIGS = {
     "case-cost": fig_case_cost,
     "case-docs": fig_case_docs,
     "case-triage": fig_case_triage,
+    "faq-call": fig_faq_call,
+    "faq-who": fig_faq_who,
+    "faq-time": fig_faq_time,
+    "faq-pay": fig_faq_pay,
+    "faq-gdpr": fig_faq_gdpr,
+    "faq-ai": fig_faq_ai,
 }
 
 
