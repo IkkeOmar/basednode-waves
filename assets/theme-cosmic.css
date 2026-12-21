@@ -548,3 +548,53 @@ html {
     animation: none !important;
   }
 }
+
+/* ---------- taste pass ---------- */
+
+/* Short headings break evenly instead of leaving one word on the last line,
+   and body copy stops with a widow. */
+h1, h2, h3 {
+  text-wrap: balance;
+}
+
+p, li, .lead, .scard__out, .card p {
+  text-wrap: pretty;
+}
+
+/* 24ch forced section headings into three or four lines at desktop size. */
+h2 {
+  max-width: 30ch;
+}
+
+/* The primary action is the one lit object on the page: a bright surface with a
+   violet glow underneath, rather than a flat pill. */
+.btn--primary {
+  background: linear-gradient(180deg, #ffffff 0%, #dde2f7 100%);
+  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.7) inset,
+              0 12px 32px -14px rgba(124, 92, 252, 0.75);
+}
+
+.btn--primary:hover {
+  background: linear-gradient(180deg, #ffffff 0%, #cfc6ff 100%);
+}
+
+/* The secondary action gets a readable edge and leans toward the accent. */
+.btn--ghost {
+  border-color: rgba(233, 236, 245, 0.28);
+}
+
+.btn--ghost:hover {
+  border-color: var(--accent-text);
+  background: rgba(124, 92, 252, 0.12);
+}
+
+/* Glass panels catch a little light along their top edge. */
+.card,
+.sys {
+  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.07) inset, var(--shadow);
+}
+
+::selection {
+  background: rgba(124, 92, 252, 0.38);
+  color: var(--text);
+}
