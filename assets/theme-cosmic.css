@@ -658,12 +658,35 @@ html.is-motion-off *::after {
   content: "";
   position: absolute;
   left: 16px;
-  top: 50%;
+  top: calc(14px + 0.72em);
   width: 9px;
   height: 5px;
   border-left: 1.6px solid var(--accent);
   border-bottom: 1.6px solid var(--accent);
-  transform: translateY(-60%) rotate(-45deg);
+  transform: translateY(-50%) rotate(-45deg);
+}
+
+/* The three starting points: the links line up across the cards whatever the
+   length of the sentence above them, and they read as links rather than text. */
+#start .card {
+  display: flex;
+  flex-direction: column;
+}
+
+#start .card__list--ico {
+  margin-top: auto;
+  padding-top: 14px;
+}
+
+#start .card__list--ico a {
+  color: var(--accent-text);
+  text-decoration: none;
+}
+
+#start .card__list--ico a:hover,
+#start .card__list--ico a:focus-visible {
+  text-decoration: underline;
+  text-underline-offset: 3px;
 }
 
 .spec--guide {
