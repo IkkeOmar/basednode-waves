@@ -620,3 +620,14 @@ h2 {
   background: rgba(124, 92, 252, 0.38);
   color: var(--text);
 }
+
+
+/* Pausing has to stop the CSS motion as well, or the control only half works.
+   Animations freeze in place rather than snapping to their end state. */
+html.is-motion-off *,
+html.is-motion-off *::before,
+html.is-motion-off *::after {
+  animation-play-state: paused !important;
+  transition-duration: 0.001ms !important;
+  transition-delay: 0s !important;
+}

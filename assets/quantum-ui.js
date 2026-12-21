@@ -91,6 +91,7 @@
   }
 
   function frame(now) {
+    if (motionOff) { raf = 0; return; }
     var time = (now - t0) * 0.001;
     alpha += (want - alpha) * 0.14;
     if (want === 0 && alpha < 0.02) { raf = 0; return; }
@@ -100,7 +101,7 @@
   }
 
   function start() {
-    if (!raf) raf = requestAnimationFrame(frame);
+    if (!raf && !motionOff) raf = requestAnimationFrame(frame);
   }
 
   function enter(el) {
@@ -148,7 +149,7 @@
   }
 
   function onScroll() {
-    if (ticking) return;
+    if (ticking || motionOff) return;
     ticking = true;
     requestAnimationFrame(function () {
       ticking = false;
@@ -175,6 +176,7 @@
   // Continuous ambient motion needs a way to stop it (WCAG 2.2.2).
   var PAUSE_KEY = 'bn-waves-paused';
   var pauseBtn = null;
+  var motionOff = false;   // true while the pause control or reduced motion is on
 
   // SMIL animation inside the figures follows the pause control and the
   // reduced-motion setting, exactly like the canvases do.
@@ -191,6 +193,10 @@
   }
 
   function setPaused(on, remember) {
+    motionOff = !!on;
+    // the stylesheet freezes every CSS animation and transition on this class,
+    // so pausing is not only about the canvases
+    document.documentElement.classList.toggle('is-motion-off', motionOff);
     var QW = global.QuantumWaves;
     if (QW) {
       if (on) QW.pause();
@@ -227,7 +233,9 @@
     host.appendChild(pauseBtn);
     var saved = null;
     try { saved = localStorage.getItem(PAUSE_KEY); } catch (e) {}
-    setPaused(saved === '1', false);
+    // a reduced-motion visitor gets no motion at all, whatever they saved before;
+    // the button still lets them start it on purpose
+    setPaused(reduce || saved === '1', false);
     if (global.MutationObserver) {
       new MutationObserver(function () {
         var on = pauseBtn.getAttribute('aria-pressed') === 'true';
