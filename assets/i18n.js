@@ -1,6 +1,18 @@
 window.BN_I18N = {
   "home": {
     "da": {
+      "cc_b": "Før",
+      "cc_bv": "100.000 DKK",
+      "cc_a": "Efter",
+      "cc_av": "under 1.000 DKK",
+      "cd_in": "PDF'er ind",
+      "cd_out": "Bogført",
+      "cd_ok": "Kun et menneske ved afvigelser",
+      "ct_in": "Sager ind",
+      "ct_out": "Sendes videre",
+      "ct_human": "Menneske",
+      "ct_ok": "Reglerne kan ikke omgås",
+
       "start_title": "Hvor begynder vi?",
       "start_desc": "Tre udgangspunkter. Vælg det, der ligner din uge, så viser jeg de systemer, der passer til den.",
       "start1_title": "Jeg mister kunder",

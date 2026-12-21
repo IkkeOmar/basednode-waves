@@ -699,3 +699,18 @@ html.is-motion-off *::after {
   color: var(--text-3);
   font-size: 0.9rem;
 }
+
+
+.case__fig {
+  margin: 18px 0 0;
+  padding: 12px 12px 10px;
+  border: 1px solid var(--line-2);
+  border-radius: 12px;
+  background: var(--surface);
+}
+
+.case__fig .sfig {
+  display: block;
+  width: 100%;
+  height: auto;
+}
