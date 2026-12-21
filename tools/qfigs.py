@@ -48,6 +48,16 @@ def travel(d, dur=3.2, begin=0.0, r=1.5, fill=C):
             f'begin="{begin}s" repeatCount="indefinite" path="{d}"/></circle>')
 
 
+def pulse(tag, dur=2.6, begin=0.0, values="1;0.55;1"):
+    """Make an existing self-closing element breathe in opacity."""
+    if not tag.endswith("/>"):
+        return tag
+    name = tag[1:].split()[0].rstrip(">")
+    anim = (f'<animate attributeName="opacity" values="{values}" dur="{dur}s" '
+            f'begin="{begin}s" repeatCount="indefinite"/>')
+    return tag[:-2] + ">" + anim + f"</{name}>"
+
+
 def breathe(cx, cy, r, fill, dur=2.4, begin=0.0, grow=1.7):
     """A node that breathes, so the eye has somewhere to rest."""
     return (f'<circle cx="{f(cx)}" cy="{f(cy)}" r="{f(r)}" fill="{fill}">'
@@ -64,11 +74,15 @@ def fig_missed(t):
     o.append(wave(12, 46, 128, 5.5, 0.55, 0.0, T3, SW))
     o.append(barrier(146, 30, 9, 32, T3, SW))
     o.append(packet(96, 46, 44, 4.0, 0.55, 118, 9, T3, SW2, op=0.75))
+    # the calls keep arriving and keep being stopped at the barrier
+    o.append(travel("M12 46L140 46", dur=3.0, r=1.4, fill=T3))
     o.append(line(12, 62, 232, 62, LINE, SW2))
     # after: the barrier is low, the packets go through
     o.append(_hdr(t, "f_mc_t3", 12, 75, fill=T))
     o.append(t.u(0, x=232, y=75, fill=P, anchor="end"))
     o.append(wave(12, 96, 220, 6.5, 0.55, 0.0, P, SW))
+    # after, they pass straight through
+    o.append(travel("M12 96L232 96", dur=2.6, r=1.5, fill=P))
     o.append(barrier(146, 90, 9, 12, P, SW, hatch=False))
     o.append(line(12, 110, 232, 110, LINE, SW2))
     for x in (12, 122, 232):
@@ -78,13 +92,13 @@ def fig_missed(t):
     o.append(t.u(3, x=232, y=118, fill=T3, anchor="end"))
     # the SMS as an emitted photon: a card with a node and an outgoing arrow
     o.append(panel(242, 26, 70, 88, P, SW, SURF, 4))
-    o.append(node(250, 34, 2.2, P))
+    o.append(breathe(250, 34, 2.2, P, dur=2.4))
     o.append(arrow(254, 34, 268, 34, P, SW2, 2.6))
     o.append(t.u(4, x=272, y=36, fill=P, size=6.6))
     o.append(t.k("f_mc_s1", x=250, y=52, fill=T, size=7.0))
     o.append(t.k("f_mc_s2", x=250, y=62, fill=T, size=7.0))
     o.append(t.k("f_mc_s3", x=250, y=72, fill=T, size=7.0))
-    o.append(rect(256, 81, 44, 14, P, SW2, fill="var(--accent-text)", rx=7))
+    o.append(pulse(rect(256, 81, 44, 14, P, SW2, fill="var(--accent-text)", rx=7), dur=3.0))
     o.append(t.k("f_mc_btn", x=278, y=90.5, fill=BG, anchor="middle"))
     o.append(t.k("f_mc_sent", x=250, y=106, fill=T3, size=6.5))
     return svg("0 0 320 128", "".join(o),
@@ -100,6 +114,7 @@ def fig_local(t):
     before = [0.16, 0.22, 0.18, 0.26, 0.2, 0.3, 0.24, 0.2, 0.28, 0.22, 0.18, 0.26,
               0.2, 0.24, 0.16, 0.22, 0.18, 0.26, 0.2, 0.22, 0.16, 0.14]
     o.append(fringes(12, 28, 132, 56, before, T3, T3, sw=1.8))
+    o.append(travel("M12 56L144 56", dur=3.8, r=1.3, fill=T3))
     o.append(line(12, 84, 144, 84, LINE, SW2))
     o.append(line(60, 28, 60, 90, T3, SW2, dash="2 2.5", op=0.8))
     o.append(ring(60, 90, 2.6, T3, SW2, dash="1.6 1.6"))
@@ -107,14 +122,15 @@ def fig_local(t):
     # after: three sharp principal maxima
     after = [0.2, 0.34, 0.92, 0.34, 0.2, 0.2, 0.36, 0.98, 0.36, 0.2, 0.22, 0.4, 0.86, 0.36, 0.2]
     o.append(fringes(164, 26, 146, 40, after, P, T3, sw=2.2))
+    o.append(travel("M164 46L310 46", dur=3.0, r=1.4, fill=P))
     o.append(line(164, 66, 310, 66, LINE, SW2))
     o.append(node(184, 44, 7.5, "var(--accent-text)"))
     o.append(t.u(0, x=184, y=47, fill=BG, anchor="middle"))
     o.append(t.k("f_loc_p1", x=196, y=42, fill=T))
     o.append(t.k("f_loc_rev", x=196, y=52.5, fill=P))
-    o.append(node(180, 76, 2.2, C))
+    o.append(breathe(180, 76, 2.2, C, dur=2.4, begin=0.0))
     o.append(t.k("f_loc_p2", x=188, y=79, fill=T))
-    o.append(node(180, 99, 2.2, C))
+    o.append(breathe(180, 99, 2.2, C, dur=2.4, begin=0.6))
     o.append(t.k("f_loc_p3", x=188, y=102, fill=T3))
     return svg("0 0 320 128", "".join(o),
                label="A diffuse pattern before, three sharp maxima after")
@@ -127,17 +143,20 @@ def fig_marketing(t):
     # before: two sources out of phase, the sum cancels
     o.append(wave(14, 26, 186, 4.0, 0.42, 0.0, T3, SW2))
     o.append(wave(14, 26, 186, 4.0, 0.42, math.pi, T3, SW2, op=0.7))
+    o.append(travel("M14 26L200 26", dur=3.6, r=1.3, fill=T3))
     o.append(line(14, 38, 200, 38, T3, SW2, dash="2 3", op=0.7))
     o.append(_hdr(t, "f_mkt_a", 14, 68, fill=T))
     # after: in phase, the sum adds up
     o.append(wave(14, 80, 186, 4.0, 0.42, 0.0, P, SW2))
     o.append(wave(14, 80, 186, 4.0, 0.42, 0.0, C, SW2, op=0.8))
     o.append(wave(14, 100, 186, 9.0, 0.42, 0.0, P, SW))
+    o.append(travel("M14 80L200 80", dur=2.8, r=1.4, fill=C))
     o.append(node(262, 88, 8.5, "var(--accent-text)"))
     o.append(t.u(0, x=262, y=91, fill=BG, anchor="middle"))
     o.append(t.k("f_mkt_ok", x=262, y=106, fill=T, anchor="middle"))
     for i, x in enumerate((16, 24, 32)):
         o.append(node(x, 118, 1.9, C if i == 2 else T3))
+    o.append(breathe(32, 118, 1.9, C, dur=2.2))
     o.append(t.k("f_mkt_ft", x=42, y=121, fill=T3))
     return svg("0 0 320 128", "".join(o),
                label="Two waves out of phase before, in phase after")
@@ -154,12 +173,16 @@ def fig_workflow(t):
         o.append(line(xs[i], ys[i], xs[i + 1], ys[i + 1], LINE, SW2, dash="2 2.5"))
     for x, y in zip(xs, ys):
         o.append(ring(x, y, 1.8, T3, SW2))
+    # the loose chain wanders from node to node
+    o.append(travel("M" + "L".join(f"{f(x)} {f(y)}" for x, y in zip(xs, ys)),
+                    dur=4.2, r=1.3, fill=T3))
     o.append(line(14, 46, 306, 46, LINE, SW2))
     # after: one coherent flow through three couplers
     o.append(_hdr(t, "f_wf_a", 152, 60, fill=T))
     o.append(wave(152, 72, 154, 5.0, 0.5, 0.0, P, SW))
-    for x in (164, 229, 294):
-        o.append(node(x, 72, 2.6, P))
+    o.append(travel("M152 72L306 72", dur=2.6, r=1.5, fill=C))
+    for i, x in enumerate((164, 229, 294)):
+        o.append(breathe(x, 72, 2.6, P, dur=2.4, begin=round(i * 0.5, 2)))
     o.append(t.k("f_wf_s1", x=164, y=86, fill=T3))
     o.append(t.k("f_wf_s2", x=229, y=86, fill=T3, anchor="middle"))
     o.append(t.k("f_wf_s3", x=294, y=86, fill=C, anchor="end"))
@@ -285,11 +308,13 @@ def fig_cost(t):
         y = 48 + i * 7
         o.append(line(14, y, 24, y, T3, SW2))
     o.append(line(14, 48, 14, 104, T3, SW2))
+    # climbing the tall ladder takes a while
+    o.append(travel("M19 104L19 48", dur=3.6, r=1.3, fill=T3))
     o.append(t.k("f_cst_w1", x=30, y=56.5, fill=T, size=6.5))
     o.append(t.k("f_cst_w2", x=30, y=76, fill=T3, size=6.5))
     o.append(t.k("f_cst_bf", x=22, y=108, fill=T3))
     # the saving badge between the two ladders
-    o.append(rect(140, 50, 38, 16, P, SW2, fill="var(--accent-text)", rx=8))
+    o.append(pulse(rect(140, 50, 38, 16, P, SW2, fill="var(--accent-text)", rx=8), dur=2.8))
     o.append(t.u(1, x=159, y=61, fill=BG, anchor="middle"))
     # after: a short ladder, one clean transition
     o.append(t.k("f_cst_a", x=194, y=38, fill=B))
@@ -298,6 +323,8 @@ def fig_cost(t):
         y = 52 + i * 9
         o.append(line(186, y, 196, y, P, SW))
     o.append(line(186, 52, 186, 78, P, SW))
+    # the short one takes a moment
+    o.append(travel("M191 78L191 52", dur=1.8, r=1.4, fill=P))
     o.append(t.k("f_cst_sav", x=246, y=58.5, fill=B, anchor="middle", size=6.6))
     o.append(rect(196, 72, 76, 14, P, SW2, fill="var(--accent-text)", rx=7))
     o.append(t.k("f_cst_ok", x=234, y=81.5, fill=BG, anchor="middle", size=6.7))
@@ -313,9 +340,12 @@ def fig_hosting(t):
     o.append(t.k("f_hst_b", x=33, y=21.5, fill=T3))
     # the three rows are bound states of one well, with a backup well and a photon
     o.append(path("M10 42V124H40V42", T3, SW))
+    # the workload settles into the well
+    o.append(travel("M25 42L25 120", dur=3.2, r=1.3, fill=C))
     for i, y in enumerate((66, 93, 120)):
         o.append(line(14, y, 36, y, P if i == 1 else T3, SW2))
-        o.append(node(40, y, 2.2, C if i == 0 else P if i == 1 else B))
+        o.append(breathe(40, y, 2.2, C if i == 0 else P if i == 1 else B,
+                         dur=2.4, begin=round(i * 0.8, 2)))
     o.append(path("M226 82V94H240V82", T3, SW2, op=0.8))
     o.append(arrow(58, 60, 74, 48, B, SW2, 2.6))
     o.append(t.k("f_hst_r1", x=50, y=60, fill=T))
@@ -373,6 +403,11 @@ def fig_security(t):
                      missing={(1, 1), (4, 0), (2, 3), (5, 2)}))
     o.append(lattice(184, 30, 6, 4, 22, 17, LINE, T3,
                      accent={(1, 1), (4, 0), (2, 3), (5, 2)}))
+    # each gap is closed on the far side
+    for i, (c, r_) in enumerate(((1, 1), (4, 0), (2, 3), (5, 2))):
+        o.append(travel(f"M{f(20 + c * 22)} {f(30 + r_ * 17)}"
+                        f"L{f(184 + c * 22)} {f(30 + r_ * 17)}",
+                        dur=3.4, begin=round(i * 0.25, 2), r=1.3, fill=C))
     # the written report: three ruled lines
     for i, y in enumerate((96, 101, 106)):
         o.append(line(184 + i * 4, y, 232 - i * 6, y, P if i == 0 else T3, SW2))
