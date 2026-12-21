@@ -566,6 +566,28 @@ h2 {
   max-width: 30ch;
 }
 
+/* The hero headline was set to 4.2rem inside a 14ch column, which wrapped it
+   onto five lines and pushed both actions below the fold on a laptop screen.
+   It now takes four lines at a size that still carries the page. */
+.hero__copy h1 {
+  font-size: clamp(2.3rem, 1.2rem + 3vw, 3.5rem);
+  max-width: 18ch;
+}
+
+.hero__copy .lead {
+  max-width: 100%;
+}
+
+/* A laptop browser window is nearer 780px tall than 900, so the stack above the
+   actions is tightened until both buttons clear the fold there too. */
+.hero {
+  padding-block: clamp(36px, 4vw, 64px) clamp(40px, 5vw, 80px);
+}
+
+.hero__copy {
+  gap: 20px;
+}
+
 /* The primary action is the one lit object on the page: a bright surface with a
    violet glow underneath, rather than a flat pill. */
 .btn--primary {
