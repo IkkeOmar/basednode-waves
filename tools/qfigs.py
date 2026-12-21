@@ -416,6 +416,65 @@ def fig_security(t):
                label="A lattice with four vacancies before, sealed after")
 
 
+
+# ------------------------------------------------------------- case figures
+# Three small figures for the proof section, which had none: one per case, each
+# carrying the number the case is about instead of leaving it in a paragraph.
+
+def fig_case_cost(t):
+    o = []
+    # before: the whole monthly bill
+    o.append(t.k("cc_b", x=12, y=30, fill=T3, size=8.0))
+    o.append(rect(50, 20, 170, 13, T3, SW2, rx=3))
+    o.append(t.k("cc_bv", x=228, y=30, fill=T3, size=7.2))
+    o.append(travel("M50 26.5L220 26.5", dur=4.4, r=1.3, fill=T3))
+    # after: a sliver of it
+    o.append(t.k("cc_a", x=12, y=68, fill=T, size=8.0))
+    o.append(rect(50, 58, 5, 13, P, SW2, rx=2, fill="var(--accent-text)"))
+    o.append(t.k("cc_av", x=63, y=68, fill=P, size=7.2))
+    o.append(travel("M50 64.5L55 64.5", dur=1.1, r=1.3, fill=P))
+    return svg("0 0 320 84", "".join(o),
+               label="A long bar for the old monthly bill, a very short one after")
+
+
+def fig_case_docs(t):
+    o = []
+    o.append(t.k("cd_in", x=14, y=14, fill=T3, size=7.5))
+    for i, x in enumerate((14, 42, 70, 98)):
+        y = 22 if i % 2 == 0 else 32
+        o.append(rect(x, y, 22, 28, T3, SW2, rx=2))
+        o.append(line(x + 4, y + 9, x + 18, y + 9, T3, SW2, op=0.7))
+        o.append(line(x + 4, y + 15, x + 14, y + 15, T3, SW2, op=0.7))
+        o.append(travel(f"M{f(x + 11)} {f(y + 14)}L152 44", dur=2.6,
+                        begin=round(i * 0.5, 2), r=1.2, fill=C))
+    o.append(arrow(128, 44, 146, 44, P, SW2, 2.6))
+    o.append(t.k("cd_out", x=152, y=14, fill=T, size=7.5))
+    o.append(panel(152, 22, 152, 50, LINE, SW2, SURF, 4))
+    for i, y in enumerate((34, 46, 58)):
+        o.append(line(160, y, 296, y, LINE, SW2))
+        o.append(node(160, y, 1.6, P if i == 0 else T3))
+    o.append(t.k("cd_ok", x=296, y=86, fill=T3, anchor="end", size=7.0))
+    return svg("0 0 320 94", "".join(o),
+               label="Four documents read and posted into one ledger")
+
+
+def fig_case_triage(t):
+    o = []
+    o.append(t.k("ct_in", x=14, y=14, fill=T3, size=7.5))
+    missing = {(4, 0), (2, 2), (5, 1)}
+    accent = {(c, r_) for r_ in range(3) for c in range(6)} - missing
+    o.append(lattice(18, 24, 6, 3, 22, 18, LINE, T3, missing=missing, accent=accent))
+    o.append(t.k("ct_out", x=196, y=14, fill=T, size=7.5))
+    o.append(ring(250, 40, 8, P, SW))
+    o.append(node(250, 40, 2.6, P))
+    o.append(t.k("ct_human", x=250, y=60, fill=T3, anchor="middle", size=7.0))
+    for i, (c, r_) in enumerate(sorted(missing)):
+        o.append(travel(f"M{f(18 + c * 22)} {f(24 + r_ * 18)}L242 40",
+                        dur=2.8, begin=round(i * 0.8, 2), r=1.2, fill=C))
+    o.append(t.k("ct_ok", x=14, y=86, fill=T3, size=7.0))
+    return svg("0 0 320 94", "".join(o),
+               label="A lattice of tickets, most closed in place, three handed to a person")
+
 FIGS = {
     "v3_missed-call": fig_missed,
     "v3_local": fig_local,
@@ -428,6 +487,9 @@ FIGS = {
     "v3_hosting": fig_hosting,
     "v3_products": fig_products,
     "v3_security": fig_security,
+    "case-cost": fig_case_cost,
+    "case-docs": fig_case_docs,
+    "case-triage": fig_case_triage,
 }
 
 
