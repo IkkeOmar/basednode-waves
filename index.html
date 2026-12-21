@@ -144,79 +144,62 @@
       <canvas></canvas>
     </div>
 
-<section class="section section--plain sec" id="security" aria-labelledby="secTitle">
-      <span class="sec__prism" aria-hidden="true"></span>
+    <section class="section section--plain" id="start">
       <div class="container">
-        <div class="sec__head">
-          <span class="sec__eyebrow"><span class="sec__mark" aria-hidden="true"></span><span data-i18n="sec_eyebrow">Cyber security</span><span class="sec__new" data-i18n="sec_new">New service</span></span>
-          <div class="sec__statement">
-            <h2 class="sec__title" id="secTitle" data-i18n="sec_title">I look for the holes in your systems, and I help you close them.</h2>
-            <div class="sec__actions">
-              <a class="btn btn--primary btn--lg" href="services.html#security" data-i18n="sec_link">See what goes into the test</a>
-              <a class="btn btn--ghost btn--lg" href="contact.html" data-i18n="hero_cta2">Contact me</a>
+        <div class="section__head section__head--split">
+          <div>
+            <h2 data-i18n="start_title">Where do we start?</h2>
+          </div>
+          <p class="lead" data-i18n="start_desc">Three starting points. Pick the one that looks like your week, and I will show you the systems that fit it.</p>
+        </div>
+        <div class="grid grid--3">
+          <article class="card" data-reveal>
+            <div class="card__head">
+              <svg class="card__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2Z"/></svg>
+              <h3 class="card__title" data-i18n="start1_title">I am losing customers</h3>
             </div>
-          </div>
-          <p class="lead sec__lead" data-i18n="sec_desc">Most small companies never get a security test, because a traditional one costs more than the systems it checks. It usually costs 1,500–2,000 DKK excl. VAT, which covers the test with my own bots and the written report. Small, non-critical findings, and critical ones that are quick to fix, I usually fix for free. Anything bigger or harder to fix I do not do myself: I help you put the report together, brief the right security firm, and make sure you are not overcharged.</p>
+            <p class="card__body" data-i18n="start1_body">Calls that go unanswered, a site nobody finds, and enquiries that go cold before you call back.</p>
+            <ul class="card__list card__list--ico">
+              <li><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg><a href="#home-svc-missed-call" data-i18n="start1_l1">Call agent</a></li>
+              <li><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg><a href="#home-svc-local" data-i18n="start1_l2">Local visibility</a></li>
+              <li><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg><a href="#home-svc-marketing" data-i18n="start1_l3">Ads and follow-up</a></li>
+            </ul>
+          </article>
+          <article class="card" data-reveal>
+            <div class="card__head">
+              <svg class="card__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l9 5-9 5-9-5 9-5Z"/><path d="M3 13l9 5 9-5"/></svg>
+              <h3 class="card__title" data-i18n="start2_title">We have too much admin</h3>
+            </div>
+            <p class="card__body" data-i18n="start2_body">The same steps again and again, copy-paste between systems, and no time for the work that earns money.</p>
+            <ul class="card__list card__list--ico">
+              <li><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg><a href="#home-svc-workflow" data-i18n="start2_l1">Workflow</a></li>
+              <li><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg><a href="#home-svc-digital" data-i18n="start2_l2">Digital systems</a></li>
+              <li><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg><a href="#home-svc-pipelines" data-i18n="start2_l3">Data pipelines</a></li>
+            </ul>
+          </article>
+          <article class="card" data-reveal>
+            <div class="card__head">
+              <svg class="card__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v5M12 16v5M3 12h5M16 12h5"/><circle cx="12" cy="12" r="2.4"/></svg>
+              <h3 class="card__title" data-i18n="start3_title">We already use AI</h3>
+            </div>
+            <p class="card__body" data-i18n="start3_body">A chatbot, a subscription, a lot of copying, and a bill that keeps growing, with nobody able to see what comes out of it.</p>
+            <ul class="card__list card__list--ico">
+              <li><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg><a href="#home-svc-agents" data-i18n="start3_l1">AI agents</a></li>
+              <li><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg><a href="#integrate" data-i18n="start3_l2">Integration</a></li>
+              <li><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg><a href="#home-svc-cost" data-i18n="start3_l3">Lower AI cost</a></li>
+            </ul>
+          </article>
         </div>
-
-        <figure class="sec__fig">
-          <span class="sec__beam" aria-hidden="true"></span>
-          <ol class="sec__flow">
-            <li class="sec__step">
-              <svg class="sec__glyph" viewBox="0 0 32 24" aria-hidden="true" focusable="false"><path d="M2 12L2.4 13.4L2.8 14.5L3.2 15L3.7 14.7L4.1 13.8L4.5 12.4L4.9 10.9L5.3 9.7L5.8 9.1L6.2 9.1L6.6 9.9L7 11.2L7.4 12.6L7.8 14L8.2 14.8L8.7 15L9.1 14.4L9.5 13.2L9.9 11.8L10.3 10.4L10.8 9.4L11.2 9L11.6 9.4L12 10.4" fill="none" stroke="var(--text-2)" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" stroke-opacity="1.0"/><line x1="13" y1="4" x2="13" y2="9.5" stroke="var(--text-2)" stroke-width="1.4" stroke-linecap="round" stroke-opacity="1.0"/><line x1="13" y1="14.5" x2="13" y2="20" stroke="var(--text-2)" stroke-width="1.4" stroke-linecap="round" stroke-opacity="1.0"/><line x1="13" y1="9.5" x2="13" y2="14.5" stroke="var(--text-2)" stroke-width="1.4" stroke-linecap="round" stroke-opacity="1.0"/><line x1="18.3" y1="20" x2="18.3" y2="16" stroke="var(--text-2)" stroke-width="1.6" stroke-linecap="round" stroke-opacity="0.7"/><line x1="20.9" y1="20" x2="20.9" y2="12" stroke="var(--text-2)" stroke-width="1.6" stroke-linecap="round" stroke-opacity="0.7"/><line x1="23.5" y1="20" x2="23.5" y2="4" stroke="var(--accent)" stroke-width="1.6" stroke-linecap="round" stroke-opacity="0.95"/><line x1="26.1" y1="20" x2="26.1" y2="12" stroke="var(--text-2)" stroke-width="1.6" stroke-linecap="round" stroke-opacity="0.7"/><line x1="28.7" y1="20" x2="28.7" y2="16" stroke="var(--text-2)" stroke-width="1.6" stroke-linecap="round" stroke-opacity="0.7"/></svg>
-              <strong class="sec__name" data-i18n="sec_s1">Your systems</strong>
-              <span class="sec__sub" data-i18n="sec_s1_sub">site, booking, mail, internal tools</span>
-            </li>
-            <li class="sec__step">
-              <svg class="sec__glyph" viewBox="0 0 32 24" aria-hidden="true" focusable="false"><circle cx="4" cy="4.5" r="1.4" fill="none" stroke="var(--text-2)" stroke-width="1.2" stroke-opacity="1.0"/><line x1="6" y1="4.5" x2="20" y2="12" stroke="var(--text-2)" stroke-width="1.1" stroke-linecap="round" stroke-opacity="1.0"/><circle cx="4" cy="9.5" r="1.4" fill="none" stroke="var(--text-2)" stroke-width="1.2" stroke-opacity="1.0"/><line x1="6" y1="9.5" x2="20" y2="12" stroke="var(--text-2)" stroke-width="1.1" stroke-linecap="round" stroke-opacity="1.0"/><circle cx="4" cy="14.5" r="1.4" fill="none" stroke="var(--text-2)" stroke-width="1.2" stroke-opacity="1.0"/><line x1="6" y1="14.5" x2="20" y2="12" stroke="var(--text-2)" stroke-width="1.1" stroke-linecap="round" stroke-opacity="1.0"/><circle cx="4" cy="19.5" r="1.4" fill="none" stroke="var(--text-2)" stroke-width="1.2" stroke-opacity="1.0"/><line x1="6" y1="19.5" x2="20" y2="12" stroke="var(--text-2)" stroke-width="1.1" stroke-linecap="round" stroke-opacity="1.0"/><circle cx="22" cy="12" r="2.6" fill="var(--accent)" fill-opacity="1.0"/></svg>
-              <strong class="sec__name" data-i18n="sec_s2">Bot swarm</strong>
-              <span class="sec__sub" data-i18n="sec_s2_sub">each bot has one job</span>
-            </li>
-            <li class="sec__step">
-              <svg class="sec__glyph" viewBox="0 0 32 24" aria-hidden="true" focusable="false"><path d="M6 3V20H26V3" fill="none" stroke="var(--text-2)" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" stroke-opacity="1.0"/><line x1="10" y1="13" x2="22" y2="13" stroke="var(--accent)" stroke-width="1.5" stroke-linecap="round" stroke-opacity="1.0"/><circle cx="16" cy="13" r="2.2" fill="var(--accent)" fill-opacity="1.0"/></svg>
-              <strong class="sec__name" data-i18n="sec_s3">Findings</strong>
-              <span class="sec__sub" data-i18n="sec_s3_sub">what is open, and how bad</span>
-            </li>
-            <li class="sec__step">
-              <svg class="sec__glyph" viewBox="0 0 32 24" aria-hidden="true" focusable="false"><circle cx="5" cy="5" r="1.5" fill="none" stroke="var(--text-2)" stroke-width="1.2" stroke-opacity="1.0"/><circle cx="12.5" cy="5" r="1.5" fill="none" stroke="var(--text-2)" stroke-width="1.2" stroke-opacity="1.0"/><circle cx="20" cy="5" r="1.5" fill="none" stroke="var(--text-2)" stroke-width="1.2" stroke-opacity="1.0"/><circle cx="27.5" cy="5" r="2" fill="none" stroke="var(--accent)" stroke-width="1.2" stroke-opacity="1.0" stroke-dasharray="1.4 1.4"/><circle cx="5" cy="12" r="1.5" fill="none" stroke="var(--text-2)" stroke-width="1.2" stroke-opacity="1.0"/><circle cx="12.5" cy="12" r="2" fill="none" stroke="var(--accent)" stroke-width="1.2" stroke-opacity="1.0" stroke-dasharray="1.4 1.4"/><circle cx="20" cy="12" r="1.5" fill="none" stroke="var(--text-2)" stroke-width="1.2" stroke-opacity="1.0"/><circle cx="27.5" cy="12" r="1.5" fill="none" stroke="var(--text-2)" stroke-width="1.2" stroke-opacity="1.0"/><circle cx="5" cy="19" r="1.5" fill="none" stroke="var(--text-2)" stroke-width="1.2" stroke-opacity="1.0"/><circle cx="12.5" cy="19" r="1.5" fill="none" stroke="var(--text-2)" stroke-width="1.2" stroke-opacity="1.0"/><circle cx="20" cy="19" r="1.5" fill="none" stroke="var(--text-2)" stroke-width="1.2" stroke-opacity="1.0"/><circle cx="27.5" cy="19" r="1.5" fill="none" stroke="var(--text-2)" stroke-width="1.2" stroke-opacity="1.0"/><line x1="5" y1="5" x2="12.5" y2="5" stroke="var(--text-2)" stroke-width="0.9" stroke-linecap="round" stroke-opacity="1.0"/><line x1="5" y1="12" x2="12.5" y2="12" stroke="var(--text-2)" stroke-width="0.9" stroke-linecap="round" stroke-opacity="1.0"/><line x1="5" y1="19" x2="12.5" y2="19" stroke="var(--text-2)" stroke-width="0.9" stroke-linecap="round" stroke-opacity="1.0"/><line x1="12.5" y1="5" x2="20" y2="5" stroke="var(--text-2)" stroke-width="0.9" stroke-linecap="round" stroke-opacity="1.0"/><line x1="12.5" y1="12" x2="20" y2="12" stroke="var(--text-2)" stroke-width="0.9" stroke-linecap="round" stroke-opacity="1.0"/><line x1="12.5" y1="19" x2="20" y2="19" stroke="var(--text-2)" stroke-width="0.9" stroke-linecap="round" stroke-opacity="1.0"/><line x1="20" y1="5" x2="27.5" y2="5" stroke="var(--text-2)" stroke-width="0.9" stroke-linecap="round" stroke-opacity="1.0"/><line x1="20" y1="12" x2="27.5" y2="12" stroke="var(--text-2)" stroke-width="0.9" stroke-linecap="round" stroke-opacity="1.0"/><line x1="20" y1="19" x2="27.5" y2="19" stroke="var(--text-2)" stroke-width="0.9" stroke-linecap="round" stroke-opacity="1.0"/></svg>
-              <strong class="sec__name" data-i18n="sec_s4">Written report</strong>
-              <span class="sec__sub" data-i18n="sec_s4_sub">everything I found</span>
-            </li>
-            <li class="sec__step">
-              <svg class="sec__glyph" viewBox="0 0 32 24" aria-hidden="true" focusable="false"><line x1="4" y1="5" x2="20" y2="5" stroke="var(--text-2)" stroke-width="1.3" stroke-linecap="round" stroke-opacity="1.0"/><line x1="4" y1="9.5" x2="20" y2="9.5" stroke="var(--accent)" stroke-width="1.3" stroke-linecap="round" stroke-opacity="1.0"/><line x1="4" y1="14" x2="20" y2="14" stroke="var(--text-2)" stroke-width="1.3" stroke-linecap="round" stroke-opacity="1.0"/><line x1="4" y1="18.5" x2="20" y2="18.5" stroke="var(--text-2)" stroke-width="1.3" stroke-linecap="round" stroke-opacity="1.0"/><line x1="24" y1="18.5" x2="24" y2="5" stroke="var(--accent)" stroke-width="1.2" stroke-linecap="round" stroke-opacity="1.0"/><path d="M25.3 7.4L24 5L22.7 7.4" fill="none" stroke="var(--accent)" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" stroke-opacity="1.0"/></svg>
-              <strong class="sec__name" data-i18n="sec_s5">Fixes</strong>
-              <span class="sec__sub" data-i18n="sec_s5_sub">small ones I fix, the rest goes to a firm</span>
-            </li>
-          </ol>
-          <p class="sec__loop"><span data-i18n="sec_loop">Fixed, then tested again</span></p>
-          <!-- Caption source: Imperva (Thales) 2026 Bad Bot Report, full-year 2025 data, https://www.imperva.com/bad-bot-report/ -->
-          <figcaption class="sec__cap"><span data-i18n="sec_cap">Bots are now more than half of all web traffic: 53% in 2025, up from 51% the year before.</span><a class="sec__ref" href="https://www.imperva.com/bad-bot-report/" target="_blank" rel="noopener noreferrer" aria-label="Source: Imperva 2026 Bad Bot Report">1</a></figcaption>
-          <p class="sec__refer">
-            <span class="sec__label" data-i18n="sec_refer_label">When it is more than a quick fix</span>
-            <span data-i18n="sec_refer">Anything bigger or harder to fix I do not do myself. I help you put the report together, brief the right security firm, and make sure you are not overcharged.</span>
-          </p>
-        </figure>
-
-        <div class="sec__why">
-          <div class="sec__point">
-            <span class="sec__label" data-i18n="sec_w1_label">Bots do the checking</span>
-            <p data-i18n="sec_w1">The same checks run every time, on every part of your systems. Nothing is skipped because someone was busy.</p>
-          </div>
-          <div class="sec__point">
-            <span class="sec__label" data-i18n="sec_w2_label">Nothing leaves my machines</span>
-            <p data-i18n="sec_w2">The models that read the results are open source and run on my own machines. Details of your systems are not sent to a third-party AI service.</p>
-          </div>
-          <div class="sec__point">
-            <span class="sec__label" data-i18n="sec_w3_label">You see everything</span>
-            <p data-i18n="sec_w3">Every finding goes in the report, with what it means and how to fix it, and what was not checked. You decide what gets fixed.</p>
-          </div>
-
-
-        </div>
-        <p class="sec__note" data-i18n="sec_note">I only test systems you own or have permission to have tested, and the scope is agreed in writing before I start. No test finds everything, so the report also says what was not checked.</p>
-        <p class="sec__foot"><span data-i18n="sec_foot">1. Thales, 2026 Bad Bot Report (Imperva): in 2025, bots were 53% of all web traffic, made up of 40% bad bots and 13% good bots, against 47% human.</span> <a href="https://www.imperva.com/bad-bot-report/" target="_blank" rel="noopener noreferrer">imperva.com/bad-bot-report</a></p>
+        <ul class="own-strip">
+          <li data-i18n="own1">Fixed price and written scope before work starts</li>
+          <li data-i18n="own2">It runs on your own machine</li>
+          <li data-i18n="own3">Code, data and documentation are yours</li>
+          <li data-i18n="own4">Typical delivery: 2–8 weeks</li>
+        </ul>
       </div>
     </section>
+
+
 
     <section class="section section--fig">
       <div class="container">
@@ -1085,6 +1068,81 @@
         </div>
     </section>
 
+<section class="section section--plain sec" id="security" aria-labelledby="secTitle">
+      <span class="sec__prism" aria-hidden="true"></span>
+      <div class="container">
+        <div class="sec__head">
+          <span class="sec__eyebrow"><span class="sec__mark" aria-hidden="true"></span><span data-i18n="sec_eyebrow">Cyber security</span><span class="sec__new" data-i18n="sec_new">New service</span></span>
+          <div class="sec__statement">
+            <h2 class="sec__title" id="secTitle" data-i18n="sec_title">I look for the holes in your systems, and I help you close them.</h2>
+            <div class="sec__actions">
+              <a class="btn btn--primary btn--lg" href="services.html#security" data-i18n="sec_link">See what goes into the test</a>
+              <a class="btn btn--ghost btn--lg" href="contact.html" data-i18n="hero_cta2">Contact me</a>
+            </div>
+          </div>
+          <p class="lead sec__lead" data-i18n="sec_desc">Most small companies never get a security test, because a traditional one costs more than the systems it checks. It usually costs 1,500–2,000 DKK excl. VAT, which covers the test with my own bots and the written report. Small, non-critical findings, and critical ones that are quick to fix, I usually fix for free. Anything bigger or harder to fix I do not do myself: I help you put the report together, brief the right security firm, and make sure you are not overcharged.</p>
+        </div>
+
+        <figure class="sec__fig">
+          <span class="sec__beam" aria-hidden="true"></span>
+          <ol class="sec__flow">
+            <li class="sec__step">
+              <svg class="sec__glyph" viewBox="0 0 32 24" aria-hidden="true" focusable="false"><path d="M2 12L2.4 13.4L2.8 14.5L3.2 15L3.7 14.7L4.1 13.8L4.5 12.4L4.9 10.9L5.3 9.7L5.8 9.1L6.2 9.1L6.6 9.9L7 11.2L7.4 12.6L7.8 14L8.2 14.8L8.7 15L9.1 14.4L9.5 13.2L9.9 11.8L10.3 10.4L10.8 9.4L11.2 9L11.6 9.4L12 10.4" fill="none" stroke="var(--text-2)" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" stroke-opacity="1.0"/><line x1="13" y1="4" x2="13" y2="9.5" stroke="var(--text-2)" stroke-width="1.4" stroke-linecap="round" stroke-opacity="1.0"/><line x1="13" y1="14.5" x2="13" y2="20" stroke="var(--text-2)" stroke-width="1.4" stroke-linecap="round" stroke-opacity="1.0"/><line x1="13" y1="9.5" x2="13" y2="14.5" stroke="var(--text-2)" stroke-width="1.4" stroke-linecap="round" stroke-opacity="1.0"/><line x1="18.3" y1="20" x2="18.3" y2="16" stroke="var(--text-2)" stroke-width="1.6" stroke-linecap="round" stroke-opacity="0.7"/><line x1="20.9" y1="20" x2="20.9" y2="12" stroke="var(--text-2)" stroke-width="1.6" stroke-linecap="round" stroke-opacity="0.7"/><line x1="23.5" y1="20" x2="23.5" y2="4" stroke="var(--accent)" stroke-width="1.6" stroke-linecap="round" stroke-opacity="0.95"/><line x1="26.1" y1="20" x2="26.1" y2="12" stroke="var(--text-2)" stroke-width="1.6" stroke-linecap="round" stroke-opacity="0.7"/><line x1="28.7" y1="20" x2="28.7" y2="16" stroke="var(--text-2)" stroke-width="1.6" stroke-linecap="round" stroke-opacity="0.7"/></svg>
+              <strong class="sec__name" data-i18n="sec_s1">Your systems</strong>
+              <span class="sec__sub" data-i18n="sec_s1_sub">site, booking, mail, internal tools</span>
+            </li>
+            <li class="sec__step">
+              <svg class="sec__glyph" viewBox="0 0 32 24" aria-hidden="true" focusable="false"><circle cx="4" cy="4.5" r="1.4" fill="none" stroke="var(--text-2)" stroke-width="1.2" stroke-opacity="1.0"/><line x1="6" y1="4.5" x2="20" y2="12" stroke="var(--text-2)" stroke-width="1.1" stroke-linecap="round" stroke-opacity="1.0"/><circle cx="4" cy="9.5" r="1.4" fill="none" stroke="var(--text-2)" stroke-width="1.2" stroke-opacity="1.0"/><line x1="6" y1="9.5" x2="20" y2="12" stroke="var(--text-2)" stroke-width="1.1" stroke-linecap="round" stroke-opacity="1.0"/><circle cx="4" cy="14.5" r="1.4" fill="none" stroke="var(--text-2)" stroke-width="1.2" stroke-opacity="1.0"/><line x1="6" y1="14.5" x2="20" y2="12" stroke="var(--text-2)" stroke-width="1.1" stroke-linecap="round" stroke-opacity="1.0"/><circle cx="4" cy="19.5" r="1.4" fill="none" stroke="var(--text-2)" stroke-width="1.2" stroke-opacity="1.0"/><line x1="6" y1="19.5" x2="20" y2="12" stroke="var(--text-2)" stroke-width="1.1" stroke-linecap="round" stroke-opacity="1.0"/><circle cx="22" cy="12" r="2.6" fill="var(--accent)" fill-opacity="1.0"/></svg>
+              <strong class="sec__name" data-i18n="sec_s2">Bot swarm</strong>
+              <span class="sec__sub" data-i18n="sec_s2_sub">each bot has one job</span>
+            </li>
+            <li class="sec__step">
+              <svg class="sec__glyph" viewBox="0 0 32 24" aria-hidden="true" focusable="false"><path d="M6 3V20H26V3" fill="none" stroke="var(--text-2)" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" stroke-opacity="1.0"/><line x1="10" y1="13" x2="22" y2="13" stroke="var(--accent)" stroke-width="1.5" stroke-linecap="round" stroke-opacity="1.0"/><circle cx="16" cy="13" r="2.2" fill="var(--accent)" fill-opacity="1.0"/></svg>
+              <strong class="sec__name" data-i18n="sec_s3">Findings</strong>
+              <span class="sec__sub" data-i18n="sec_s3_sub">what is open, and how bad</span>
+            </li>
+            <li class="sec__step">
+              <svg class="sec__glyph" viewBox="0 0 32 24" aria-hidden="true" focusable="false"><circle cx="5" cy="5" r="1.5" fill="none" stroke="var(--text-2)" stroke-width="1.2" stroke-opacity="1.0"/><circle cx="12.5" cy="5" r="1.5" fill="none" stroke="var(--text-2)" stroke-width="1.2" stroke-opacity="1.0"/><circle cx="20" cy="5" r="1.5" fill="none" stroke="var(--text-2)" stroke-width="1.2" stroke-opacity="1.0"/><circle cx="27.5" cy="5" r="2" fill="none" stroke="var(--accent)" stroke-width="1.2" stroke-opacity="1.0" stroke-dasharray="1.4 1.4"/><circle cx="5" cy="12" r="1.5" fill="none" stroke="var(--text-2)" stroke-width="1.2" stroke-opacity="1.0"/><circle cx="12.5" cy="12" r="2" fill="none" stroke="var(--accent)" stroke-width="1.2" stroke-opacity="1.0" stroke-dasharray="1.4 1.4"/><circle cx="20" cy="12" r="1.5" fill="none" stroke="var(--text-2)" stroke-width="1.2" stroke-opacity="1.0"/><circle cx="27.5" cy="12" r="1.5" fill="none" stroke="var(--text-2)" stroke-width="1.2" stroke-opacity="1.0"/><circle cx="5" cy="19" r="1.5" fill="none" stroke="var(--text-2)" stroke-width="1.2" stroke-opacity="1.0"/><circle cx="12.5" cy="19" r="1.5" fill="none" stroke="var(--text-2)" stroke-width="1.2" stroke-opacity="1.0"/><circle cx="20" cy="19" r="1.5" fill="none" stroke="var(--text-2)" stroke-width="1.2" stroke-opacity="1.0"/><circle cx="27.5" cy="19" r="1.5" fill="none" stroke="var(--text-2)" stroke-width="1.2" stroke-opacity="1.0"/><line x1="5" y1="5" x2="12.5" y2="5" stroke="var(--text-2)" stroke-width="0.9" stroke-linecap="round" stroke-opacity="1.0"/><line x1="5" y1="12" x2="12.5" y2="12" stroke="var(--text-2)" stroke-width="0.9" stroke-linecap="round" stroke-opacity="1.0"/><line x1="5" y1="19" x2="12.5" y2="19" stroke="var(--text-2)" stroke-width="0.9" stroke-linecap="round" stroke-opacity="1.0"/><line x1="12.5" y1="5" x2="20" y2="5" stroke="var(--text-2)" stroke-width="0.9" stroke-linecap="round" stroke-opacity="1.0"/><line x1="12.5" y1="12" x2="20" y2="12" stroke="var(--text-2)" stroke-width="0.9" stroke-linecap="round" stroke-opacity="1.0"/><line x1="12.5" y1="19" x2="20" y2="19" stroke="var(--text-2)" stroke-width="0.9" stroke-linecap="round" stroke-opacity="1.0"/><line x1="20" y1="5" x2="27.5" y2="5" stroke="var(--text-2)" stroke-width="0.9" stroke-linecap="round" stroke-opacity="1.0"/><line x1="20" y1="12" x2="27.5" y2="12" stroke="var(--text-2)" stroke-width="0.9" stroke-linecap="round" stroke-opacity="1.0"/><line x1="20" y1="19" x2="27.5" y2="19" stroke="var(--text-2)" stroke-width="0.9" stroke-linecap="round" stroke-opacity="1.0"/></svg>
+              <strong class="sec__name" data-i18n="sec_s4">Written report</strong>
+              <span class="sec__sub" data-i18n="sec_s4_sub">everything I found</span>
+            </li>
+            <li class="sec__step">
+              <svg class="sec__glyph" viewBox="0 0 32 24" aria-hidden="true" focusable="false"><line x1="4" y1="5" x2="20" y2="5" stroke="var(--text-2)" stroke-width="1.3" stroke-linecap="round" stroke-opacity="1.0"/><line x1="4" y1="9.5" x2="20" y2="9.5" stroke="var(--accent)" stroke-width="1.3" stroke-linecap="round" stroke-opacity="1.0"/><line x1="4" y1="14" x2="20" y2="14" stroke="var(--text-2)" stroke-width="1.3" stroke-linecap="round" stroke-opacity="1.0"/><line x1="4" y1="18.5" x2="20" y2="18.5" stroke="var(--text-2)" stroke-width="1.3" stroke-linecap="round" stroke-opacity="1.0"/><line x1="24" y1="18.5" x2="24" y2="5" stroke="var(--accent)" stroke-width="1.2" stroke-linecap="round" stroke-opacity="1.0"/><path d="M25.3 7.4L24 5L22.7 7.4" fill="none" stroke="var(--accent)" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" stroke-opacity="1.0"/></svg>
+              <strong class="sec__name" data-i18n="sec_s5">Fixes</strong>
+              <span class="sec__sub" data-i18n="sec_s5_sub">small ones I fix, the rest goes to a firm</span>
+            </li>
+          </ol>
+          <p class="sec__loop"><span data-i18n="sec_loop">Fixed, then tested again</span></p>
+          <!-- Caption source: Imperva (Thales) 2026 Bad Bot Report, full-year 2025 data, https://www.imperva.com/bad-bot-report/ -->
+          <figcaption class="sec__cap"><span data-i18n="sec_cap">Bots are now more than half of all web traffic: 53% in 2025, up from 51% the year before.</span><a class="sec__ref" href="https://www.imperva.com/bad-bot-report/" target="_blank" rel="noopener noreferrer" aria-label="Source: Imperva 2026 Bad Bot Report">1</a></figcaption>
+          <p class="sec__refer">
+            <span class="sec__label" data-i18n="sec_refer_label">When it is more than a quick fix</span>
+            <span data-i18n="sec_refer">Anything bigger or harder to fix I do not do myself. I help you put the report together, brief the right security firm, and make sure you are not overcharged.</span>
+          </p>
+        </figure>
+
+        <div class="sec__why">
+          <div class="sec__point">
+            <span class="sec__label" data-i18n="sec_w1_label">Bots do the checking</span>
+            <p data-i18n="sec_w1">The same checks run every time, on every part of your systems. Nothing is skipped because someone was busy.</p>
+          </div>
+          <div class="sec__point">
+            <span class="sec__label" data-i18n="sec_w2_label">Nothing leaves my machines</span>
+            <p data-i18n="sec_w2">The models that read the results are open source and run on my own machines. Details of your systems are not sent to a third-party AI service.</p>
+          </div>
+          <div class="sec__point">
+            <span class="sec__label" data-i18n="sec_w3_label">You see everything</span>
+            <p data-i18n="sec_w3">Every finding goes in the report, with what it means and how to fix it, and what was not checked. You decide what gets fixed.</p>
+          </div>
+
+
+        </div>
+        <p class="sec__note" data-i18n="sec_note">I only test systems you own or have permission to have tested, and the scope is agreed in writing before I start. No test finds everything, so the report also says what was not checked.</p>
+        <p class="sec__foot"><span data-i18n="sec_foot">1. Thales, 2026 Bad Bot Report (Imperva): in 2025, bots were 53% of all web traffic, made up of 40% bad bots and 13% good bots, against 47% human.</span> <a href="https://www.imperva.com/bad-bot-report/" target="_blank" rel="noopener noreferrer">imperva.com/bad-bot-report</a></p>
+      </div>
+    </section>
+
+
     <section class="section" id="how">
       <div class="container">
         <div class="section__head section__head--split">
@@ -1164,6 +1222,13 @@
           </div>
           <p class="lead" data-i18n="price_desc">I would rather you pick the one that makes sense for your week than the one that sounds biggest. If a project is not worth automating, I will tell you on the first call. Sometimes I already have a tool that solves it for free. If it only takes a couple of minutes to set up, I will tell you that instead of selling you a system.</p>
         </div>
+        <dl class="spec spec--guide">
+          <div class="spec__row"><dt data-i18n="guide1_name">Single automation</dt><dd data-i18n="guide1_val">from 4,000 DKK</dd></div>
+          <div class="spec__row"><dt data-i18n="guide2_name">Agent or workflow</dt><dd data-i18n="guide2_val">from 6,000 DKK</dd></div>
+          <div class="spec__row"><dt data-i18n="guide3_name">Larger system</dt><dd data-i18n="guide3_val">fixed project price</dd></div>
+          <div class="spec__row"><dt data-i18n="guide4_name">Revenue share</dt><dd data-i18n="guide4_val">12–20% of revenue</dd></div>
+        </dl>
+        <p class="guide__note" data-i18n="guide_note">The price is written into the scope before any work starts.</p>
         <div class="grid grid--3">
           <article class="plan" data-reveal>
             <span class="plan__tag" data-i18n="plan1_tag">One-off</span>
