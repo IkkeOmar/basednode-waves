@@ -186,7 +186,7 @@ def fig_workflow(t):
     o.append(t.k("f_wf_s1", x=164, y=86, fill=T3))
     o.append(t.k("f_wf_s2", x=229, y=86, fill=T3, anchor="middle"))
     o.append(t.k("f_wf_s3", x=294, y=86, fill=C, anchor="end"))
-    o.append(t.k("f_wf_ft", x=152, y=114, fill=T3))
+    o.append(t.k("f_wf_ft", x=306, y=114, fill=T3, anchor="end"))
     return svg("0 0 320 128", "".join(o),
                label="Fourteen loose nodes before, one coherent flow after")
 
@@ -429,3 +429,10 @@ FIGS = {
     "v3_products": fig_products,
     "v3_security": fig_security,
 }
+
+
+# The figures render about 350px wide inside a card, so a 6.5-unit label comes
+# out at 6.5 CSS pixels. Nothing below this floor is readable there.
+import qmotifs as _qm  # noqa: E402
+
+_qm.MIN_FONT = 8.0

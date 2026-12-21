@@ -208,11 +208,19 @@ def chain(x0, y0, xs, ys=None, bond=LINE, node_stroke=T3, accent=(), sw=SW2, r=1
 _TEXT_ATTRS = ("x", "y", "font-size", "font-weight", "text-anchor", "class", "fill", "data-i18n")
 
 
+MIN_FONT = 0.0  # a figure module raises this so its labels stay readable at card size
+
+
 def retext(tag, x=None, y=None, size=None, fill=None, anchor=None, weight=None, cls=None,
            extra=None):
     """Re-emit a retained <text> element at new coordinates, keeping its i18n key."""
     head = tag.split(">", 1)[0]
     attrs = dict(re.findall(r'([a-zA-Z0-9_-]+)="([^"]*)"', head))
+    if MIN_FONT and "font-size" in attrs:
+        try:
+            attrs["font-size"] = f(max(float(attrs["font-size"]), MIN_FONT))
+        except ValueError:
+            pass
     inner = re.sub(r"^<text\b[^>]*>", "", tag, flags=re.S)
     inner = re.sub(r"</text>\s*$", "", inner, flags=re.S).strip()
     if x is not None:
@@ -231,6 +239,11 @@ def retext(tag, x=None, y=None, size=None, fill=None, anchor=None, weight=None, 
         attrs["class"] = cls
     if extra:
         attrs.update(extra)
+    if MIN_FONT and "font-size" in attrs:
+        try:
+            attrs["font-size"] = f(max(float(attrs["font-size"]), MIN_FONT))
+        except ValueError:
+            pass
     ordered = [k for k in _TEXT_ATTRS if k in attrs] + [k for k in attrs if k not in _TEXT_ATTRS]
     out = " ".join(f'{k}="{attrs[k]}"' for k in ordered)
     return f"<text {out}>{inner}</text>"
