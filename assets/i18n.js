@@ -1,6 +1,10 @@
 window.BN_I18N = {
   "home": {
     "da": {
+      "cta_x1": "Er jeg ikke den rigtige til det, siger jeg det med det samme.",
+      "cta_x2": "Findes der en gratis eller billig løsning, peger jeg på den.",
+      "cta_x3": "Tal du hellere med et større udviklingsfirma, fortæller jeg dig, hvad du skal holde øje med.",
+
       "cc_b": "Før",
       "cc_bv": "100.000 DKK",
       "cc_a": "Efter",
@@ -366,7 +370,7 @@ window.BN_I18N = {
       "faq2_a1": "Små og mellemstore virksomheder, typisk en til tyve personer, med processer, der koster tid eller penge, og uden en teknisk person ansat. Håndværk, klinikker, butikker, værksteder, kontorer og virksomheder, der allerede bruger AI, men ikke har fået det til at fungere som ét system.",
       "faq2_a2": "Har du en idé til et produkt og ingen anelse om, hvor du skal begynde, er det også en samtale. Hvis jeg kan lide projektet og kan se reel værdi i det, du bringer ud over selve idéen, kan jeg komme med som teknisk medstifter.",
       "faq3_q": "Hvor lang tid tager et typisk projekt?",
-      "faq3_a1": "Det afhænger helt af, hvad jeg bygger. En fokuseret agent til ét afgrænset problem er som regel færdig på en uge eller to; et fuldt system på tværs af flere afdelinger kan tage et par måneder. Jeg bruger ikke mere tid, end opgaven kræver.",
+      "faq3_a1": "Det afhænger helt af, hvad jeg bygger. En fokuseret agent til ét afgrænset problem er som regel færdig på en uge eller to. Et fuldt system for én del af virksomheden tager typisk 2–8 uger, og et system på tværs af flere afdelinger kan tage et par måneder. Jeg bruger ikke mere tid, end opgaven kræver.",
       "faq3_a2": "Vil du have en reel vurdering, så kontakt mig med dine detaljer. Ingen salgssnak. Jeg prøver at være så transparent som muligt om både tid og pris.",
       "faq4_q": "Hvad nu, hvis jeg ikke vil betale forud?",
       "faq4_a1": "Det er helt fint. Afhængigt af projektet behøver du slet ikke en forudbetaling. Når jeg bygger software, er den normale ordning en fast samlet pris, der betales som depositum og derefter ved hver aftalt milepæl.",
@@ -383,7 +387,7 @@ window.BN_I18N = {
       "faq8_q": "Kan du hoste det for mig, hvis jeg ikke selv vil drive det?",
       "faq8_a1": "Ja, og det er en normal del af arbejdet. Jeg hoster det på infrastruktur, jeg vedligeholder, holder det opdateret og sikkerhedskopieret, og sætter det på din faktura som en tydelig linje til en fair fast pris sat efter systemets størrelse.",
       "faq8_a2": "Du betaler aldrig en skjult avance inde i byggeprisen, og du kan til enhver tid flytte systemet til din egen server uden at miste noget.",
-      "cta_body": "Kontakt mig, og jeg svarer inden for én arbejdsdag. Jeg siger det lige ud, hvis jeg ikke er den rigtige til det.",
+      "cta_body": "Kontakt mig, og jeg svarer inden for én arbejdsdag. Fortæl kort, hvad der er langsomt i din uge, hvilke systemer I bruger i dag, og hvad det koster jer, mens problemet står der.",
       "cta_btn1": "Skriv til omar@basednode.xyz",
       "cta_note": "Hvis jeg ikke er den rigtige til opgaven, siger jeg det lige ud. Nogle gange findes der en gratis eller billig løsning på det, du har brug for, ofte med simple open source-værktøjer, og så peger jeg dig på den. Skal du i stedet tale med et større udviklingsbureau, kan jeg fortælle dig, hvad du skal være opmærksom på.",
       "_title": "BasedNode — AI og automatisering til små virksomheder i København",
@@ -697,6 +701,10 @@ window.BN_I18N = {
   },
   "services": {
     "da": {
+      "cta_x1": "Er jeg ikke den rigtige til det, siger jeg det med det samme.",
+      "cta_x2": "Findes der en gratis eller billig løsning, peger jeg på den.",
+      "cta_x3": "Tal du hellere med et større udviklingsfirma, fortæller jeg dig, hvad du skal holde øje med.",
+
       "skip": "Gå til indhold",
       "nav_services": "Hvad jeg bygger",
       "nav_how": "Sådan foregår det",
@@ -861,7 +869,7 @@ window.BN_I18N = {
       "inc4_title": "Dokumentation, du kan læse",
       "inc4_body": "Skrevet til en, der aldrig har set koden, plus et gennemgangsmøde ved overdragelsen. Du er aldrig låst til mig.",
       "cta_title": "Ikke sikker på, hvilken du har brug for?",
-      "cta_body": "Det er det, det første opkald er til. Fortæl mig, hvad der er langsomt eller dyrt i din uge, og jeg fortæller dig, hvilken af dem der ville hjælpe, og hvilken der ville være spild af dine penge.",
+      "cta_body": "Kontakt mig, og jeg svarer inden for én arbejdsdag. Fortæl kort, hvad der er langsomt i din uge, hvilke systemer I bruger i dag, og hvad det koster jer, mens problemet står der.",
       "cta_btn1": "Skriv til omar@basednode.xyz",
       "cta_btn2": "Se, hvordan jeg starter",
       "cta_note": "Hvis jeg ikke er den rigtige til opgaven, siger jeg det lige ud. Nogle gange findes der en gratis eller billig løsning på det, du har brug for, ofte med simple open source-værktøjer, og så peger jeg dig på den. Skal du i stedet tale med et større udviklingsbureau, kan jeg fortælle dig, hvad du skal være opmærksom på.",
@@ -1350,7 +1358,7 @@ window.BN_I18N = {
       "n2_title": "Når jeg hyrer en underleverandør, ved du det",
       "n2_body": "Hvis en opgave kræver en specialist, jeg ikke kan dække alene, hyrer jeg en underleverandør, og fortæller dig på forhånd, hvad vedkommende skal arbejde på. Du bliver aldrig overrasket over, hvem der har arbejdet på det.",
       "cta_title": "Vil du høre, om jeg kan hjælpe?",
-      "cta_body": "Du behøver ikke skrive en lang besked. Sig, hvad der er langsomt i din uge, og jeg fortæller dig, om jeg kan hjælpe, og hvad det realistisk koster.",
+      "cta_body": "Kontakt mig, og jeg svarer inden for én arbejdsdag. Fortæl kort, hvad der er langsomt i din uge, hvilke systemer I bruger i dag, og hvad det koster jer, mens problemet står der.",
       "cta_btn1": "Skriv til omar@basednode.xyz",
       "cta_btn2": "Se, hvordan jeg starter",
       "cta_note": "Hvis jeg ikke er den rigtige til opgaven, siger jeg det lige ud. Nogle gange findes der en gratis eller billig løsning på det, du har brug for, ofte med simple open source-værktøjer, og så peger jeg dig på den. Skal du i stedet tale med et større udviklingsbureau, kan jeg fortælle dig, hvad du skal være opmærksom på.",

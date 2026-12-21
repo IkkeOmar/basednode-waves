@@ -714,3 +714,32 @@ html.is-motion-off *::after {
   width: 100%;
   height: auto;
 }
+
+
+.cta__exits {
+  display: grid;
+  gap: 8px;
+  margin: 14px 0 0;
+  padding: 0;
+  list-style: none;
+  max-width: 46ch;
+}
+
+.cta__exits li {
+  position: relative;
+  padding-left: 18px;
+  color: var(--text-3);
+  font-size: 0.88rem;
+  line-height: 1.5;
+}
+
+.cta__exits li::before {
+  content: "";
+  position: absolute;
+  left: 2px;
+  top: 0.72em;
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: var(--text-3);
+}
