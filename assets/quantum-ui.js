@@ -122,7 +122,29 @@
     start();
   }
 
+  // The "n = x" group is one field: a faint glow follows the pointer across the
+  // whole group instead of every card lighting up on its own.
+  var glowEl = null;
+  function groupGlow(e) {
+    var g = e.target.closest ? e.target.closest('.catv3') : null;
+    if (g !== glowEl) {
+      if (glowEl) glowEl.classList.remove('is-q-lit');
+      glowEl = g;
+      if (glowEl) glowEl.classList.add('is-q-lit');
+    }
+    if (glowEl) {
+      var r = glowEl.getBoundingClientRect();
+      glowEl.style.setProperty('--q-x', (e.clientX - r.left).toFixed(0) + 'px');
+      glowEl.style.setProperty('--q-y', (e.clientY - r.top).toFixed(0) + 'px');
+    }
+  }
+  function clearGlow() {
+    if (glowEl) glowEl.classList.remove('is-q-lit');
+    glowEl = null;
+  }
+
   function onMove(e) {
+    if (!motionOff) groupGlow(e);
     var el = e.target.closest ? e.target.closest('[data-q-hover]') : null;
     if (!el) { if (target) leave(target); return; }
     var r = el.getBoundingClientRect();
@@ -245,7 +267,7 @@
   }
 
   function init() {
-    var hosts = document.querySelectorAll('.btn, .scard, .chip');
+    var hosts = document.querySelectorAll('.btn, .chip');
     for (var i = 0; i < hosts.length; i++) hosts[i].setAttribute('data-q-hover', '');
     bar = document.createElement('div');
     bar.className = 'q-progress';
@@ -278,6 +300,7 @@
     if (!reduce) {
       global.addEventListener('pointermove', onMove, { passive: true });
       global.addEventListener('pointerdown', onMove, { passive: true });
+      document.documentElement.addEventListener('pointerleave', clearGlow, { passive: true });
     }
     global.addEventListener('scroll', onScroll, { passive: true });
     onScroll();

@@ -452,12 +452,23 @@
   animation: q-rule-sweep 6s linear infinite;
 }
 
-.scard:hover::before {
-  background: linear-gradient(90deg, transparent, var(--cat-c), transparent);
-  background-size: 220% 100%;
-  filter: brightness(1.3);
-  animation: none;
+/* the whole "n = x" group is one field: a faint glow follows the pointer
+   across the group, rather than each card lighting up on its own */
+.catv3::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 14px;
+  pointer-events: none;
+  z-index: 0;
+  opacity: 0;
+  transition: opacity 0.35s var(--ease);
+  mix-blend-mode: screen;
+  background: radial-gradient(340px circle at var(--q-x, 50%) var(--q-y, 50%),
+              rgba(56, 189, 248, 0.08), rgba(124, 92, 252, 0.045) 45%, transparent 70%);
 }
+
+.catv3.is-q-lit::after { opacity: 1; }
 
 @keyframes q-rule-sweep {
   from { background-position: 220% 0; }
@@ -874,4 +885,8 @@ html.is-motion-off *::after {
   font-size: 0.8rem;
   color: var(--text-3);
   max-width: 44ch;
+}
+
+@media (min-width: 900px) {
+  .footer__grid--slim { grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); }
 }
