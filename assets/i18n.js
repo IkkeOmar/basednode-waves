@@ -1,6 +1,13 @@
 window.BN_I18N = {
   "home": {
     "da": {
+      "f10_w2": "2–6 uger",
+      "f10_w3": "live",
+      "tb_vat": "25% moms",
+      "tb_ledger": "BOGFØRT",
+      "tb_matched": "AFSTEMT",
+      "tb_done": "UDFØRT",
+      "tb_spend": "FORBRUG",
       "f3_s1": "Henvendelse",
       "f3_s2": "Svar",
       "f3_s3": "Opfølgning",
@@ -25,8 +32,8 @@ window.BN_I18N = {
       "f10_s3": "Dit",
       "f11_s1": "Scan",
       "f11_s2": "Rapport",
-      "f_mc_s2": "Agenten svarer",
-      "f_mc_s3": "Job booket",
+      "f_mc_s2": "Agent svarer",
+      "f_mc_s3": "Tid booket",
       "f_mc_bub": "Torsdag 14:00?",
       "f_loc_pack": "Lokal Top 3",
       "f_loc_you": "Din side",
@@ -793,6 +800,8 @@ window.BN_I18N = {
   },
   "services": {
     "da": {
+      "f10_w2": "2–6 uger",
+      "f10_w3": "live",
       "calc_n2": "3 ud af 10",
       "f_mc_bub": "Torsdag 14:00?",
       "f_loc_pack": "Lokal Top 3",
@@ -1152,9 +1161,9 @@ window.BN_I18N = {
       "f_mc_t1": "Man–fre opkaldslog",
       "f_mc_t2": "6 misset",
       "f_mc_t3": "Med opkaldsagent",
-      "f_mc_s1": "Er ude hos en",
-      "f_mc_s2": "kunde — svar",
-      "f_mc_s3": "eller book her:",
+      "f_mc_s1": "Ubesvaret opkald",
+      "f_mc_s2": "Agent svarer",
+      "f_mc_s3": "Tid booket",
       "f_mc_btn": "Book tid →",
       "f_mc_sent": "Sendt på 4s",
       "v3_local_name": "Lokal synlighed",

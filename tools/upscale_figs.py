@@ -53,11 +53,11 @@ def glow_packet(path_d, dur=5.0, begin=0.0, fill="#38bdf8", r=2.6, key_times="0;
     """Animated luminous signal packet with soft halo + bright core."""
     return (
         f'<g>'
-        f'<circle r="{r * 2.1:.1f}" fill="{fill}" fill-opacity="0.28">'
+        f'<circle r="{r * 2.1:.1f}" fill="{fill}" fill-opacity="0.28" opacity="0">'
         f'<animateMotion dur="{dur}s" begin="{begin}s" repeatCount="indefinite" path="{path_d}"/>'
         f'<animate attributeName="opacity" values="0;1;1;0;0" keyTimes="{key_times}" dur="{dur}s" begin="{begin}s" repeatCount="indefinite"/>'
         f'</circle>'
-        f'<circle r="{r:.1f}" fill="{fill}">'
+        f'<circle r="{r:.1f}" fill="{fill}" opacity="0">'
         f'<animateMotion dur="{dur}s" begin="{begin}s" repeatCount="indefinite" path="{path_d}"/>'
         f'<animate attributeName="opacity" values="0;1;1;0;0" keyTimes="{key_times}" dur="{dur}s" begin="{begin}s" repeatCount="indefinite"/>'
         f'</circle>'
@@ -92,11 +92,9 @@ def common_defs(pid):
 
 
 def glass_card(x, y, w, h, pid, rx=10, stroke="rgba(233,236,245,0.16)", sw=1.1):
-    """Dark cosmic glass card with subtle top specular rim."""
-    return (
-        f'<rect x="{x}" y="{y}" width="{w}" height="{h}" rx="{rx}" fill="url(#{pid}card)" stroke="{stroke}" stroke-width="{sw}"/>'
-        f'<line x1="{x + rx}" y1="{y + 0.7}" x2="{x + w - rx}" y2="{y + 0.7}" stroke="rgba(255,255,255,0.22)" stroke-width="0.9" stroke-linecap="round"/>'
-    )
+    """Dark cosmic glass card with subtle top specular rim (skipped on capsules)."""
+    rim = "" if rx >= h / 2 else f'<line x1="{x + rx}" y1="{y + 0.7}" x2="{x + w - rx}" y2="{y + 0.7}" stroke="rgba(255,255,255,0.22)" stroke-width="0.9" stroke-linecap="round"/>'
+    return f'<rect x="{x}" y="{y}" width="{w}" height="{h}" rx="{rx}" fill="url(#{pid}card)" stroke="{stroke}" stroke-width="{sw}"/>' + rim
 
 
 def ai_hex(cx, cy, r, pid, label="AI"):
@@ -205,7 +203,7 @@ def sys_invoice():
     for ry, rw, col in ((74, 52, T2), (86, 40, T3), (98, 56, T2), (112, 34, C), (124, 50, PT)):
         o.append(f'<rect x="20" y="{ry}" width="{rw}" height="4" rx="2" fill="{col}" fill-opacity="0.55"/>')
     o.append(f'<line x1="20" y1="138" x2="78" y2="138" stroke="{L2}" stroke-width="1"/>')
-    o.append(f'<text x="78" y="147" font-size="7.5" text-anchor="end" fill="{T2}" class="m">25% VAT</text>')
+    o.append(f'<text x="78" y="147" font-size="7.5" text-anchor="end" fill="{T2}" class="m" data-i18n="tb_vat">25% VAT</text>')
     o.append(f'<rect x="14" y="68" width="70" height="2.2" rx="1" fill="{C}" fill-opacity="0.9">'
              f'<animate attributeName="y" values="68;134;68" dur="3.8s" repeatCount="indefinite"/></rect>')
 
@@ -214,7 +212,7 @@ def sys_invoice():
     # Right card: Balanced Accounting Ledger
     o.append(glass_card(212, 40, 78, 112, pid, rx=11, stroke="rgba(45,212,191,0.42)"))
     o.append(f'<line x1="212" y1="60" x2="290" y2="60" stroke="{L1}" stroke-width="1"/>')
-    o.append(f'<text x="222" y="53.5" font-size="8" fill="{T2}" class="m">LEDGER</text>')
+    o.append(f'<text x="222" y="53.5" font-size="8" fill="{T2}" class="m" data-i18n="tb_ledger">LEDGER</text>')
     for idx, ry in enumerate((69, 88, 107)):
         if idx == 1:
             o.append(f'<rect x="219" y="{ry - 3}" width="64" height="16" rx="4" fill="rgba(45,212,191,0.14)" stroke="{G}" stroke-opacity="0.55" stroke-width="0.9">'
@@ -223,7 +221,7 @@ def sys_invoice():
         o.append(f'<circle cx="273" cy="{ry + 5}" r="3.5" fill="{G if idx <= 1 else L2}" fill-opacity="{0.9 if idx == 1 else 0.45}"/>')
     o.append(f'<rect x="220" y="130" width="62" height="15" rx="7.5" fill="rgba(45,212,191,0.16)" stroke="{G}" stroke-width="0.9"/>')
     o.append(f'<path d="M230 137.5l2.2 2.2 4.3-4.6" fill="none" stroke="{G}" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>')
-    o.append(f'<text x="242" y="140.5" font-size="7.8" fill="{G}" class="m">MATCHED</text>')
+    o.append(f'<text x="242" y="140.5" font-size="7.8" fill="{G}" class="m" data-i18n="tb_matched">MATCHED</text>')
 
     o.append(glow_packet(p_in, dur=4.0, begin=0.0, fill="#38bdf8", r=2.5, key_times="0;0.1;0.42;0.48;1"))
     o.append(glow_packet(p_out, dur=4.0, begin=1.6, fill="#2dd4bf", r=2.5, key_times="0;0.1;0.45;0.55;1"))
@@ -244,7 +242,7 @@ def sys_reviews():
     o.append(f'<circle cx="48" cy="84" r="16" fill="rgba(56,189,248,0.14)" stroke="{C}" stroke-width="1.4"/>')
     o.append(f'<path d="M40.5 84.5l5 5 10.5-11" fill="none" stroke="{T}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>')
     o.append(f'<rect x="22" y="113" width="52" height="16" rx="8" fill="rgba(56,189,248,0.14)" stroke="rgba(56,189,248,0.4)" stroke-width="0.9"/>')
-    o.append(f'<text x="48" y="124" font-size="8" text-anchor="middle" fill="{C}" class="m">JOB DONE</text>')
+    o.append(f'<text x="48" y="124" font-size="8" text-anchor="middle" fill="{C}" class="m" data-i18n="tb_done">JOB DONE</text>')
 
     o.append(ai_hex(150, 96, 25, pid, label="AI"))
 
@@ -278,7 +276,7 @@ def sys_ads():
 
     # Left card: Unbalanced ad spend bars
     o.append(glass_card(10, 44, 78, 104, pid, rx=12, stroke="rgba(233,236,245,0.18)"))
-    o.append(f'<text x="20" y="60" font-size="7.8" fill="{T3}" class="m">SPEND</text>')
+    o.append(f'<text x="20" y="60" font-size="7.8" fill="{T3}" class="m" data-i18n="tb_spend">SPEND</text>')
     o.append(f'<line x1="20" y1="130" x2="78" y2="130" stroke="{L2}" stroke-width="1"/>')
     o.append(f'<rect x="24" y="102" width="12" height="28" rx="3" fill="{C}" fill-opacity="0.75"/>')
     o.append(f'<rect x="43" y="72" width="12" height="58" rx="3" fill="{W}" fill-opacity="0.8">'
@@ -369,12 +367,10 @@ def fig_local():
     o.append(f'<path d="M84 86 L84 42" stroke="url(#{pid}gt)" stroke-width="1.5" stroke-dasharray="2 3" stroke-opacity="0.65"/>')
     o.append(
         f'<g>'
-        f'<rect x="46" y="76" width="84" height="17" rx="5" fill="url(#{pid}g)">'
-        f'<animate attributeName="y" values="76;76;31;31" keyTimes="0;0.18;0.56;1" dur="7s" repeatCount="indefinite"/>'
-        f'</rect>'
-        f'<text x="88" y="88" font-size="9.5" font-weight="600" text-anchor="middle" fill="#0b0d17" data-i18n="f_loc_you">Your site'
-        f'<animate attributeName="y" values="88;88;43;43" keyTimes="0;0.18;0.56;1" dur="7s" repeatCount="indefinite"/>'
-        f'</text></g>'
+        f'<animateTransform attributeName="transform" type="translate" values="0 0;0 0;0 -45;0 -45" keyTimes="0;0.18;0.56;1" dur="7s" repeatCount="indefinite"/>'
+        f'<rect x="46" y="76" width="84" height="17" rx="5" fill="url(#{pid}g)"/>'
+        f'<text x="88" y="88" font-size="9.5" font-weight="600" text-anchor="middle" fill="#0b0d17" data-i18n="f_loc_you">Your site</text>'
+        f'</g>'
     )
 
     o.append(glass_card(150, 10, 162, 54, pid, rx=9, stroke="rgba(124,92,252,0.45)"))
@@ -636,10 +632,10 @@ def fig_products():
     o.append(f'<path d="M28 68 H292" stroke="url(#{pid}gt)" stroke-width="2" stroke-opacity="0.45" stroke-dasharray="4 4"/>')
     o.append(glow_packet("M28 68 H292", dur=6.4, begin=0.0, fill="#38bdf8", r=2.9, key_times="0;0.06;0.90;0.96;1"))
 
-    stops = ((64, "1–5 d", "Scope", "f10_s1", C), (160, "2–6 wk", "Build", "f10_s2", PT), (256, "ship", "Yours", "f10_s3", G))
-    for i, (x, when, what, key, col) in enumerate(stops):
-        o.append(glass_card(x - 27, 22, 54, 22, pid, rx=11, stroke="rgba(233,236,245,0.18)"))
-        o.append(cap(x, 36.5, when, size=9.5, fill=col, cls="m", weight="600"))
+    stops = ((64, "1–5 d", None, "Scope", "f10_s1", C), (160, "2–6 wk", "f10_w2", "Build", "f10_s2", PT), (256, "ship", "f10_w3", "Yours", "f10_s3", G))
+    for i, (x, when, wkey, what, key, col) in enumerate(stops):
+        o.append(glass_card(x - 29, 22, 58, 22, pid, rx=11, stroke="rgba(233,236,245,0.18)"))
+        o.append(cap(x, 36.5, when, key=wkey, size=9.5, fill=col, cls="m", weight="600"))
         o.append(f'<line x1="{x}" y1="44" x2="{x}" y2="56" stroke="{col}" stroke-opacity="0.4" stroke-width="1"/>')
         o.append(f'<circle cx="{x}" cy="68" r="10" fill="url(#{pid}card)" stroke="{col}" stroke-width="1.6"/>')
         t1 = 0.14 + i * 0.28
