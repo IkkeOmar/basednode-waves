@@ -487,44 +487,38 @@ html {
   }
 }
 
-/* ---------- the mark: electron cloud and shell ---------- */
+/* ---------- the mark: electron cloud, shell and hub ---------- */
+/* The cloud is the s-orbital of the moment: logo.js moves every dot radially
+   between the 1s, 2s and 3s shells and boomerangs back; the dots keep their
+   angle, so the mark stays the same atom it always was. */
 .logo__cloud circle {
-  fill: var(--accent);
+  fill: url(#bnCloud);
   opacity: var(--o, 0.4);
 }
 
 .logo__shell {
   fill: none;
-  stroke: var(--text-3);
-  stroke-width: 1;
-  stroke-opacity: 0.32;
+  stroke: url(#bnLg);
+  stroke-width: 1.05;
+  stroke-opacity: 0.62;
 }
 
-/* the cloud ripples outward on the same beat as the signal that runs down the
-   bonds, so the pulse reads as the nucleus handing the signal to its nodes */
-.is-idle .logo__cloud circle,
-.logo:hover .logo__cloud circle,
-.logo:focus-visible .logo__cloud circle {
-  animation: logo-cloud 6s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+.logo__links path {
+  stroke: url(#bnLg);
+  stroke-opacity: 0.95;
 }
 
-.is-idle .logo__cloud circle:nth-child(3n),
-.logo:hover .logo__cloud circle:nth-child(3n),
-.logo:focus-visible .logo__cloud circle:nth-child(3n) { animation-delay: -0.45s; }
+.logo__halo {
+  fill: url(#bnHub);
+  opacity: 0.16;
+}
 
-.is-idle .logo__cloud circle:nth-child(3n+1),
-.logo:hover .logo__cloud circle:nth-child(3n+1),
-.logo:focus-visible .logo__cloud circle:nth-child(3n+1) { animation-delay: -0.9s; }
-
-@keyframes logo-cloud {
-  0%, 58%, 100% { opacity: var(--o, 0.4); }
-  70%, 86% { opacity: 1; }
+.logo__hub {
+  fill: url(#bnHub);
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .logo__cloud circle {
-    animation: none !important;
-  }
+  .logo__cloud circle { animation: none !important; }
 }
 
 /* ---------- taste pass ---------- */
