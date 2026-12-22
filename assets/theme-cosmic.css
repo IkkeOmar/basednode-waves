@@ -969,3 +969,24 @@ html.is-motion-off *::after {
   color: var(--ok) !important;
   background: rgba(56, 189, 248, 0.12) !important;
 }
+
+/* Upscaled § 01 / § 02 / Hero figure styling */
+.fig--calls .fig__art,
+.fig--week .fig__art,
+.fig--cost .fig__art {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+#start .card__icon,
+#who .card__icon {
+  width: 34px;
+  height: 34px;
+  padding: 7px;
+  border-radius: 9px;
+  background: rgba(124, 92, 252, 0.12);
+  border: 1px solid rgba(168, 144, 255, 0.28);
+  color: var(--accent-text);
+  box-shadow: 0 0 18px -6px rgba(124, 92, 252, 0.55);
+}
