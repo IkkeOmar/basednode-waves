@@ -517,6 +517,28 @@ html {
   fill: url(#bnHub);
 }
 
+/* the cloud still glows on the same beat as the bonds and the hub; this is a
+   separate signal from the s-orbital reshaping, which logo.js does to the dot
+   positions and which never touches opacity */
+.is-idle .logo__cloud circle,
+.logo:hover .logo__cloud circle,
+.logo:focus-visible .logo__cloud circle {
+  animation: logo-cloud 6s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+}
+
+.is-idle .logo__cloud circle:nth-child(3n),
+.logo:hover .logo__cloud circle:nth-child(3n),
+.logo:focus-visible .logo__cloud circle:nth-child(3n) { animation-delay: -0.45s; }
+
+.is-idle .logo__cloud circle:nth-child(3n+1),
+.logo:hover .logo__cloud circle:nth-child(3n+1),
+.logo:focus-visible .logo__cloud circle:nth-child(3n+1) { animation-delay: -0.9s; }
+
+@keyframes logo-cloud {
+  0%, 58%, 100% { opacity: var(--o, 0.4); }
+  70%, 86% { opacity: 1; }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .logo__cloud circle { animation: none !important; }
 }
