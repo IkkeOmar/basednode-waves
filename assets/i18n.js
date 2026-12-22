@@ -1,3 +1,4 @@
+/* BasedNode Danish translations (EN is inline in HTML) */
 window.BN_I18N = {
   "home": {
     "da": {
@@ -40,7 +41,6 @@ window.BN_I18N = {
       "f_loc_b2": "Før: #14, side 2",
       "f_loc_p2": "Nævnt i AI-svar",
       "f_loc_p3": "Snævre lokale annoncer",
-
       "sys_tab4": "Annoncer",
       "sys4_label": "Agent til annonceforbrug",
       "sys4_k1": "Data",
@@ -53,7 +53,6 @@ window.BN_I18N = {
       "sys4_v4": "Godkend, ret eller tag over på enhver kampagne på ét skærmbillede, og følg forbrug, leads og pris pr. lead i samme dashboard",
       "sys4_foot1": "Det erstatter:",
       "sys4_foot2": "et marketingbudget brugt på annoncer, ingen så på.",
-
       "next_title": "Hvad der sker bagefter",
       "next_s1": "Du sender mig tre ting: hvad der er langsomt i din uge, hvilke systemer I bruger i dag, og hvad det koster jer, mens problemet står der.",
       "next_s2": "Jeg svarer inden for én arbejdsdag og fortæller dig, om det er en opgave for mig.",
@@ -62,9 +61,8 @@ window.BN_I18N = {
       "enq_company": "Virksomhed",
       "enq_email": "E-mail",
       "enq_msg": "Hvad skal forbedres?",
-      "enq_send": "Åbn i dit mailprogram",
-      "enq_note": "Intet gemmes på denne side. Beskeden åbner i dit eget mailprogram og når kun frem til mig, hvis du sender den.",
-
+      "enq_send": "Send besked",
+      "enq_note": "Sendes direkte til omar@basednode.xyz. Intet gemmes på hjemmesiden, og der sættes ingen cookies.",
       "stat3_value": "Anonymiseret",
       "stat3_label": "Sagerne er dokumenteret med rigtige tal, kunderne er anonymiseret",
       "proof_desc": "Kunderne er anonymiseret med vilje: jeg offentliggør ikke, hvis systemer jeg har bygget, eller hvad de kører på, så en svaghed, der findes i et værktøj i morgen, ikke kan bruges til at finde mine kunder. Tallene er de rigtige, og jeg gennemgår dem gerne med dig på et opkald.",
@@ -73,7 +71,6 @@ window.BN_I18N = {
       "faq9_a1": "Det er en mulighed, ikke et krav. Vil du have en lavere pris, beholder jeg retten til at genbruge måden, jeg løste dit problem på, i senere projekter og til at sende forbedringer videre til andre kunder. Det, der deles, er metoden, aldrig din virksomhed eller dine data, og dit system kører stadig på din egen maskine. De fleste siger ja, fordi de ikke selv har bygget softwaren.",
       "faq11_q": "Hvad sker der, når systemet er leveret?",
       "faq11_a1": "Systemet er dit: koden, dataene og dokumentationen. Efter overdragelsen er det dit at drive, og jeg giver dig som regel en AI-agent, der kan vedligeholde det for dig, hvis du ikke er teknisk. Du bliver ikke ladt alene med det. Hvis et projekt ikke indeholder det, ved du det, inden vi går i gang.",
-
       "fc_call": "Opkald",
       "fc_n1": "Siger det er AI",
       "fc_n2": "Tilbyder en tid",
@@ -99,11 +96,9 @@ window.BN_I18N = {
       "fa_a2": "Siges i første sætning",
       "fa_b1": "Artikel 4",
       "fa_b2": "Del af overdragelsen",
-
       "cta_x1": "Er jeg ikke den rigtige til det, siger jeg det med det samme.",
       "cta_x2": "Findes der en gratis eller billig løsning, peger jeg på den.",
       "cta_x3": "Tal du hellere med et større udviklingsfirma, fortæller jeg dig, hvad du skal holde øje med.",
-
       "cc_b": "Før",
       "cc_bv": "100.000 DKK",
       "cc_a": "Efter",
@@ -115,7 +110,6 @@ window.BN_I18N = {
       "ct_out": "Sendes videre",
       "ct_human": "Menneske",
       "ct_ok": "Reglerne kan ikke omgås",
-
       "start_title": "Hvor begynder vi?",
       "start_desc": "Tre udgangspunkter. Vælg det, der ligner din uge, så viser jeg de systemer, der passer til den.",
       "start1_title": "Jeg mister kunder",
@@ -146,7 +140,6 @@ window.BN_I18N = {
       "guide4_name": "Overskudsdeling",
       "guide4_val": "12–20 % af omsætningen",
       "guide_note": "Prisen står i scope't, før arbejdet begynder.",
-
       "skip": "Gå til indhold",
       "fig_a_before": "Før",
       "fig_a_after": "Efter",
@@ -794,7 +787,24 @@ window.BN_I18N = {
       "fig_co6_s": "Opdateres automatisk",
       "fig_hub_sub": "FÆLLES STAK",
       "fig_n_peer": "valgfrit link (ikke-konkurrenter)",
-      "lang_switch": "Skift til engelsk"
+      "lang_switch": "Skift til engelsk",
+      "foot_book": "Book et møde",
+      "foot_direct": "Direkte",
+      "foot_hours": "(man–fre 09–17)",
+      "foot_loc": "København, Danmark",
+      "next_eyebrow": "Direkte besked",
+      "next_call_pre": "Vil du hellere ringe eller skrive en SMS? Fang mig på ",
+      "next_call_post": " i normal arbejdstid (man–fre 09–17) eller ",
+      "next_book_link": "book en 30-min samtale",
+      "enq_opt": "(valgfrit)",
+      "enq_ph_name": "Anders Jensen",
+      "enq_ph_company": "Firma ApS",
+      "enq_ph_email": "anders@firma.dk",
+      "enq_ph_msg": "Beskriv kort, hvad der tager for meget tid, hvilke systemer I bruger i dag, og hvad du gerne vil have løst.",
+      "enq_fallback": "eller åbn i dit mailprogram",
+      "hero_cta_book": "Book et møde",
+      "hero_call_pre": "I normal arbejdstid (man–fre 09–17) kan du også bare ringe eller sende en SMS på ",
+      "hero_call_post": " — du behøver ikke booke først."
     }
   },
   "services": {
@@ -833,7 +843,6 @@ window.BN_I18N = {
       "cta_x1": "Er jeg ikke den rigtige til det, siger jeg det med det samme.",
       "cta_x2": "Findes der en gratis eller billig løsning, peger jeg på den.",
       "cta_x3": "Tal du hellere med et større udviklingsfirma, fortæller jeg dig, hvad du skal holde øje med.",
-
       "skip": "Gå til indhold",
       "nav_services": "Hvad jeg bygger",
       "nav_how": "Sådan foregår det",
@@ -1407,7 +1416,11 @@ window.BN_I18N = {
       "f_hst_r2v": "03:00 · Testet",
       "f_hst_r3": "Øjeblikkelig besked ved fejl",
       "f_hst_r3v": "SMS / Besked",
-      "lang_switch": "Skift til engelsk"
+      "lang_switch": "Skift til engelsk",
+      "foot_book": "Book et møde",
+      "foot_direct": "Direkte",
+      "foot_hours": "(man–fre 09–17)",
+      "foot_loc": "København, Danmark"
     }
   },
   "about": {
@@ -1497,7 +1510,11 @@ window.BN_I18N = {
       "_title": "Om mig — BasedNode",
       "_desc": "BasedNode er Omar Jennane, med en baggrund i fysik og nanoteknologi fra DTU. Han bygger AI og automatisering til små virksomheder.",
       "foot_home": "Forside",
-      "lang_switch": "Skift til engelsk"
+      "lang_switch": "Skift til engelsk",
+      "foot_book": "Book et møde",
+      "foot_direct": "Direkte",
+      "foot_hours": "(man–fre 09–17)",
+      "foot_loc": "København, Danmark"
     }
   },
   "privacy": {
@@ -1609,7 +1626,11 @@ window.BN_I18N = {
       "pp_h7": "Dine rettigheder",
       "pp_b7": "Du kan bede om at se, hvad jeg har om dig, få det rettet, få det slettet, få behandlingen begrænset eller gøre indsigelse mod den. Skriv til omar@basednode.xyz, og jeg svarer inden for en måned. Er du ikke tilfreds, kan du klage til Datatilsynet på datatilsynet.dk.",
       "pp_h8": "Vilkår",
-      "pp_b8": "Der er ingen vilkårsside, fordi vilkårene ikke er standard. Pris, omfang, hvad der er med, og hvad der ikke er, skrives ind i scope-dokumentet for dit projekt, inden arbejdet går i gang."
+      "pp_b8": "Der er ingen vilkårsside, fordi vilkårene ikke er standard. Pris, omfang, hvad der er med, og hvad der ikke er, skrives ind i scope-dokumentet for dit projekt, inden arbejdet går i gang.",
+      "foot_book": "Book et møde",
+      "foot_direct": "Direkte",
+      "foot_hours": "(man–fre 09–17)",
+      "foot_loc": "København, Danmark"
     },
     "en": {}
   },
@@ -1636,7 +1657,7 @@ window.BN_I18N = {
       "tp5_meta": "Indtægtsdeling, affiliate, ejerandel",
       "tp5_body": "Noget, jeg bygger sammen med dig, hvor du kommer med produktet og markedet, og jeg kommer med den tekniske side.",
       "tp6_name": "Noget andet",
-      "next_title": "Tre skridt, før der bygges noget.",
+      "next_title": "Hvad der sker bagefter",
       "n1_title": "Du skriver, jeg svarer",
       "n1_body": "Jeg læser beskeden og svarer inden for én arbejdsdag. Hvis det er tydeligt, hvad du vil have bygget, sender jeg et forslag til omfang og pris med det samme. Ellers stiller jeg ét spørgsmål.",
       "n2_title": "Et opkald",
@@ -1707,7 +1728,30 @@ window.BN_I18N = {
       "_title": "Kontakt — BasedNode",
       "_desc": "Skriv til Omar Jennane hos BasedNode om AI, automatisering og ubesvarede opkald. Svar inden for én arbejdsdag.",
       "foot_home": "Forside",
-      "lang_switch": "Skift til engelsk"
+      "lang_switch": "Skift til engelsk",
+      "foot_book": "Book et møde",
+      "foot_direct": "Direkte",
+      "foot_hours": "(man–fre 09–17)",
+      "foot_loc": "København, Danmark",
+      "next_eyebrow": "Direkte besked",
+      "next_s1": "Du sender mig tre ting: hvad der er langsomt i din uge, hvilke systemer I bruger i dag, og hvad det koster jer, mens problemet står der.",
+      "next_s2": "Jeg svarer inden for én arbejdsdag og fortæller dig, om det er en opgave for mig.",
+      "next_s3": "Hvis det er, aftaler vi omfang og pris skriftligt, inden arbejdet går i gang.",
+      "next_call_pre": "Vil du hellere ringe eller skrive en SMS? Fang mig på ",
+      "next_call_post": " i normal arbejdstid (man–fre 09–17) eller ",
+      "next_book_link": "book en 30-min samtale",
+      "enq_name": "Navn",
+      "enq_company": "Virksomhed",
+      "enq_opt": "(valgfrit)",
+      "enq_email": "E-mail",
+      "enq_msg": "Hvad skal forbedres?",
+      "enq_ph_name": "Anders Jensen",
+      "enq_ph_company": "Firma ApS",
+      "enq_ph_email": "anders@firma.dk",
+      "enq_ph_msg": "Beskriv kort, hvad der tager for meget tid, hvilke systemer I bruger i dag, og hvad du gerne vil have løst.",
+      "enq_send": "Send besked",
+      "enq_fallback": "eller åbn i dit mailprogram",
+      "enq_note": "Sendes direkte til omar@basednode.xyz. Intet gemmes på hjemmesiden, og der sættes ingen cookies."
     }
   }
 };

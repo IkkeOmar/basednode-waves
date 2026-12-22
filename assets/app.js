@@ -69,6 +69,12 @@
       el.textContent = da && t[key] !== undefined ? t[key] : en;
     });
 
+    document.querySelectorAll("[data-i18n-placeholder]").forEach(function (el) {
+      var key = el.getAttribute("data-i18n-placeholder");
+      if (!el.hasAttribute("data-en-placeholder")) el.setAttribute("data-en-placeholder", el.getAttribute("placeholder") || "");
+      el.setAttribute("placeholder", da && t[key] !== undefined ? t[key] : el.getAttribute("data-en-placeholder"));
+    });
+
     document.querySelectorAll("[data-i18n-aria]").forEach(function (el) {
       var key = el.getAttribute("data-i18n-aria");
       if (!el.hasAttribute("data-en-aria")) el.setAttribute("data-en-aria", el.getAttribute("aria-label") || "");
@@ -704,15 +710,49 @@
 })();
 
 /* ---------------- enquiry form ----------------
-   The form stores nothing. It composes a mailto: URL, so the message opens in
-   the reader's own mail program and only reaches us if they send it. */
+   Custom cosmic inline validation (no jarring native browser tooltips),
+   direct delivery via POST /api/contact (relayed to omar@basednode.xyz,
+   zero cookies, zero site storage), with a mailto: fallback link. */
 (function () {
   "use strict";
+  var emailRe = /^[^\s@<>]+@[^\s@<>]+\.[^\s@<>]{2,}$/;
+
   document.querySelectorAll("[data-enquiry]").forEach(function (form) {
-    form.addEventListener("submit", function (e) {
-      e.preventDefault();
+    var mountedAt = Date.now();
+    var statusEl = form.querySelector("[data-enq-status]");
+    var submitBtn = form.querySelector(".enquiry__submit");
+    var mailtoFallback = form.querySelector("[data-enq-mailto]");
+
+    function isDa() {
+      return (document.documentElement.lang || "").toLowerCase().indexOf("da") === 0;
+    }
+
+    function setFieldError(name, msg) {
+      var input = form.elements[name];
+      var err = form.querySelector('[data-err="' + name + '"]');
+      var field = input ? input.closest(".enquiry__field") : null;
+      if (field) field.classList.toggle("is-invalid", Boolean(msg));
+      if (input) input.setAttribute("aria-invalid", msg ? "true" : "false");
+      if (err) err.textContent = msg || "";
+    }
+
+    function clearStatus() {
+      if (!statusEl) return;
+      statusEl.hidden = true;
+      statusEl.textContent = "";
+      statusEl.className = "enquiry__status";
+    }
+
+    function showStatus(kind, msg) {
+      if (!statusEl) return;
+      statusEl.hidden = false;
+      statusEl.className = "enquiry__status enquiry__status--" + kind;
+      statusEl.textContent = msg;
+    }
+
+    function buildMailtoHref() {
       var f = form.elements;
-      var da = (document.documentElement.lang || "").indexOf("da") === 0;
+      var da = isDa();
       var labels = da
         ? ["Navn", "Virksomhed", "E-mail", "Hvad skal forbedres"]
         : ["Name", "Company", "Email", "What should be improved"];
@@ -725,8 +765,126 @@
         f.message.value || ""
       ];
       var subject = da ? "Henvendelse fra hjemmesiden" : "Enquiry from the website";
-      window.location.href = "mailto:omar@basednode.xyz?subject=" + encodeURIComponent(subject) +
+      return "mailto:omar@basednode.xyz?subject=" + encodeURIComponent(subject) +
         "&body=" + encodeURIComponent(lines.join("\n"));
+    }
+
+    if (mailtoFallback) {
+      mailtoFallback.addEventListener("click", function () {
+        mailtoFallback.setAttribute("href", buildMailtoHref());
+      });
+    }
+
+    ["name", "email", "message"].forEach(function (fieldName) {
+      var el = form.elements[fieldName];
+      if (!el) return;
+      el.addEventListener("input", function () {
+        setFieldError(fieldName, "");
+        clearStatus();
+      });
+    });
+
+    form.addEventListener("submit", function (e) {
+      e.preventDefault();
+      clearStatus();
+      var da = isDa();
+      var f = form.elements;
+      var name = (f.name.value || "").trim();
+      var company = (f.company.value || "").trim();
+      var email = (f.email.value || "").trim();
+      var message = (f.message.value || "").trim();
+
+      var firstBad = null;
+      if (!name) {
+        setFieldError("name", da ? "Skriv venligst dit navn." : "Please enter your name.");
+        firstBad = firstBad || f.name;
+      } else {
+        setFieldError("name", "");
+      }
+
+      if (!email || !emailRe.test(email)) {
+        setFieldError("email", da ? "Skriv en gyldig e-mailadresse." : "Please enter a valid email address.");
+        firstBad = firstBad || f.email;
+      } else {
+        setFieldError("email", "");
+      }
+
+      if (message.length < 3) {
+        setFieldError("message", da ? "Fortæl kort, hvad du gerne vil forbedre." : "Tell me briefly what you want improved.");
+        firstBad = firstBad || f.message;
+      } else {
+        setFieldError("message", "");
+      }
+
+      if (firstBad) {
+        firstBad.focus();
+        return;
+      }
+
+      if (submitBtn) {
+        submitBtn.disabled = true;
+        submitBtn.classList.add("is-sending");
+      }
+      var labelSpan = submitBtn ? submitBtn.querySelector("[data-i18n='enq_send']") : null;
+      var prevLabel = labelSpan ? labelSpan.textContent : "";
+      if (labelSpan) labelSpan.textContent = da ? "Sender…" : "Sending…";
+
+      fetch("/api/contact", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          name: name,
+          company: company,
+          email: email,
+          message: message,
+          website: (f.website && f.website.value) || "",
+          elapsedMs: Date.now() - mountedAt,
+          page: window.location.pathname || "/",
+          lang: da ? "da" : "en"
+        })
+      }).then(function (res) {
+        return res.json().catch(function () { return { ok: false }; }).then(function (data) {
+          return { ok: res.ok && data && data.ok, status: res.status, data: data };
+        });
+      }).then(function (result) {
+        if (result.ok) {
+          form.reset();
+          mountedAt = Date.now();
+          showStatus(
+            "ok",
+            da
+              ? "Besked sendt til omar@basednode.xyz — jeg svarer dig inden for én arbejdsdag."
+              : "Message sent to omar@basednode.xyz — I will reply within one working day."
+          );
+        } else if (result.status === 429) {
+          showStatus(
+            "err",
+            da
+              ? "For mange forsøg lige nu. Prøv igen om lidt, eller skriv direkte til omar@basednode.xyz."
+              : "Too many attempts right now. Try again shortly, or email omar@basednode.xyz directly."
+          );
+        } else {
+          showStatus(
+            "err",
+            da
+              ? "Kunne ikke sende automatisk lige nu — brug linket 'eller åbn i dit mailprogram' eller skriv til omar@basednode.xyz."
+              : "Could not send automatically right now — use 'or open in your mail app' below or write to omar@basednode.xyz."
+          );
+        }
+      }).catch(function () {
+        showStatus(
+          "err",
+          da
+            ? "Netværksfejl — brug linket 'eller åbn i dit mailprogram' eller skriv direkte til omar@basednode.xyz."
+            : "Network error — use 'or open in your mail app' below or email omar@basednode.xyz directly."
+        );
+      }).finally(function () {
+        if (submitBtn) {
+          submitBtn.disabled = false;
+          submitBtn.classList.remove("is-sending");
+        }
+        if (labelSpan) labelSpan.textContent = prevLabel || (da ? "Send besked" : "Send message");
+      });
     });
   });
 })();
