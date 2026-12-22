@@ -13,7 +13,7 @@ import re
 import sys
 
 P = "var(--accent)"
-C = "var(--accent-2)"
+C = "var(--ok)"
 T = "var(--text)"
 T2 = "var(--text-2)"
 T3 = "var(--text-3)"
