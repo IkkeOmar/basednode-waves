@@ -666,3 +666,31 @@
     if (year) year.textContent = String(new Date().getFullYear());
   });
 })();
+
+/* ---------------- enquiry form ----------------
+   The form stores nothing. It composes a mailto: URL, so the message opens in
+   the reader's own mail program and only reaches us if they send it. */
+(function () {
+  "use strict";
+  document.querySelectorAll("[data-enquiry]").forEach(function (form) {
+    form.addEventListener("submit", function (e) {
+      e.preventDefault();
+      var f = form.elements;
+      var da = (document.documentElement.lang || "").indexOf("da") === 0;
+      var labels = da
+        ? ["Navn", "Virksomhed", "E-mail", "Hvad skal forbedres"]
+        : ["Name", "Company", "Email", "What should be improved"];
+      var lines = [
+        labels[0] + ": " + (f.name.value || ""),
+        labels[1] + ": " + (f.company.value || ""),
+        labels[2] + ": " + (f.email.value || ""),
+        "",
+        labels[3] + ":",
+        f.message.value || ""
+      ];
+      var subject = da ? "Henvendelse fra hjemmesiden" : "Enquiry from the website";
+      window.location.href = "mailto:omar@basednode.xyz?subject=" + encodeURIComponent(subject) +
+        "&body=" + encodeURIComponent(lines.join("\n"));
+    });
+  });
+})();
