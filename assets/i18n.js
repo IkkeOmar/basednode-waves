@@ -484,6 +484,7 @@ window.BN_I18N = {
       "faq8_a2": "Du betaler aldrig en skjult avance inde i byggeprisen, og du kan til enhver tid flytte systemet til din egen server uden at miste noget.",
       "cta_body": "Kontakt mig, og jeg svarer inden for én arbejdsdag. Fortæl kort, hvad der er langsomt i din uge, hvilke systemer I bruger i dag, og hvad det koster jer, mens problemet står der.",
       "cta_btn1": "Skriv til omar@basednode.xyz",
+      "cta_book": "Book en 30-min samtale",
       "cta_note": "Hvis jeg ikke er den rigtige til opgaven, siger jeg det lige ud. Nogle gange findes der en gratis eller billig løsning på det, du har brug for, ofte med simple open source-værktøjer, og så peger jeg dig på den. Skal du i stedet tale med et større udviklingsbureau, kan jeg fortælle dig, hvad du skal være opmærksom på.",
       "_title": "BasedNode — AI og automatisering til små virksomheder i København",
       "_desc": "AI og automatisering til små virksomheder i København: agent til ubesvarede opkald, lokal synlighed, arbejdsgange. Fast pris fra 4.000 DKK",
@@ -791,6 +792,10 @@ window.BN_I18N = {
   },
   "services": {
     "da": {
+      "f_mc_bub": "Torsdag 14:00?",
+      "f_loc_pack": "Lokal Top 3",
+      "f_loc_you": "Din side",
+      "f_loc_b2": "Før: #14, side 2",
       "f3_s1": "Henvendelse",
       "f3_s2": "Svar",
       "f3_s3": "Opfølgning",
@@ -1600,6 +1605,8 @@ window.BN_I18N = {
   },
   "contact": {
     "da": {
+      "book_cta": "Book en 30-min samtale",
+      "ph_write": "Skriv til omar@basednode.xyz",
       "skip": "Gå til indhold",
       "nav_services": "Hvad jeg bygger",
       "nav_how": "Sådan foregår det",
