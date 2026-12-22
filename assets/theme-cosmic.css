@@ -950,3 +950,22 @@ html.is-motion-off *::after {
 @media (min-width: 900px) {
   .footer__grid--slim { grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); }
 }
+
+/* QA visual polish (2026-12-22) */
+.ph__hammer {
+  width: 15px;
+  height: 15px;
+  flex: none;
+}
+
+@media (min-width: 900px) {
+  .footer__bottom {
+    padding-right: 54px;
+  }
+}
+
+[data-copy-state="ok"] {
+  border-color: var(--ok) !important;
+  color: var(--ok) !important;
+  background: rgba(56, 189, 248, 0.12) !important;
+}

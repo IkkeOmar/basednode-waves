@@ -384,6 +384,7 @@ window.BN_I18N = {
       "sec_w3_label": "Du ser alt",
       "sec_w3": "Hvert fund står i rapporten, med hvad det betyder, og hvordan det rettes, og hvad der ikke er tjekket. Du bestemmer, hvad der skal rettes.",
       "sec_note": "Jeg tester kun systemer, du selv ejer eller har tilladelse til at få testet, og omfanget aftales på skrift, før jeg går i gang. Ingen test finder alt, så rapporten siger også, hvad der ikke er tjekket.",
+      "sec_src_aria": "Kilde: Imperva 2026 Bad Bot Report",
       "sec_foot": "1. Thales, 2026 Bad Bot Report (Imperva): i 2025 udgjorde bots 53 % af al webtrafik, fordelt på 40 % skadelige bots og 13 % nyttige bots, mod 47 % mennesker.",
       "sec_link": "Se, hvad der indgår i testen",
       "svc_link": "Se hvad der indgår i hvert af dem",
@@ -792,6 +793,7 @@ window.BN_I18N = {
   },
   "services": {
     "da": {
+      "calc_n2": "3 ud af 10",
       "f_mc_bub": "Torsdag 14:00?",
       "f_loc_pack": "Lokal Top 3",
       "f_loc_you": "Din side",
@@ -1680,7 +1682,7 @@ window.BN_I18N = {
       "tp2_tpl": "Emne: AI-agent / automatisering\n\n1. Hvilke gentagne opgaver skal automatiseres?\n2. Hvilke systemer og data skal agenten kunne nå?\n   (mail, regnskabsprogram, CRM, kalender)\n3. Hvordan skal folk interagere med den?\n   (chat, dashboard, mail, stemme)\n4. Hvor meget virksomhedsspecifik viden har den brug for?",
       "tp2_subject": "AI-agent / automatisering",
       "tp3_name": "Hjemmeside eller webapp",
-      "tp3_tpl": "Emne: Hjemmeside / webapp\n\n1. Det vigtigste (krav) (det vigtigste):\n2. Hvordan skal folk bruge den?\n   (chat, hjemmeside, telefon, stemme)\n3. Ekstra ønsker:\n4. Budgetramme (valgfrit):\n5. Deadline (valgfrit):",
+      "tp3_tpl": "Emne: Hjemmeside / webapp\n\n1. Det vigtigste (krav):\n2. Hvordan skal folk bruge den?\n   (chat, hjemmeside, telefon, stemme)\n3. Ekstra ønsker:\n4. Budgetramme (valgfrit):\n5. Deadline (valgfrit):",
       "tp3_subject": "Hjemmeside / webapp",
       "tp4_name": "Undervisning eller lektiehjælp",
       "tp4_body": "Et hold, en enkelt session, eller en time hvor jeg finder ud af, hvad du vil lære.",
