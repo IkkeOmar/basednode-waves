@@ -508,6 +508,35 @@ html {
   stroke-opacity: 0.95;
 }
 
+/* The three bonds carry their own signal, separate from the satellite pulse
+   and the hub: the line retracts to the hub, then draws outward and arrives
+   just as the node lights. Same six-second cycle and the same stagger as the
+   satellites in styles.css, so the light travels hub -> node one at a time
+   instead of the whole mark lighting up at once. The dash is one full-path
+   dash, so at rest the line is solid; the round cap leaves a dot at the hub
+   while it is retracted. */
+.is-idle .logo__links path,
+.logo:hover .logo__links path,
+.logo:focus-visible .logo__links path {
+  stroke-dasharray: 14 14;
+  animation: logo-bond 6s cubic-bezier(0.4, 0, 0.2, 1) infinite -3.5s;
+}
+.is-idle .logo__links path:nth-child(2),
+.logo:hover .logo__links path:nth-child(2),
+.logo:focus-visible .logo__links path:nth-child(2) { animation-delay: -3.05s; }
+.is-idle .logo__links path:nth-child(3),
+.logo:hover .logo__links path:nth-child(3),
+.logo:focus-visible .logo__links path:nth-child(3) { animation-delay: -2.6s; }
+
+@keyframes logo-bond {
+  0%, 50%   { stroke-dashoffset: 0;  stroke-opacity: 0.55; }
+  56%       { stroke-dashoffset: 14; stroke-opacity: 0.25; }
+  58%       { stroke-dashoffset: 14; stroke-opacity: 0; }
+  66%       { stroke-dashoffset: 0;  stroke-opacity: 1; }
+  88%       { stroke-dashoffset: 0;  stroke-opacity: 1; }
+  96%, 100% { stroke-dashoffset: 0;  stroke-opacity: 0.55; }
+}
+
 .logo__halo {
   fill: url(#bnHub);
   opacity: 0.16;
@@ -540,7 +569,8 @@ html {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .logo__cloud circle { animation: none !important; }
+  .logo__cloud circle,
+  .logo__links path { animation: none !important; }
 }
 
 /* ---------- taste pass ---------- */
@@ -602,6 +632,42 @@ h2 {
 .btn--ghost:hover {
   border-color: var(--accent-text);
   background: rgba(124, 92, 252, 0.12);
+}
+
+/* The four "what I build" tabs: a one-line caption under the label and a
+   small flow figure beside the run. Steps stay left; the figure only moves
+   next to them when there is room for it. */
+.sys__cap {
+  margin-top: 9px;
+  max-width: 56ch;
+  font-size: 0.93rem;
+  color: var(--text-2);
+}
+
+.sys__body {
+  display: grid;
+  gap: 20px;
+}
+
+.sys__fig {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.sys__fig .sysfig {
+  display: block;
+  width: 100%;
+  max-width: 300px;
+  height: auto;
+}
+
+@media (min-width: 780px) {
+  .sys__body {
+    grid-template-columns: minmax(0, 1fr) 250px;
+    align-items: center;
+    gap: 26px;
+  }
 }
 
 /* Glass panels catch a little light along their top edge. */
