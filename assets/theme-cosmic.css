@@ -398,51 +398,17 @@
   }
 }
 
-/* ---------- always-on shine on the service figures ---------- */
-/* Both halves of each service figure glow continuously, so the before and after
-   comparison reads on a phone, where there is no hover to trigger it. */
+/* the always-on pane shine is gone: the faint glow follows the pointer on the
+   whole n=x group instead (.catv3::after) */
 .scard__fig,
 .catv3__fig {
   position: relative;
-}
-
-.scard__fig::before,
-.scard__fig::after,
-.catv3__fig::before,
-.catv3__fig::after {
-  content: '';
-  position: absolute;
-  top: 5%;
-  bottom: 5%;
-  width: 48%;
-  border-radius: 10px;
-  pointer-events: none;
-  z-index: 0;
-  animation: q-pane-shine 7s ease-in-out infinite;
-  will-change: opacity, transform;
-}
-
-.scard__fig::before,
-.catv3__fig::before {
-  left: 0;
-  background: radial-gradient(closest-side, rgba(56, 189, 248, 0.50), rgba(56, 189, 248, 0.16) 55%, rgba(56, 189, 248, 0));
-}
-
-.scard__fig::after,
-.catv3__fig::after {
-  right: 0;
-  background: radial-gradient(closest-side, rgba(124, 92, 252, 0.50), rgba(124, 92, 252, 0.16) 55%, rgba(124, 92, 252, 0));
 }
 
 .scard__fig .sfig,
 .catv3__fig .sfig {
   position: relative;
   z-index: 1;
-}
-
-@keyframes q-pane-shine {
-  0%, 100% { opacity: 0.72; transform: scale(0.97); }
-  50%      { opacity: 1;    transform: scale(1.04); }
 }
 
 /* the category rule is always lit and sweeps, instead of waiting for hover */
