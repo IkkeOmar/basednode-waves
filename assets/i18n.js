@@ -1614,7 +1614,7 @@ window.BN_I18N = {
       "pp_h2": "Hvad denne side gør",
       "pp_b2": "Siden er et sæt statiske sider. Den sætter ingen cookies, kører ingen analyse og henter intet fra tredjeparter. To små ting gemmes i din egen browser, så siden husker dine valg: det sprog, du valgte, og om du satte animationerne på pause. Ingen af delene sendes til mig eller til andre.",
       "pp_h3": "Hvad du sender mig",
-      "pp_b3": "Skriver du til mig, eller bruger du formularen på kontaktsiden, modtager jeg det, du tastede: dit navn, din virksomhed, din e-mail og din besked. Formularen gemmer intet på denne side. Den åbner dit eget mailprogram med beskeden klar til afsendelse, så dataene når kun frem til mig, hvis du vælger at sende den.",
+      "pp_b3": "Hvis du skriver til mig, eller bruger kontaktformularen på siden, modtager jeg det, du har skrevet: dit navn, din virksomhed, din e-mailadresse og din besked. Formularen gemmer intet på hjemmesiden og sætter ingen cookies — den videresender din besked direkte til min egen mailboks på omar@basednode.xyz på min egen server (eller du kan vælge at åbne den i dit eget mailprogram).",
       "pp_hbook": "Hvis du booker et møde",
       "pp_bbook": "Bookingsiden på book.basednode.xyz er et selvstændigt system, som jeg selv driver på min egen server. Der skriver du dit navn, din e-mail, dit telefonnummer hvis du giver det, og hvad du vil tale om. Bookingen ligger i bookingsystemet på serveren, og bekræftelsen sendes til dig på e-mail. Bookingsiden sætter en sessionscookie, så formularen virker. En booking, der ikke bliver til en opgave, slettes tolv måneder efter vores sidste kontakt, ligesom en henvendelse.",
       "pp_h4": "Hvorfor jeg må behandle dem",
