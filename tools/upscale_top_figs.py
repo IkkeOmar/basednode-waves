@@ -47,8 +47,8 @@ def glow_packet(path_d, dur=5.0, begin=0.0, fill="#38bdf8", r=2.6, key_times="0;
     )
 
 
-def glass_card(x, y, w, h, pid, rx=10, stroke="rgba(233,236,245,0.16)", sw=1.1):
-    rim = "" if rx >= h / 2 else f'<line x1="{x + rx}" y1="{y + 0.7}" x2="{x + w - rx}" y2="{y + 0.7}" stroke="rgba(255,255,255,0.22)" stroke-width="0.9" stroke-linecap="round"/>'
+def glass_card(x, y, w, h, pid, rx=10, stroke="var(--svg-stroke)", sw=1.1):
+    rim = "" if rx >= h / 2 else f'<line x1="{x + rx}" y1="{y + 0.7}" x2="{x + w - rx}" y2="{y + 0.7}" stroke="var(--svg-rim)" stroke-width="0.9" stroke-linecap="round"/>'
     return f'<rect x="{x}" y="{y}" width="{w}" height="{h}" rx="{rx}" fill="url(#{pid}card)" stroke="{stroke}" stroke-width="{sw}"/>' + rim
 
 
@@ -62,8 +62,8 @@ def base_defs(pid):
         f'<stop offset="0" stop-color="#38bdf8"/><stop offset="1" stop-color="#2dd4bf"/>'
         f'</linearGradient>'
         f'<linearGradient id="{pid}card" x1="0" y1="0" x2="0" y2="1">'
-        f'<stop offset="0" stop-color="#1b2144" stop-opacity="0.92"/>'
-        f'<stop offset="1" stop-color="#0f1329" stop-opacity="0.92"/>'
+        f'<stop offset="0" stop-color="var(--svg-card-top)" stop-opacity="0.94"/>'
+        f'<stop offset="1" stop-color="var(--svg-card-bot)" stop-opacity="0.94"/>'
         f'</linearGradient>'
         f'<linearGradient id="{pid}wfill" x1="0" y1="0" x2="0" y2="1">'
         f'<stop offset="0" stop-color="#fb7185" stop-opacity="0.24"/>'
@@ -76,7 +76,7 @@ def base_defs(pid):
         f'<radialGradient id="{pid}halo" cx="0.5" cy="0.5" r="0.5">'
         f'<stop offset="0" stop-color="#7c5cfc" stop-opacity="0.38"/>'
         f'<stop offset="0.55" stop-color="#38bdf8" stop-opacity="0.12"/>'
-        f'<stop offset="1" stop-color="#0b0d17" stop-opacity="0"/>'
+        f'<stop offset="1" stop-color="var(--bg)" stop-opacity="0"/>'
         f'</radialGradient>'
         f'<pattern id="{pid}hatch" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">'
         f'<line x1="0" y1="0" x2="0" y2="7" stroke="#fb7185" stroke-opacity="0.32" stroke-width="2"/>'
@@ -180,7 +180,7 @@ def build_hero_reuse():
 def build_who_calls():
     pid = "w01_"
     o = []
-    o.append(glass_card(2, 2, 296, 112, pid, rx=12, stroke="rgba(233,236,245,0.14)"))
+    o.append(glass_card(2, 2, 296, 112, pid, rx=12, stroke="var(--svg-stroke)"))
     o.append(f'<line x1="14" y1="58" x2="286" y2="58" stroke="{L1}" stroke-width="0.9"/>')
 
     # Row 1: Before (7 calls: 4 answered, 3 missed)
@@ -231,7 +231,7 @@ def build_who_calls():
 def build_who_week():
     pid = "w02_"
     o = []
-    o.append(glass_card(2, 2, 296, 112, pid, rx=12, stroke="rgba(233,236,245,0.14)"))
+    o.append(glass_card(2, 2, 296, 112, pid, rx=12, stroke="var(--svg-stroke)"))
     o.append(f'<line x1="14" y1="58" x2="286" y2="58" stroke="{L1}" stroke-width="0.9"/>')
 
     # Subtle vertical dashed guide showing repetitive work collapsing left (x=196 -> x=104)
@@ -274,7 +274,7 @@ def build_who_week():
 def build_who_cost():
     pid = "w03_"
     o = []
-    o.append(glass_card(2, 2, 296, 112, pid, rx=12, stroke="rgba(233,236,245,0.14)"))
+    o.append(glass_card(2, 2, 296, 112, pid, rx=12, stroke="var(--svg-stroke)"))
 
     # Subtle chart gridlines + axes
     for gy in (28, 52, 76):

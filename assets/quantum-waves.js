@@ -16,7 +16,12 @@
   'use strict';
 
   const BG_R = 11, BG_G = 13, BG_B = 23; // #0b0d17
+  const LBG_R = 245, LBG_G = 246, LBG_B = 251; // #f5f6fb
   const reducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  function isLight() {
+    return document.documentElement.getAttribute('data-theme') === 'light';
+  }
 
   function sampleCosmic(val, phaseNorm, gain, mix) {
     const g = Math.max(0, Math.min(1, val * gain));
@@ -25,6 +30,14 @@
     const gBase = 92 * (1 - pBias) + 189 * pBias;
     const bBase = 252 * (1 - pBias) + 248 * pBias;
     const glow = Math.pow(g, 1.35);
+    if (isLight()) {
+      const a = Math.min(0.62, glow * 0.56);
+      return [
+        Math.max(0, Math.round(LBG_R + (rBase - LBG_R) * a)),
+        Math.max(0, Math.round(LBG_G + (gBase - LBG_G) * a)),
+        Math.max(0, Math.round(LBG_B + (bBase - LBG_B) * a))
+      ];
+    }
     const core = Math.pow(g, 3.0) * 180;
 
     return [
@@ -158,9 +171,17 @@
           // colour directly by intensity. The shared glow curve used by the
           // section fields dims this mode to a smudge, so it is not used here.
           const m = Math.max(0, Math.min(1, mix + (r1 - r2) * 0.018));
-          fieldData[idx++] = Math.min(255, BG_R + (124 + (56 - 124) * m) * intensity);
-          fieldData[idx++] = Math.min(255, BG_G + (92 + (189 - 92) * m) * intensity);
-          fieldData[idx++] = Math.min(255, BG_B + (252 + (248 - 252) * m) * intensity);
+          if (isLight()) {
+            const a = Math.min(0.55, intensity * 0.52);
+            const rB = 104 + (2 - 104) * m, gB = 70 + (132 - 70) * m, bB = 240 + (199 - 240) * m;
+            fieldData[idx++] = Math.round(LBG_R + (rB - LBG_R) * a);
+            fieldData[idx++] = Math.round(LBG_G + (gB - LBG_G) * a);
+            fieldData[idx++] = Math.round(LBG_B + (bB - LBG_B) * a);
+          } else {
+            fieldData[idx++] = Math.min(255, BG_R + (124 + (56 - 124) * m) * intensity);
+            fieldData[idx++] = Math.min(255, BG_G + (92 + (189 - 92) * m) * intensity);
+            fieldData[idx++] = Math.min(255, BG_B + (252 + (248 - 252) * m) * intensity);
+          }
           fieldData[idx++] = 255;
         }
       }
@@ -239,7 +260,7 @@
     }
 
     function renderTunneling(dt) {
-      ctx.fillStyle = '#0b0d17';
+      ctx.fillStyle = isLight() ? '#f5f6fb' : '#0b0d17';
       ctx.fillRect(0, 0, W, H);
 
       const bx1 = W * 0.48;
@@ -309,7 +330,7 @@
     }
 
     function renderAharonovBohm() {
-      ctx.fillStyle = '#0b0d17';
+      ctx.fillStyle = isLight() ? '#f5f6fb' : '#0b0d17';
       ctx.fillRect(0, 0, W, H);
       const cx = W / 2, cy = H / 2;
       const R = Math.min(W, H) * 0.32;

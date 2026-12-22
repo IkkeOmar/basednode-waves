@@ -75,25 +75,25 @@ def common_defs(pid):
         f'<stop offset="0" stop-color="#38bdf8"/><stop offset="1" stop-color="#2dd4bf"/>'
         f'</linearGradient>'
         f'<linearGradient id="{pid}card" x1="0" y1="0" x2="0" y2="1">'
-        f'<stop offset="0" stop-color="#1b2144" stop-opacity="0.92"/>'
-        f'<stop offset="1" stop-color="#0f1329" stop-opacity="0.92"/>'
+        f'<stop offset="0" stop-color="var(--svg-card-top)" stop-opacity="0.94"/>'
+        f'<stop offset="1" stop-color="var(--svg-card-bot)" stop-opacity="0.94"/>'
         f'</linearGradient>'
         f'<radialGradient id="{pid}halo" cx="0.5" cy="0.5" r="0.5">'
         f'<stop offset="0" stop-color="#7c5cfc" stop-opacity="0.34"/>'
         f'<stop offset="0.6" stop-color="#38bdf8" stop-opacity="0.10"/>'
-        f'<stop offset="1" stop-color="#0b0d17" stop-opacity="0"/>'
+        f'<stop offset="1" stop-color="var(--bg)" stop-opacity="0"/>'
         f'</radialGradient>'
         f'<radialGradient id="{pid}chalo" cx="0.5" cy="0.5" r="0.5">'
         f'<stop offset="0" stop-color="#38bdf8" stop-opacity="0.28"/>'
-        f'<stop offset="1" stop-color="#0b0d17" stop-opacity="0"/>'
+        f'<stop offset="1" stop-color="var(--bg)" stop-opacity="0"/>'
         f'</radialGradient>'
         f'</defs>'
     )
 
 
-def glass_card(x, y, w, h, pid, rx=10, stroke="rgba(233,236,245,0.16)", sw=1.1):
+def glass_card(x, y, w, h, pid, rx=10, stroke="var(--svg-stroke)", sw=1.1):
     """Dark cosmic glass card with subtle top specular rim (skipped on capsules)."""
-    rim = "" if rx >= h / 2 else f'<line x1="{x + rx}" y1="{y + 0.7}" x2="{x + w - rx}" y2="{y + 0.7}" stroke="rgba(255,255,255,0.22)" stroke-width="0.9" stroke-linecap="round"/>'
+    rim = "" if rx >= h / 2 else f'<line x1="{x + rx}" y1="{y + 0.7}" x2="{x + w - rx}" y2="{y + 0.7}" stroke="var(--svg-rim)" stroke-width="0.9" stroke-linecap="round"/>'
     return f'<rect x="{x}" y="{y}" width="{w}" height="{h}" rx="{rx}" fill="url(#{pid}card)" stroke="{stroke}" stroke-width="{sw}"/>' + rim
 
 
@@ -147,8 +147,8 @@ def sys_call():
         f'<path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.1 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.3 1.9.7 2.8a2 2 0 0 1-.4 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.4 1.8.6 2.8.7a2 2 0 0 1 1.7 2z" '
         f'fill="none" stroke="{T}" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"/></g>'
     )
-    o.append(f'<rect x="24" y="114" width="48" height="15" rx="7.5" fill="rgba(251,113,133,0.16)" stroke="rgba(251,113,133,0.45)" stroke-width="0.9"/>')
-    o.append(f'<text x="48" y="124.5" font-size="8.2" text-anchor="middle" fill="{W}" class="m">00:00</text>')
+    o.append(f'<rect x="18" y="114" width="60" height="15" rx="7.5" fill="rgba(251,113,133,0.16)" stroke="rgba(251,113,133,0.48)" stroke-width="0.9"/>')
+    o.append(f'<text x="48" y="124.5" font-size="8.0" text-anchor="middle" fill="{W}" class="m" data-call-timer>00:00</text>')
 
     # Center: AI Voice Core with live equalizer bars
     o.append(ai_hex(150, 96, 25, pid, label=""))
@@ -275,7 +275,7 @@ def sys_ads():
         o.append(f'<path d="{d}" fill="none" stroke="url(#{pid}g)" stroke-opacity="0.45" stroke-width="1.4" stroke-dasharray="3 4"/>')
 
     # Left card: Unbalanced ad spend bars
-    o.append(glass_card(10, 44, 78, 104, pid, rx=12, stroke="rgba(233,236,245,0.18)"))
+    o.append(glass_card(10, 44, 78, 104, pid, rx=12, stroke="var(--svg-stroke)"))
     o.append(f'<text x="20" y="60" font-size="7.8" fill="{T3}" class="m" data-i18n="tb_spend">SPEND</text>')
     o.append(f'<line x1="20" y1="130" x2="78" y2="130" stroke="{L2}" stroke-width="1"/>')
     o.append(f'<rect x="24" y="102" width="12" height="28" rx="3" fill="{C}" fill-opacity="0.75"/>')
@@ -356,7 +356,7 @@ def fig_missed_call():
 def fig_local():
     pid = "sf02_"
     o = []
-    o.append(glass_card(8, 10, 134, 108, pid, rx=10, stroke="rgba(233,236,245,0.14)"))
+    o.append(glass_card(8, 10, 134, 108, pid, rx=10, stroke="var(--svg-stroke)"))
     o.append(f'<rect x="14" y="16" width="122" height="36" rx="7" fill="rgba(124,92,252,0.16)" stroke="{P}" stroke-opacity="0.55" stroke-width="1"/>')
     o.append(cap(128, 28, "Local Pack", "f_loc_pack", size=8.8, fill=PT, anchor="end", cls="m"))
 
@@ -369,13 +369,13 @@ def fig_local():
         f'<g>'
         f'<animateTransform attributeName="transform" type="translate" values="0 0;0 0;0 -45;0 -45" keyTimes="0;0.18;0.56;1" dur="7s" repeatCount="indefinite"/>'
         f'<rect x="46" y="76" width="84" height="17" rx="5" fill="url(#{pid}g)"/>'
-        f'<text x="88" y="88" font-size="9.5" font-weight="600" text-anchor="middle" fill="#0b0d17" data-i18n="f_loc_you">Your site</text>'
+        f'<text x="88" y="88" font-size="9.5" font-weight="600" text-anchor="middle" fill="#ffffff" data-i18n="f_loc_you">Your site</text>'
         f'</g>'
     )
 
     o.append(glass_card(150, 10, 162, 54, pid, rx=9, stroke="rgba(124,92,252,0.45)"))
     o.append(f'<circle cx="166" cy="26" r="9" fill="url(#{pid}g)"/>')
-    o.append(cap(166, 29.5, "3", size=9.5, fill="#0b0d17", weight="700", cls="m"))
+    o.append(cap(166, 29.5, "3", size=9.5, fill="#ffffff", weight="700", cls="m"))
     o.append(cap(181, 24, "Google Local Pack", "f_loc_p1", size=9.6, fill=T, anchor="start", weight="600"))
     o.append(cap(181, 36.5, "4.9 ★ · 68 reviews", "f_loc_rev", size=8.6, fill=C, anchor="start", cls="m"))
     o.append(f'<line x1="158" y1="45" x2="304" y2="45" stroke="{L1}" stroke-width="0.8"/>')
@@ -502,7 +502,7 @@ def fig_digital():
         d = f"M58 {ty} C96 {ty}, 110 60, 140 60"
         o.append(f'<path d="{d}" fill="none" stroke="url(#{pid}g)" stroke-opacity="0.38" stroke-width="1.2"/>')
         o.append(glow_packet(d, dur=4.4, begin=round(idx * 0.9, 2), fill="#38bdf8" if idx % 2 == 0 else "#a890ff", r=2.1))
-        o.append(glass_card(24, ty - 9, 34, 18, pid, rx=5, stroke="rgba(233,236,245,0.22)"))
+        o.append(glass_card(24, ty - 9, 34, 18, pid, rx=5, stroke="var(--svg-stroke)"))
         if ic == "mail":
             o.append(f'<path d="M34 {ty-4}h14v8h-14z M34 {ty-4}l7 5 7-5" fill="none" stroke="{C}" stroke-width="1.1"/>')
         elif ic == "cal":
@@ -615,7 +615,7 @@ def fig_hosting():
 
     rows = (("Online · EU", "f9_s1", 20, G), ("Backup 03:00", "f9_s2", 52, C), ("Alert · SMS", "f9_s3", 84, PT))
     for text, key, yy, col in rows:
-        o.append(glass_card(172, yy, 134, 24, pid, rx=12, stroke="rgba(233,236,245,0.16)"))
+        o.append(glass_card(172, yy, 134, 24, pid, rx=12, stroke="var(--svg-stroke)"))
         o.append(f'<circle cx="187" cy="{yy + 12}" r="3.4" fill="{col}">'
                  f'<animate attributeName="opacity" values="1;0.4;1" dur="2.6s" repeatCount="indefinite"/></circle>')
         o.append(cap(199, yy + 15.5, text, key, size=9.8, fill=T2, anchor="start"))
@@ -634,7 +634,7 @@ def fig_products():
 
     stops = ((64, "1–5 d", None, "Scope", "f10_s1", C), (160, "2–6 wk", "f10_w2", "Build", "f10_s2", PT), (256, "ship", "f10_w3", "Yours", "f10_s3", G))
     for i, (x, when, wkey, what, key, col) in enumerate(stops):
-        o.append(glass_card(x - 29, 22, 58, 22, pid, rx=11, stroke="rgba(233,236,245,0.18)"))
+        o.append(glass_card(x - 29, 22, 58, 22, pid, rx=11, stroke="var(--svg-stroke)"))
         o.append(cap(x, 36.5, when, key=wkey, size=9.5, fill=col, cls="m", weight="600"))
         o.append(f'<line x1="{x}" y1="44" x2="{x}" y2="56" stroke="{col}" stroke-opacity="0.4" stroke-width="1"/>')
         o.append(f'<circle cx="{x}" cy="68" r="10" fill="url(#{pid}card)" stroke="{col}" stroke-width="1.6"/>')

@@ -3,8 +3,11 @@
    into glass panels, and adds the layout rules for the wave canvases. */
 
 :root,
-[data-theme="light"],
 [data-theme="dark"] {
+  --svg-card-top: #1b2144;
+  --svg-card-bot: #0f1329;
+  --svg-rim: rgba(255, 255, 255, 0.22);
+  --svg-stroke: rgba(233, 236, 245, 0.16);
   --bg: #0b0d17;
   --bg-2: #11142b;
   --bg-3: #171b36;
@@ -32,10 +35,10 @@
   --c-g5: #a78bfa;
 }
 
-/* The wave engine paints on #0b0d17, so this preview has one theme only.
-   The toggle would switch tokens that are overridden anyway, i.e. do nothing. */
+/* Light/Dark theme toggle visible and styled for cosmic theme */
 #themeToggle {
-  display: none;
+  display: inline-grid;
+  border-radius: 999px;
 }
 
 /* The mark is an atom: thinner orbits than the live molecule mark, so the
@@ -989,4 +992,202 @@ html.is-motion-off *::after {
   border: 1px solid rgba(168, 144, 255, 0.28);
   color: var(--accent-text);
   box-shadow: 0 0 18px -6px rgba(124, 92, 252, 0.55);
+}
+
+/* Light mode + Filter Buttons + Security Glyphs (2026-12-22) */
+
+[data-theme="light"] {
+  --bg: #f5f6fb;
+  --bg-2: #ffffff;
+  --bg-3: #eaedf7;
+  --surface: #ffffff;
+  --line: rgba(16, 20, 40, 0.10);
+  --line-2: rgba(16, 20, 40, 0.20);
+  --text: #101428;
+  --text-2: #434c68;
+  --text-3: #687391;
+  --accent: #6846f0;
+  --accent-soft: rgba(104, 70, 240, 0.12);
+  --accent-text: #5632e0;
+  --accent-ink: #ffffff;
+  --ok: #0284c7;
+  --shadow: 0 18px 42px -22px rgba(16, 20, 40, 0.18);
+  --c-g1: #6846f0;
+  --c-g2: #0284c7;
+  --c-g3: #4f46e5;
+  --c-g4: #0d9488;
+  --c-g5: #7c3aed;
+  --svg-card-top: #ffffff;
+  --svg-card-bot: #eef2fb;
+  --svg-rim: rgba(255, 255, 255, 0.95);
+  --svg-stroke: rgba(16, 20, 40, 0.16);
+  color-scheme: light;
+}
+
+[data-theme="light"] .header {
+  background: rgba(245, 246, 251, 0.84);
+  border-bottom-color: rgba(16, 20, 40, 0.08);
+}
+
+[data-theme="light"] .card,
+[data-theme="light"] .sys,
+[data-theme="light"] .case__fig,
+[data-theme="light"] .scard,
+[data-theme="light"] .topic,
+[data-theme="light"] .note {
+  background: rgba(255, 255, 255, 0.82);
+  border-color: rgba(16, 20, 40, 0.10);
+  box-shadow: 0 12px 32px -20px rgba(16, 20, 40, 0.16);
+}
+
+[data-theme="light"] .btn--primary {
+  background: linear-gradient(180deg, #7c5cfc 0%, #5b38e6 100%);
+  color: #ffffff;
+  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.35) inset,
+              0 12px 28px -12px rgba(104, 70, 240, 0.55);
+}
+
+[data-theme="light"] .btn--primary:hover {
+  background: linear-gradient(180deg, #6d4bf5 0%, #4e2dd6 100%);
+  color: #ffffff;
+}
+
+[data-theme="light"] .btn--ghost {
+  border-color: rgba(16, 20, 40, 0.24);
+  background: rgba(255, 255, 255, 0.72);
+  color: #101428;
+}
+
+[data-theme="light"] .btn--ghost:hover {
+  border-color: var(--accent);
+  background: rgba(104, 70, 240, 0.08);
+  color: var(--accent-text);
+}
+
+[data-theme="light"] .q-pause {
+  background: rgba(255, 255, 255, 0.88);
+  border-color: rgba(16, 20, 40, 0.16);
+  color: #434c68;
+}
+
+[data-theme="light"] .mobile {
+  background: rgba(245, 246, 251, 0.96);
+}
+
+/* Clear, unmistakable .card__pick filter toggle button */
+.card__pick {
+  margin-top: auto;
+  padding: 10px 15px;
+  min-height: 40px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 100%;
+  border-radius: 9px;
+  border: 1px solid rgba(168, 144, 255, 0.34);
+  background: rgba(124, 92, 252, 0.10);
+  color: var(--text);
+  font-family: var(--mono);
+  font-size: 0.76rem;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: transform 0.18s var(--ease), background 0.18s var(--ease), border-color 0.18s var(--ease), box-shadow 0.18s var(--ease);
+}
+
+.card__pick:hover {
+  transform: translateY(-1px);
+  border-color: var(--accent-text);
+  background: rgba(124, 92, 252, 0.20);
+  box-shadow: 0 10px 24px -14px rgba(124, 92, 252, 0.65);
+}
+
+.card__pick[aria-pressed="true"] {
+  border-color: var(--ok);
+  background: linear-gradient(135deg, rgba(124, 92, 252, 0.26), rgba(56, 189, 248, 0.20));
+  color: var(--text);
+  box-shadow: 0 0 0 1px rgba(56, 189, 248, 0.30), 0 10px 26px -12px rgba(56, 189, 248, 0.55);
+}
+
+.card__pick-ico {
+  flex: none;
+  color: var(--accent-text);
+}
+
+.card__pick[aria-pressed="true"] .card__pick-ico {
+  color: var(--ok);
+}
+
+/* Active filter banner above #services & scard match/dim states */
+.dir__filter {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 14px;
+  margin: 0 0 22px;
+  padding: 12px 16px;
+  border-radius: 10px;
+  border: 1px solid rgba(56, 189, 248, 0.42);
+  background: linear-gradient(135deg, rgba(124, 92, 252, 0.14), rgba(56, 189, 248, 0.10));
+  font-size: 0.92rem;
+  color: var(--text);
+}
+
+.dir__filter[hidden] {
+  display: none;
+}
+
+.dir__reset {
+  margin-left: auto;
+  padding: 6px 13px;
+  border-radius: 7px;
+  border: 1px solid var(--line-2);
+  background: var(--surface);
+  color: var(--text);
+  font-family: var(--mono);
+  font-size: 0.74rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  cursor: pointer;
+}
+
+.dir__reset:hover {
+  border-color: var(--accent-text);
+  color: var(--accent-text);
+}
+
+.scard {
+  transition: opacity 0.24s var(--ease), filter 0.24s var(--ease), border-color 0.24s var(--ease), box-shadow 0.24s var(--ease);
+}
+
+.scard.is-dim {
+  opacity: 0.28;
+  filter: saturate(0.45);
+}
+
+.scard.is-dim:hover {
+  opacity: 0.78;
+  filter: none;
+}
+
+.scard.is-match {
+  border-color: rgba(124, 92, 252, 0.58) !important;
+  box-shadow: 0 0 0 1px rgba(56, 189, 248, 0.22), 0 16px 36px -20px rgba(124, 92, 252, 0.6);
+}
+
+/* Upscaled 48x36 #security flow glyphs */
+.sec__glyph {
+  width: 48px !important;
+  height: 36px !important;
+}
+
+@media (min-width: 900px) {
+  .sec__step:not(:last-child)::after {
+    top: 18px !important;
+  }
+  .sec__step:not(:last-child)::before {
+    top: 14px !important;
+  }
 }

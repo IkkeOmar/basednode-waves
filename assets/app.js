@@ -23,16 +23,17 @@
     var dark = theme !== "light";
     root.setAttribute("data-theme", dark ? "dark" : "light");
     var meta = document.querySelector('meta[name="theme-color"]');
-    if (meta) meta.setAttribute("content", dark ? "#0c0c0b" : "#f1f0ed");
+    if (meta) meta.setAttribute("content", dark ? "#0b0d17" : "#f5f6fb");
     var btn = document.getElementById("themeToggle");
     if (btn) btn.setAttribute("aria-label", themeLabel(dark));
     try { localStorage.setItem(THEME_KEY, dark ? "dark" : "light"); } catch (e) {}
+    try { window.dispatchEvent(new Event("bn:theme")); } catch (e) {}
   }
 
   function initTheme() {
     var stored = null;
     try { stored = localStorage.getItem(THEME_KEY); } catch (e) {}
-    if (!stored) stored = "light";
+    if (!stored) stored = "dark";
     applyTheme(stored);
     var btn = document.getElementById("themeToggle");
     if (btn) btn.addEventListener("click", function () {
@@ -170,7 +171,7 @@
   function initFit() {
     var picks = document.querySelectorAll("[data-fit-pick]");
     if (!picks.length) return;
-    var rows = document.querySelectorAll(".dir__row[data-fit]");
+    var rows = document.querySelectorAll(".scard[data-fit], .dir__row[data-fit]");
     var note = document.querySelector("[data-fit-note]");
     var nameEl = document.querySelector("[data-fit-name]");
     var reset = document.querySelector("[data-fit-reset]");
@@ -198,7 +199,11 @@
     picks.forEach(function (p) {
       p.addEventListener("click", function () {
         var value = p.getAttribute("data-fit-pick");
-        apply(current === value ? null : value);
+        var next = current === value ? null : value;
+        apply(next);
+        if (next && note) {
+          note.scrollIntoView({ behavior: "smooth", block: "center" });
+        }
       });
     });
     if (reset) reset.addEventListener("click", function () { apply(null); });
@@ -517,6 +522,26 @@
      Console only. Names the section the reader is in, taken from its
      own heading, so nothing has to be translated separately. */
 
+
+  /* ---------------- missed-call session timer (zero-cookie Easter egg) ---------------- */
+  function initCallTimer() {
+    var els = document.querySelectorAll("[data-call-timer]");
+    if (!els.length) return;
+    var start = Date.now();
+    var MAX_SEC = 99 * 3600 + 59 * 60 + 59;
+    function pad(n) { return n < 10 ? "0" + n : String(n); }
+    function tick() {
+      var sec = Math.min(MAX_SEC, Math.floor((Date.now() - start) / 1000));
+      var h = Math.floor(sec / 3600);
+      var m = Math.floor((sec % 3600) / 60);
+      var sc = sec % 60;
+      var txt = h > 0 ? (pad(h) + ":" + pad(m) + ":" + pad(sc)) : (pad(m) + ":" + pad(sc));
+      els.forEach(function (el) { el.textContent = txt; });
+    }
+    tick();
+    setInterval(tick, 1000);
+  }
+
   function initStatus() {
     var el = document.querySelector("[data-status-section]");
     if (!el || !("IntersectionObserver" in window)) return;
@@ -672,6 +697,7 @@
     initFigures();
     initRuleSignals();
     initStatus();
+    initCallTimer();
     var year = document.querySelector("[data-year]");
     if (year) year.textContent = String(new Date().getFullYear());
   });
