@@ -626,12 +626,24 @@ h2 {
 
 /* The secondary action gets a readable edge and leans toward the accent. */
 .btn--ghost {
-  border-color: rgba(233, 236, 245, 0.28);
+  border: 1px solid rgba(233, 236, 245, 0.28);
+  padding: 0 20px;
+  align-items: center;
+  background: rgba(255, 255, 255, 0.02);
+}
+
+.btn--ghost.btn--sm {
+  padding: 0 16px;
+}
+
+.btn--ghost.btn--lg {
+  padding: 0 26px;
 }
 
 .btn--ghost:hover {
   border-color: var(--accent-text);
-  background: rgba(124, 92, 252, 0.12);
+  background: rgba(124, 92, 252, 0.14);
+  color: var(--text);
 }
 
 /* The four "what I build" tabs: a one-line caption under the label and a
