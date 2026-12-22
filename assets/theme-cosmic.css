@@ -1606,3 +1606,68 @@ html.is-motion-off *::after {
     margin-left: 0;
   }
 }
+
+/* === MOBILE POLISH PASS === */
+
+/* Instantaneous Dark <-> Light switch with zero mismatched transition flash */
+.theme-switching,
+.theme-switching * {
+  transition: none !important;
+}
+
+/* Keep "What I build" tabs on a single crisp line on all mobile widths */
+.sys__tabs {
+  flex-wrap: nowrap;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+  gap: 4px;
+}
+.sys__tabs::-webkit-scrollbar {
+  display: none;
+}
+.sys__tab {
+  white-space: nowrap;
+  flex: none;
+}
+@media (max-width: 480px) {
+  .sys__tab {
+    font-size: 0.68rem;
+    letter-spacing: 0.06em;
+    padding: 6px 9px;
+  }
+}
+
+/* Generous breathing room between sections on /privacy */
+.legal h2 {
+  margin-top: clamp(28px, 5vw, 40px);
+  margin-bottom: 10px;
+}
+.legal h2:first-child {
+  margin-top: 0;
+}
+
+/* Clean intentional hero CTA layout on compact phones (1 full-width + 2 equal-width below) */
+@media (max-width: 520px) {
+  .hero__actions {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+  .hero__actions > :first-child {
+    grid-column: 1 / -1;
+  }
+  .hero__actions .btn {
+    width: 100%;
+    justify-content: center;
+    text-align: center;
+    padding-inline: 14px;
+  }
+}
+
+/* Hide keyboard-only "ESC · " hint on mobile/touch viewports */
+@media (max-width: 720px), (hover: none) {
+  .drw__esc {
+    display: none;
+  }
+}

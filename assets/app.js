@@ -21,7 +21,10 @@
 
   function applyTheme(theme) {
     var dark = theme !== "light";
+    root.classList.add("theme-switching");
     root.setAttribute("data-theme", dark ? "dark" : "light");
+    void root.offsetHeight;
+    requestAnimationFrame(function () { root.classList.remove("theme-switching"); });
     var meta = document.querySelector('meta[name="theme-color"]');
     if (meta) meta.setAttribute("content", dark ? "#0b0d17" : "#f5f6fb");
     var btn = document.getElementById("themeToggle");
