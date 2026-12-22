@@ -127,6 +127,8 @@
         b.textContent = da && t[k] !== undefined ? t[k] : remember(b);
       }
     });
+    document.querySelectorAll("[data-enquiry] .enquiry__err").forEach(function (e) { e.textContent = ""; });
+    document.querySelectorAll("[data-enquiry] .enquiry__field.is-invalid").forEach(function (f) { f.classList.remove("is-invalid"); });
     document.querySelectorAll("[data-lang-toggle]").forEach(function (b) {
       var active = b.getAttribute("data-lang-toggle") === (da ? "da" : "en");
       b.setAttribute("aria-pressed", active ? "true" : "false");
