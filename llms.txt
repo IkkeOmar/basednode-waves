@@ -1,0 +1,36 @@
+# BasedNode
+
+> AI systems, workflow automation, missed-call agents, and defensive offensive-AI security audits for small and mid-size businesses in Copenhagen, Denmark.
+
+BasedNode (legal name: Based Node, Danish CVR: 43750194) is run by Omar Jennane, an AI engineer with a background in physics and nanotechnology from DTU (Technical University of Denmark). Every system is built directly by the engineer you talk to, delivered with clean documentation, and owned by the client.
+
+## Key Pages
+
+- [Home](https://www.basednode.xyz/): Overview of systems, how BasedNode works, pricing models, defensive AI security audits, and FAQ.
+- [What I Build (11 Systems)](https://www.basednode.xyz/services): Full catalog of 11 concrete systems with examples, deliverables, and transparent pricing.
+- [About Omar Jennane](https://www.basednode.xyz/about): Background, engineering approach, and why BasedNode is intentionally a one-person practice.
+- [Contact](https://www.basednode.xyz/contact): Direct email (`omar@basednode.xyz`), Telegram, LinkedIn, and a short brief template.
+- [Book a 30-Minute Call](https://book.basednode.xyz/): Free 30-minute introductory call ("Indledende samtale"), Monday–Friday 09:00–17:00 Europe/Copenhagen.
+- [Privacy](https://www.basednode.xyz/privacy): Zero tracking cookies, zero third-party analytics, GDPR handling, and EU AI Act transparency.
+
+## Core Services & Pricing (excl. VAT)
+
+1. **Missed-call AI agent** (Fixed project price or revenue share): Answers missed calls 24/7 in Danish or English, discloses it is an AI (EU AI Act Art. 50), books jobs or sends an SMS booking link.
+2. **Local visibility** (Fixed project price): Local SEO, Google Business Profile, ads, and repeatable content workflows without the owner needing to be on camera.
+3. **Product & software builds** (Fixed project price or technical co-founder): MVPs, internal tools, and customer portals built directly without agency layers.
+4. **Booking, reminders & follow-up** (From 4,000 DKK): Automated calendar booking, confirmations, reminders, and review follow-ups.
+5. **Invoice & bookkeeping workflows** (From 4,000 DKK): Automated extraction, arithmetic checks, and posting from inbox to accounting.
+6. **Custom internal AI agent** (From 6,000 DKK): One agent connected to existing mail, calendar, CRM, files, or webshop — model-agnostic so setups improve automatically as newer, cheaper models arrive.
+7. **AI cost & model audit** (From 4,000 DKK): Cutting inflated LLM bills by routing tasks to the right models and removing unused SaaS overlap.
+8. **Offensive AI security test (used defensively)** (1,500–2,000 DKK): Autonomous offensive penetration agents run defensively on local open-source models (nothing leaves Omar's hardware). Not just a PDF report — ~99% of small-business holes are permanently patched and re-tested; complex findings for larger companies are documented cleanly for specialist security firms.
+
+## Contact & Identity
+
+- Website: https://www.basednode.xyz/
+- Booking: https://book.basednode.xyz/
+- Email: omar@basednode.xyz
+- Location: Copenhagen, Denmark (serving Copenhagen & Denmark, Danish and English)
+- CVR: 43750194
+- GitHub: https://github.com/IkkeOmar
+- LinkedIn: https://www.linkedin.com/in/omar-jennane-576a26265
+- Telegram: https://t.me/IkkeOmar

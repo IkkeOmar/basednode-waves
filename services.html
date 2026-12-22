@@ -3,7 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="theme-color" content="#f1f0ed" />
+  <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0b0d17" />
+  <meta name="theme-color" media="(prefers-color-scheme: light)" content="#f1f0ed" />
   <title>What I build — BasedNode</title>
   <meta name="description" content="Eleven systems, from a missed-call agent to security audits, with what goes into each one and what it costs. Fixed price from 4,000 DKK." />
   <link rel="canonical" href="https://www.basednode.xyz/services" />
@@ -15,21 +16,27 @@
   <meta property="og:image" content="https://www.basednode.xyz/assets/og-20261222.png" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="BasedNode — More customers, lower costs, and less administration. AI and automation for small businesses in Copenhagen." />
   <meta property="og:locale" content="en_DK" />
   <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:image" content="https://www.basednode.xyz/assets/og-20261222.png" />
   <meta name="twitter:title" content="What I build — BasedNode" />
   <meta name="twitter:description" content="Eleven systems, and what goes into each one. Fixed price from 4,000 DKK or revenue share." />
+  <link rel="icon" href="/favicon.ico" sizes="any" />
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
+  <link rel="icon" href="assets/favicon-48x48.png" type="image/png" sizes="48x48" />
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png" sizes="180x180" />
+  <link rel="manifest" href="/site.webmanifest" />
   <link rel="stylesheet" href="assets/fonts.css?v=1797353575" />
   <link rel="stylesheet" href="assets/styles.css?v=1797353575" />
-  <link rel="stylesheet" href="assets/theme-cosmic.css?v=20261222i" />
+  <link rel="stylesheet" href="assets/theme-cosmic.css?v=20261222j" />
   <script>
     (function () {
       var d = document.documentElement;
       d.classList.add("js");
       var stored = null;
       try { stored = localStorage.getItem("bn-theme"); } catch (e) {}
-      stored = "dark"; // preview is dark-only; ignore the stored preference
+      if (stored !== "light" && stored !== "dark") stored = "dark";
       d.setAttribute("data-theme", stored);
       var lang = null;
       try { lang = localStorage.getItem("bn-lang"); } catch (e) {}
@@ -38,19 +45,155 @@
     })();
   </script>
   <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@type": "ProfessionalService",
-    "name": "BasedNode",
-    "legalName": "Based Node",
-    "description": "AI and automation for small and mid-size businesses in Copenhagen. Missed-call agents, local visibility, workflow automation and AI cost work.",
-    "url": "https://www.basednode.xyz/services",
-    "email": "omar@basednode.xyz",
-    "areaServed": { "@type": "City", "name": "Copenhagen" },
-    "identifier": "CVR 43750194",
-    "founder": { "@type": "Person", "name": "Omar Jennane", "jobTitle": "AI engineer" },
-    "priceRange": "From 4,000 DKK"
-  }
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "ProfessionalService",
+      "@id": "https://www.basednode.xyz/#organization",
+      "name": "BasedNode",
+      "legalName": "Based Node",
+      "description": "AI systems, workflow automation, missed-call agents, and defensive offensive-AI security audits for small and mid-size businesses in Copenhagen.",
+      "url": "https://www.basednode.xyz/",
+      "logo": "https://www.basednode.xyz/assets/icon-512.png",
+      "image": "https://www.basednode.xyz/assets/og-20261222.png",
+      "email": "omar@basednode.xyz",
+      "identifier": "CVR 43750194",
+      "priceRange": "1,500–25,000+ DKK",
+      "knowsLanguage": [
+        "da",
+        "en"
+      ],
+      "address": {
+        "@type": "PostalAddress",
+        "addressLocality": "Copenhagen",
+        "addressCountry": "DK"
+      },
+      "areaServed": [
+        {
+          "@type": "City",
+          "name": "Copenhagen"
+        },
+        {
+          "@type": "Country",
+          "name": "Denmark"
+        }
+      ],
+      "openingHoursSpecification": [
+        {
+          "@type": "OpeningHoursSpecification",
+          "dayOfWeek": [
+            "Monday",
+            "Tuesday",
+            "Wednesday",
+            "Thursday",
+            "Friday"
+          ],
+          "opens": "09:00",
+          "closes": "17:00"
+        }
+      ],
+      "founder": {
+        "@type": "Person",
+        "name": "Omar Jennane",
+        "jobTitle": "AI engineer",
+        "alumniOf": {
+          "@type": "CollegeOrUniversity",
+          "name": "Technical University of Denmark (DTU)"
+        },
+        "sameAs": [
+          "https://www.linkedin.com/in/omar-jennane-576a26265",
+          "https://github.com/IkkeOmar",
+          "https://t.me/IkkeOmar"
+        ]
+      },
+      "sameAs": [
+        "https://www.linkedin.com/in/omar-jennane-576a26265",
+        "https://github.com/IkkeOmar",
+        "https://t.me/IkkeOmar"
+      ],
+      "potentialAction": {
+        "@type": "ReserveAction",
+        "name": "Book a 30-minute introductory call",
+        "target": {
+          "@type": "EntryPoint",
+          "urlTemplate": "https://book.basednode.xyz/",
+          "actionPlatform": [
+            "http://schema.org/DesktopWebPlatform",
+            "http://schema.org/MobileWebPlatform"
+          ]
+        }
+      },
+      "hasOfferCatalog": {
+        "@type": "OfferCatalog",
+        "name": "BasedNode AI & Automation Systems",
+        "itemListElement": [
+          {
+            "@type": "Offer",
+            "itemOffered": {
+              "@type": "Service",
+              "name": "Missed-call AI voice & SMS agent"
+            }
+          },
+          {
+            "@type": "Offer",
+            "itemOffered": {
+              "@type": "Service",
+              "name": "Local visibility & ad automation"
+            }
+          },
+          {
+            "@type": "Offer",
+            "itemOffered": {
+              "@type": "Service",
+              "name": "Booking, reminders & invoicing automation"
+            }
+          },
+          {
+            "@type": "Offer",
+            "itemOffered": {
+              "@type": "Service",
+              "name": "Custom internal AI agents & LLM cost reduction"
+            }
+          },
+          {
+            "@type": "Offer",
+            "priceCurrency": "DKK",
+            "price": "1500",
+            "itemOffered": {
+              "@type": "Service",
+              "name": "Defensive offensive-AI security test & permanent patching"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://www.basednode.xyz/#website",
+      "url": "https://www.basednode.xyz/",
+      "name": "BasedNode",
+      "inLanguage": [
+        "en",
+        "da-DK"
+      ],
+      "publisher": {
+        "@id": "https://www.basednode.xyz/#organization"
+      }
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://www.basednode.xyz/services#webpage",
+      "url": "https://www.basednode.xyz/services",
+      "isPartOf": {
+        "@id": "https://www.basednode.xyz/#website"
+      },
+      "about": {
+        "@id": "https://www.basednode.xyz/#organization"
+      }
+    }
+  ]
+}
   </script>
 </head>
 <body data-page="services">
@@ -638,13 +781,13 @@
               </div>
               <p class="scard__price" data-i18n="v3_security_price">1,500–2,000 DKK · excl. VAT</p>
               <figure class="scard__fig">
-                <svg class="sfig" viewBox="0 0 320 128" role="img" aria-label="A scan sweeps a grid, finds four holes and seals them"><defs><linearGradient id="sf11_g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7c5cfc"/><stop offset="1" stop-color="#38bdf8"/></linearGradient><linearGradient id="sf11_gt" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#38bdf8"/><stop offset="1" stop-color="#2dd4bf"/></linearGradient><linearGradient id="sf11_card" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="var(--svg-card-top)" stop-opacity="0.94"/><stop offset="1" stop-color="var(--svg-card-bot)" stop-opacity="0.94"/></linearGradient><radialGradient id="sf11_halo" cx="0.5" cy="0.5" r="0.5"><stop offset="0" stop-color="#7c5cfc" stop-opacity="0.34"/><stop offset="0.6" stop-color="#38bdf8" stop-opacity="0.10"/><stop offset="1" stop-color="var(--bg)" stop-opacity="0"/></radialGradient><radialGradient id="sf11_chalo" cx="0.5" cy="0.5" r="0.5"><stop offset="0" stop-color="#38bdf8" stop-opacity="0.28"/><stop offset="1" stop-color="var(--bg)" stop-opacity="0"/></radialGradient></defs><rect x="16" y="12" width="288" height="90" rx="10" fill="url(#sf11_card)" stroke="rgba(124,92,252,0.36)" stroke-width="1.1"/><line x1="26" y1="12.7" x2="294" y2="12.7" stroke="var(--svg-rim)" stroke-width="0.9" stroke-linecap="round"/><rect x="34" y="25" width="15" height="15" rx="3.5" fill="rgba(255,255,255,0.025)" stroke="var(--line)" stroke-width="0.9"/><rect x="55" y="25" width="15" height="15" rx="3.5" fill="rgba(251,113,133,0.16)" stroke="#fb7185" stroke-width="1.3" stroke-dasharray="2 2"/><rect x="55" y="25" width="15" height="15" rx="3.5" fill="url(#sf11_gt)"><animate attributeName="opacity" values="0;0;0.92;0.92;0" keyTimes="0;0.14;0.20;0.90;1" dur="6s" repeatCount="indefinite"/></rect><rect x="76" y="25" width="15" height="15" rx="3.5" fill="rgba(255,255,255,0.025)" stroke="var(--line)" stroke-width="0.9"/><rect x="97" y="25" width="15" height="15" rx="3.5" fill="rgba(255,255,255,0.025)" stroke="var(--line)" stroke-width="0.9"/><rect x="118" y="25" width="15" height="15" rx="3.5" fill="rgba(255,255,255,0.025)" stroke="var(--line)" stroke-width="0.9"/><rect x="139" y="25" width="15" height="15" rx="3.5" fill="rgba(255,255,255,0.025)" stroke="var(--line)" stroke-width="0.9"/><rect x="160" y="25" width="15" height="15" rx="3.5" fill="rgba(255,255,255,0.025)" stroke="var(--line)" stroke-width="0.9"/><rect x="181" y="25" width="15" height="15" rx="3.5" fill="rgba(255,255,255,0.025)" stroke="var(--line)" stroke-width="0.9"/><rect x="202" y="25" width="15" height="15" rx="3.5" fill="rgba(255,255,255,0.025)" stroke="var(--line)" stroke-width="0.9"/><rect x="223" y="25" width="15" height="15" rx="3.5" fill="rgba(255,255,255,0.025)" stroke="var(--line)" stroke-width="0.9"/><rect x="244" y="25" width="15" height="15" rx="3.5" fill="rgba(251,113,133,0.16)" stroke="#fb7185" stroke-width="1.3" stroke-dasharray="2 2"/><rect x="244" y="25" width="15" height="15" rx="3.5" fill="url(#sf11_gt)"><animate attributeName="opacity" values="0;0;0.92;0.92;0" keyTimes="0;0.62;0.68;0.90;1" dur="6s" repeatCount="indefinite"/></rect><rect x="265" y="25" width="15" height="15" rx="3.5" fill="rgba(255,255,255,0.025)" stroke="var(--line)" stroke-width="0.9"/><rect x="34" y="48" width="15" height="15" rx="3.5" fill="rgba(255,255,255,0.025)" stroke="var(--line)" stroke-width="0.9"/><rect x="55" y="48" width="15" height="15" rx="3.5" fill="rgba(255,255,255,0.025)" stroke="var(--line)" stroke-width="0.9"/><rect x="76" y="48" width="15" height="15" rx="3.5" fill="rgba(255,255,255,0.025)" stroke="var(--line)" stroke-width="0.9"/><rect x="97" y="48" width="15" height="15" rx="3.5" fill="rgba(255,255,255,0.025)" stroke="var(--line)" stroke-width="0.9"/><rect x="118" y="48" width="15" height="15" rx="3.5" fill="rgba(251,113,133,0.16)" stroke="#fb7185" stroke-width="1.3" stroke-dasharray="2 2"/><rect x="118" y="48" width="15" height="15" rx="3.5" fill="url(#sf11_gt)"><animate attributeName="opacity" values="0;0;0.92;0.92;0" keyTimes="0;0.30;0.36;0.90;1" dur="6s" repeatCount="indefinite"/></rect><rect x="139" y="48" width="15" height="15" rx="3.5" fill="rgba(255,255,255,0.025)" stroke="var(--line)" stroke-width="0.9"/><rect x="160" y="48" width="15" height="15" rx="3.5" fill="rgba(255,255,255,0.025)" stroke="var(--line)" stroke-width="0.9"/><rect x="181" y="48" width="15" height="15" rx="3.5" fill="rgba(255,255,255,0.025)" stroke="var(--line)" stroke-width="0.9"/><rect x="202" y="48" width="15" height="15" rx="3.5" fill="rgba(255,255,255,0.025)" stroke="var(--line)" stroke-width="0.9"/><rect x="223" y="48" width="15" height="15" rx="3.5" fill="rgba(255,255,255,0.025)" stroke="var(--line)" stroke-width="0.9"/><rect x="244" y="48" width="15" height="15" rx="3.5" fill="rgba(255,255,255,0.025)" stroke="var(--line)" stroke-width="0.9"/><rect x="265" y="48" width="15" height="15" rx="3.5" fill="rgba(255,255,255,0.025)" stroke="var(--line)" stroke-width="0.9"/><rect x="34" y="71" width="15" height="15" rx="3.5" fill="rgba(255,255,255,0.025)" stroke="var(--line)" stroke-width="0.9"/><rect x="55" y="71" width="15" height="15" rx="3.5" fill="rgba(255,255,255,0.025)" stroke="var(--line)" stroke-width="0.9"/><rect x="76" y="71" width="15" height="15" rx="3.5" fill="rgba(255,255,255,0.025)" stroke="var(--line)" stroke-width="0.9"/><rect x="97" y="71" width="15" height="15" rx="3.5" fill="rgba(255,255,255,0.025)" stroke="var(--line)" stroke-width="0.9"/><rect x="118" y="71" width="15" height="15" rx="3.5" fill="rgba(255,255,255,0.025)" stroke="var(--line)" stroke-width="0.9"/><rect x="139" y="71" width="15" height="15" rx="3.5" fill="rgba(255,255,255,0.025)" stroke="var(--line)" stroke-width="0.9"/><rect x="160" y="71" width="15" height="15" rx="3.5" fill="rgba(255,255,255,0.025)" stroke="var(--line)" stroke-width="0.9"/><rect x="181" y="71" width="15" height="15" rx="3.5" fill="rgba(251,113,133,0.16)" stroke="#fb7185" stroke-width="1.3" stroke-dasharray="2 2"/><rect x="181" y="71" width="15" height="15" rx="3.5" fill="url(#sf11_gt)"><animate attributeName="opacity" values="0;0;0.92;0.92;0" keyTimes="0;0.46;0.52;0.90;1" dur="6s" repeatCount="indefinite"/></rect><rect x="202" y="71" width="15" height="15" rx="3.5" fill="rgba(255,255,255,0.025)" stroke="var(--line)" stroke-width="0.9"/><rect x="223" y="71" width="15" height="15" rx="3.5" fill="rgba(255,255,255,0.025)" stroke="var(--line)" stroke-width="0.9"/><rect x="244" y="71" width="15" height="15" rx="3.5" fill="rgba(255,255,255,0.025)" stroke="var(--line)" stroke-width="0.9"/><rect x="265" y="71" width="15" height="15" rx="3.5" fill="rgba(255,255,255,0.025)" stroke="var(--line)" stroke-width="0.9"/><rect x="28" y="16" width="12" height="82" fill="url(#sf11_chalo)"><animate attributeName="x" values="28;280;280;28" keyTimes="0;0.70;0.82;1" dur="6s" repeatCount="indefinite"/><animate attributeName="opacity" values="0.9;0.9;0;0;0.9" keyTimes="0;0.70;0.74;0.96;1" dur="6s" repeatCount="indefinite"/></rect><rect x="33" y="16" width="2.2" height="82" rx="1" fill="var(--ok)"><animate attributeName="x" values="33;285;285;33" keyTimes="0;0.70;0.82;1" dur="6s" repeatCount="indefinite"/><animate attributeName="opacity" values="0.95;0.95;0;0;0.95" keyTimes="0;0.70;0.74;0.96;1" dur="6s" repeatCount="indefinite"/></rect><text x="18" y="120" font-size="10" fill="var(--ok)" data-i18n="f11_s1">Scan</text><text x="302" y="120" font-size="10" fill="var(--c-g4)" text-anchor="end" data-i18n="f11_s2">Report</text></svg>
+                <svg class="sfig" viewBox="0 0 320 128" role="img" aria-label="A scan sweeps a grid, finds four holes and seals them"><defs><linearGradient id="sf11_g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7c5cfc"/><stop offset="1" stop-color="#38bdf8"/></linearGradient><linearGradient id="sf11_gt" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#38bdf8"/><stop offset="1" stop-color="#2dd4bf"/></linearGradient><linearGradient id="sf11_card" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="var(--svg-card-top)" stop-opacity="0.94"/><stop offset="1" stop-color="var(--svg-card-bot)" stop-opacity="0.94"/></linearGradient><radialGradient id="sf11_halo" cx="0.5" cy="0.5" r="0.5"><stop offset="0" stop-color="#7c5cfc" stop-opacity="0.34"/><stop offset="0.6" stop-color="#38bdf8" stop-opacity="0.10"/><stop offset="1" stop-color="var(--bg)" stop-opacity="0"/></radialGradient><radialGradient id="sf11_chalo" cx="0.5" cy="0.5" r="0.5"><stop offset="0" stop-color="#38bdf8" stop-opacity="0.28"/><stop offset="1" stop-color="var(--bg)" stop-opacity="0"/></radialGradient></defs><rect x="16" y="12" width="288" height="90" rx="10" fill="url(#sf11_card)" stroke="rgba(124,92,252,0.36)" stroke-width="1.1"/><line x1="26" y1="12.7" x2="294" y2="12.7" stroke="var(--svg-rim)" stroke-width="0.9" stroke-linecap="round"/><rect x="34" y="25" width="15" height="15" rx="3.5" fill="rgba(255,255,255,0.025)" stroke="var(--line)" stroke-width="0.9"/><rect x="55" y="25" width="15" height="15" rx="3.5" fill="rgba(251,113,133,0.16)" stroke="#fb7185" stroke-width="1.3" stroke-dasharray="2 2"/><rect x="55" y="25" width="15" height="15" rx="3.5" fill="url(#sf11_gt)"><animate attributeName="opacity" values="0;0;0.92;0.92;0" keyTimes="0;0.14;0.20;0.90;1" dur="6s" repeatCount="indefinite"/></rect><rect x="76" y="25" width="15" height="15" rx="3.5" fill="rgba(255,255,255,0.025)" stroke="var(--line)" stroke-width="0.9"/><rect x="97" y="25" width="15" height="15" rx="3.5" fill="rgba(255,255,255,0.025)" stroke="var(--line)" stroke-width="0.9"/><rect x="118" y="25" width="15" height="15" rx="3.5" fill="rgba(255,255,255,0.025)" stroke="var(--line)" stroke-width="0.9"/><rect x="139" y="25" width="15" height="15" rx="3.5" fill="rgba(255,255,255,0.025)" stroke="var(--line)" stroke-width="0.9"/><rect x="160" y="25" width="15" height="15" rx="3.5" fill="rgba(255,255,255,0.025)" stroke="var(--line)" stroke-width="0.9"/><rect x="181" y="25" width="15" height="15" rx="3.5" fill="rgba(255,255,255,0.025)" stroke="var(--line)" stroke-width="0.9"/><rect x="202" y="25" width="15" height="15" rx="3.5" fill="rgba(255,255,255,0.025)" stroke="var(--line)" stroke-width="0.9"/><rect x="223" y="25" width="15" height="15" rx="3.5" fill="rgba(255,255,255,0.025)" stroke="var(--line)" stroke-width="0.9"/><rect x="244" y="25" width="15" height="15" rx="3.5" fill="rgba(251,113,133,0.16)" stroke="#fb7185" stroke-width="1.3" stroke-dasharray="2 2"/><rect x="244" y="25" width="15" height="15" rx="3.5" fill="url(#sf11_gt)"><animate attributeName="opacity" values="0;0;0.92;0.92;0" keyTimes="0;0.62;0.68;0.90;1" dur="6s" repeatCount="indefinite"/></rect><rect x="265" y="25" width="15" height="15" rx="3.5" fill="rgba(255,255,255,0.025)" stroke="var(--line)" stroke-width="0.9"/><rect x="34" y="48" width="15" height="15" rx="3.5" fill="rgba(255,255,255,0.025)" stroke="var(--line)" stroke-width="0.9"/><rect x="55" y="48" width="15" height="15" rx="3.5" fill="rgba(255,255,255,0.025)" stroke="var(--line)" stroke-width="0.9"/><rect x="76" y="48" width="15" height="15" rx="3.5" fill="rgba(255,255,255,0.025)" stroke="var(--line)" stroke-width="0.9"/><rect x="97" y="48" width="15" height="15" rx="3.5" fill="rgba(255,255,255,0.025)" stroke="var(--line)" stroke-width="0.9"/><rect x="118" y="48" width="15" height="15" rx="3.5" fill="rgba(251,113,133,0.16)" stroke="#fb7185" stroke-width="1.3" stroke-dasharray="2 2"/><rect x="118" y="48" width="15" height="15" rx="3.5" fill="url(#sf11_gt)"><animate attributeName="opacity" values="0;0;0.92;0.92;0" keyTimes="0;0.30;0.36;0.90;1" dur="6s" repeatCount="indefinite"/></rect><rect x="139" y="48" width="15" height="15" rx="3.5" fill="rgba(255,255,255,0.025)" stroke="var(--line)" stroke-width="0.9"/><rect x="160" y="48" width="15" height="15" rx="3.5" fill="rgba(255,255,255,0.025)" stroke="var(--line)" stroke-width="0.9"/><rect x="181" y="48" width="15" height="15" rx="3.5" fill="rgba(255,255,255,0.025)" stroke="var(--line)" stroke-width="0.9"/><rect x="202" y="48" width="15" height="15" rx="3.5" fill="rgba(255,255,255,0.025)" stroke="var(--line)" stroke-width="0.9"/><rect x="223" y="48" width="15" height="15" rx="3.5" fill="rgba(255,255,255,0.025)" stroke="var(--line)" stroke-width="0.9"/><rect x="244" y="48" width="15" height="15" rx="3.5" fill="rgba(255,255,255,0.025)" stroke="var(--line)" stroke-width="0.9"/><rect x="265" y="48" width="15" height="15" rx="3.5" fill="rgba(255,255,255,0.025)" stroke="var(--line)" stroke-width="0.9"/><rect x="34" y="71" width="15" height="15" rx="3.5" fill="rgba(255,255,255,0.025)" stroke="var(--line)" stroke-width="0.9"/><rect x="55" y="71" width="15" height="15" rx="3.5" fill="rgba(255,255,255,0.025)" stroke="var(--line)" stroke-width="0.9"/><rect x="76" y="71" width="15" height="15" rx="3.5" fill="rgba(255,255,255,0.025)" stroke="var(--line)" stroke-width="0.9"/><rect x="97" y="71" width="15" height="15" rx="3.5" fill="rgba(255,255,255,0.025)" stroke="var(--line)" stroke-width="0.9"/><rect x="118" y="71" width="15" height="15" rx="3.5" fill="rgba(255,255,255,0.025)" stroke="var(--line)" stroke-width="0.9"/><rect x="139" y="71" width="15" height="15" rx="3.5" fill="rgba(255,255,255,0.025)" stroke="var(--line)" stroke-width="0.9"/><rect x="160" y="71" width="15" height="15" rx="3.5" fill="rgba(255,255,255,0.025)" stroke="var(--line)" stroke-width="0.9"/><rect x="181" y="71" width="15" height="15" rx="3.5" fill="rgba(251,113,133,0.16)" stroke="#fb7185" stroke-width="1.3" stroke-dasharray="2 2"/><rect x="181" y="71" width="15" height="15" rx="3.5" fill="url(#sf11_gt)"><animate attributeName="opacity" values="0;0;0.92;0.92;0" keyTimes="0;0.46;0.52;0.90;1" dur="6s" repeatCount="indefinite"/></rect><rect x="202" y="71" width="15" height="15" rx="3.5" fill="rgba(255,255,255,0.025)" stroke="var(--line)" stroke-width="0.9"/><rect x="223" y="71" width="15" height="15" rx="3.5" fill="rgba(255,255,255,0.025)" stroke="var(--line)" stroke-width="0.9"/><rect x="244" y="71" width="15" height="15" rx="3.5" fill="rgba(255,255,255,0.025)" stroke="var(--line)" stroke-width="0.9"/><rect x="265" y="71" width="15" height="15" rx="3.5" fill="rgba(255,255,255,0.025)" stroke="var(--line)" stroke-width="0.9"/><rect x="28" y="16" width="12" height="82" fill="url(#sf11_chalo)"><animate attributeName="x" values="28;280;280;28" keyTimes="0;0.70;0.82;1" dur="6s" repeatCount="indefinite"/><animate attributeName="opacity" values="0.9;0.9;0;0;0.9" keyTimes="0;0.70;0.74;0.96;1" dur="6s" repeatCount="indefinite"/></rect><rect x="33" y="16" width="2.2" height="82" rx="1" fill="var(--ok)"><animate attributeName="x" values="33;285;285;33" keyTimes="0;0.70;0.82;1" dur="6s" repeatCount="indefinite"/><animate attributeName="opacity" values="0.95;0.95;0;0;0.95" keyTimes="0;0.70;0.74;0.96;1" dur="6s" repeatCount="indefinite"/></rect><text x="18" y="120" font-size="10" fill="var(--ok)" data-i18n="f11_s1">Pen-test</text><text x="302" y="120" font-size="10" fill="var(--c-g4)" text-anchor="end" data-i18n="f11_s2">Patched</text></svg>
                 <figcaption class="scard__cap">
                   <span class="scard__cap--bef" data-i18n="v3_security_bef">Before: 4 open holes, nobody knew</span>
-                  <span class="scard__cap--aft" data-i18n="v3_security_aft">After: closed, with a plain report</span>
+                  <span class="scard__cap--aft" data-i18n="v3_security_aft">After: permanently patched & re-tested</span>
                 </figcaption>
               </figure>
-              <p class="scard__out" data-i18n="v3_security_out">Find exposed panels, leaks, and misconfigs before someone else does.</p>
+              <p class="scard__out" data-i18n="v3_security_out">Offensive AI pen-testing used defensively — I find the holes and patch 99% of them permanently, not just hand over a PDF.</p>
             </div>
             <div class="scard__foot">
               <button type="button" class="scard__more" data-open-svc="security">
@@ -652,21 +795,21 @@
               </button>
             </div>
             <div class="scard__detail" hidden>
-              <p class="drw__sum" data-i18n="v3_security_sum">Most small companies never test security because traditional pen-tests cost 40,000+ DKK. My focused bot swarm checks your site, booking, mail, and tools, gives you a plain report, and I fix quick wins for free.</p>
-              <p class="drw__ex" data-i18n="v3_security_ex">A small firm had an exposed staging database, missing SPF/DMARC mail protection, and an open admin login. Found in 1 afternoon, fixed the same week, with a 2-page PDF report.</p>
+              <p class="drw__sum" data-i18n="v3_security_sum">AI has democratized offensive penetration testing. Bad actors already use autonomous agents to probe small businesses; previously defending against that meant paying 40,000+ DKK for white-hat hackers. I run offensive penetration agents defensively on my own local open-source models to audit your site, booking, mail, and tools for 1,500–2,000 DKK — and it is not just a report. In 99% of small-business cases, the real holes are straightforward exploits or misconfigurations that I patch permanently and re-test. If a larger company has something genuinely complex, I document exact reproduction, severity, and scope so you can hand it straight to specialist security engineers without being overcharged.</p>
+              <p class="drw__ex" data-i18n="v3_security_ex">A small firm had an exposed staging database, missing SPF/DMARC mail protection, and an open admin login. Offensive agents mapped all three in one afternoon; every hole was permanently patched and verified closed the same week.</p>
               <ul class="drw__ideas">
-              <li data-i18n="v3_security_i1">Full perimeter check: website, DNS/email spoofing, exposed files</li>
-              <li data-i18n="v3_security_i2">Quick-fix pass for critical and easy issues included at no extra cost</li>
-              <li data-i18n="v3_security_i3">Plain-language brief if you ever need to bring in a specialist firm</li>
+              <li data-i18n="v3_security_i1">Offensive AI pen-test on local open-source models (site, DNS/mail, APIs, exposed panels)</li>
+              <li data-i18n="v3_security_i2">Permanent fixes included for the 99% of common misconfigs & quick exploits, then re-tested</li>
+              <li data-i18n="v3_security_i3">Clean technical handoff dossier if a larger system ever needs specialist security engineers</li>
               </ul>
               <ol class="drw__flow">
               <li><span class="drw__stepn">01</span><span data-i18n="v3_security_f1">Your stack</span></li>
-              <li><span class="drw__stepn">02</span><span data-i18n="v3_security_f2">Bot swarm</span></li>
-              <li><span class="drw__stepn">03</span><span data-i18n="v3_security_f3">Findings</span></li>
-              <li><span class="drw__stepn">04</span><span data-i18n="v3_security_f4">Report</span></li>
-              <li><span class="drw__stepn">05</span><span data-i18n="v3_security_f5">Fixes</span></li>
+              <li><span class="drw__stepn">02</span><span data-i18n="v3_security_f2">Pen-test agents</span></li>
+              <li><span class="drw__stepn">03</span><span data-i18n="v3_security_f3">Exploits found</span></li>
+              <li><span class="drw__stepn">04</span><span data-i18n="v3_security_f4">Permanent fix</span></li>
+              <li><span class="drw__stepn">05</span><span data-i18n="v3_security_f5">Re-test & brief</span></li>
               </ol>
-              <p class="drw__own" data-i18n="v3_security_own">Written PDF report of every finding, severity, and exact fix status.</p>
+              <p class="drw__own" data-i18n="v3_security_own">Closed holes, re-test verification, and a full written report of every finding, fix, and scope.</p>
             </div>
           </article>
         </div>
@@ -766,7 +909,7 @@
     </div>
   </footer>
 
-  <script src="assets/i18n.js?v=20261222i"></script>
+  <script src="assets/i18n.js?v=20261222j"></script>
   <script>
     // This preview has one theme only, so pin the stored preference before app.js reads it.
     try { localStorage.setItem("bn-theme", "dark"); } catch (e) {}

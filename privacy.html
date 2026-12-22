@@ -3,33 +3,40 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="theme-color" content="#f1f0ed" />
+  <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0b0d17" />
+  <meta name="theme-color" media="(prefers-color-scheme: light)" content="#f1f0ed" />
   <title>Privacy — BasedNode</title>
   <meta name="description" content="How BasedNode handles personal data: no cookies, no analytics, and what happens to what you send." />
   <link rel="canonical" href="https://www.basednode.xyz/privacy" />
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="BasedNode" />
   <meta property="og:url" content="https://www.basednode.xyz/privacy" />
-  <meta property="og:title" content="About me — BasedNode" />
-  <meta property="og:description" content="It is just me. That is the point. An engineer from DTU who writes the code himself." />
+  <meta property="og:title" content="Privacy — BasedNode" />
+  <meta property="og:description" content="How BasedNode handles personal data: no tracking cookies, no third-party analytics, and clear GDPR rules." />
   <meta property="og:image" content="https://www.basednode.xyz/assets/og-20261222.png" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="BasedNode — More customers, lower costs, and less administration. AI and automation for small businesses in Copenhagen." />
   <meta property="og:locale" content="en_DK" />
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="About me — BasedNode" />
-  <meta name="twitter:description" content="It is just me. That is the point. An engineer from DTU who writes the code himself." />
+  <meta name="twitter:image" content="https://www.basednode.xyz/assets/og-20261222.png" />
+  <meta name="twitter:title" content="Privacy — BasedNode" />
+  <meta name="twitter:description" content="How BasedNode handles personal data: no tracking cookies, no third-party analytics, and clear GDPR rules." />
+  <link rel="icon" href="/favicon.ico" sizes="any" />
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
+  <link rel="icon" href="assets/favicon-48x48.png" type="image/png" sizes="48x48" />
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png" sizes="180x180" />
+  <link rel="manifest" href="/site.webmanifest" />
   <link rel="stylesheet" href="assets/fonts.css?v=1797353575" />
   <link rel="stylesheet" href="assets/styles.css?v=1797353575" />
-  <link rel="stylesheet" href="assets/theme-cosmic.css?v=20261222i" />
+  <link rel="stylesheet" href="assets/theme-cosmic.css?v=20261222j" />
   <script>
     (function () {
       var d = document.documentElement;
       d.classList.add("js");
       var stored = null;
       try { stored = localStorage.getItem("bn-theme"); } catch (e) {}
-      stored = "dark"; // preview is dark-only; ignore the stored preference
+      if (stored !== "light" && stored !== "dark") stored = "dark";
       d.setAttribute("data-theme", stored);
       var lang = null;
       try { lang = localStorage.getItem("bn-lang"); } catch (e) {}
@@ -38,19 +45,112 @@
     })();
   </script>
   <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@type": "ProfessionalService",
-    "name": "BasedNode",
-    "legalName": "Based Node",
-    "description": "AI and automation for small and mid-size businesses in Copenhagen. Missed-call agents, local visibility, workflow automation and AI cost work.",
-    "url": "https://www.basednode.xyz/about",
-    "email": "omar@basednode.xyz",
-    "areaServed": { "@type": "City", "name": "Copenhagen" },
-    "identifier": "CVR 43750194",
-    "founder": { "@type": "Person", "name": "Omar Jennane", "jobTitle": "AI engineer" },
-    "priceRange": "From 4,000 DKK"
-  }
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "ProfessionalService",
+      "@id": "https://www.basednode.xyz/#organization",
+      "name": "BasedNode",
+      "legalName": "Based Node",
+      "description": "AI systems, workflow automation, missed-call agents, and defensive offensive-AI security audits for small and mid-size businesses in Copenhagen.",
+      "url": "https://www.basednode.xyz/",
+      "logo": "https://www.basednode.xyz/assets/icon-512.png",
+      "image": "https://www.basednode.xyz/assets/og-20261222.png",
+      "email": "omar@basednode.xyz",
+      "identifier": "CVR 43750194",
+      "priceRange": "1,500–25,000+ DKK",
+      "knowsLanguage": [
+        "da",
+        "en"
+      ],
+      "address": {
+        "@type": "PostalAddress",
+        "addressLocality": "Copenhagen",
+        "addressCountry": "DK"
+      },
+      "areaServed": [
+        {
+          "@type": "City",
+          "name": "Copenhagen"
+        },
+        {
+          "@type": "Country",
+          "name": "Denmark"
+        }
+      ],
+      "openingHoursSpecification": [
+        {
+          "@type": "OpeningHoursSpecification",
+          "dayOfWeek": [
+            "Monday",
+            "Tuesday",
+            "Wednesday",
+            "Thursday",
+            "Friday"
+          ],
+          "opens": "09:00",
+          "closes": "17:00"
+        }
+      ],
+      "founder": {
+        "@type": "Person",
+        "name": "Omar Jennane",
+        "jobTitle": "AI engineer",
+        "alumniOf": {
+          "@type": "CollegeOrUniversity",
+          "name": "Technical University of Denmark (DTU)"
+        },
+        "sameAs": [
+          "https://www.linkedin.com/in/omar-jennane-576a26265",
+          "https://github.com/IkkeOmar",
+          "https://t.me/IkkeOmar"
+        ]
+      },
+      "sameAs": [
+        "https://www.linkedin.com/in/omar-jennane-576a26265",
+        "https://github.com/IkkeOmar",
+        "https://t.me/IkkeOmar"
+      ],
+      "potentialAction": {
+        "@type": "ReserveAction",
+        "name": "Book a 30-minute introductory call",
+        "target": {
+          "@type": "EntryPoint",
+          "urlTemplate": "https://book.basednode.xyz/",
+          "actionPlatform": [
+            "http://schema.org/DesktopWebPlatform",
+            "http://schema.org/MobileWebPlatform"
+          ]
+        }
+      }
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://www.basednode.xyz/#website",
+      "url": "https://www.basednode.xyz/",
+      "name": "BasedNode",
+      "inLanguage": [
+        "en",
+        "da-DK"
+      ],
+      "publisher": {
+        "@id": "https://www.basednode.xyz/#organization"
+      }
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://www.basednode.xyz/privacy#webpage",
+      "url": "https://www.basednode.xyz/privacy",
+      "isPartOf": {
+        "@id": "https://www.basednode.xyz/#website"
+      },
+      "about": {
+        "@id": "https://www.basednode.xyz/#organization"
+      }
+    }
+  ]
+}
   </script>
 </head>
 <body data-page="privacy">
@@ -185,7 +285,7 @@
     </div>
   </footer>
 
-  <script src="assets/i18n.js?v=20261222i"></script>
+  <script src="assets/i18n.js?v=20261222j"></script>
   <script>
     // This preview has one theme only, so pin the stored preference before app.js reads it.
     try { localStorage.setItem("bn-theme", "dark"); } catch (e) {}

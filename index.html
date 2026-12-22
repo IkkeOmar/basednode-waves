@@ -3,7 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="theme-color" content="#f1f0ed" />
+  <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0b0d17" />
+  <meta name="theme-color" media="(prefers-color-scheme: light)" content="#f1f0ed" />
   <title>BasedNode — AI and automation for small businesses in Copenhagen</title>
   <meta name="description" content="AI and automation for small businesses in Copenhagen: missed-call agent, local visibility, workflows. Fixed price from 4,000 DKK." />
   <link rel="canonical" href="https://www.basednode.xyz/" />
@@ -15,21 +16,27 @@
   <meta property="og:image" content="https://www.basednode.xyz/assets/og-20261222.png" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="BasedNode — More customers, lower costs, and less administration. AI and automation for small businesses in Copenhagen." />
   <meta property="og:locale" content="en_DK" />
   <meta name="twitter:title" content="BasedNode — AI and automation for small businesses in Copenhagen" />
   <meta name="twitter:description" content="More customers, lower costs and less admin, so you get more time and freedom. Fixed price or revenue share." />
   <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:image" content="https://www.basednode.xyz/assets/og-20261222.png" />
+  <link rel="icon" href="/favicon.ico" sizes="any" />
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
+  <link rel="icon" href="assets/favicon-48x48.png" type="image/png" sizes="48x48" />
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png" sizes="180x180" />
+  <link rel="manifest" href="/site.webmanifest" />
   <link rel="stylesheet" href="assets/fonts.css?v=1797353575" />
   <link rel="stylesheet" href="assets/styles.css?v=1797353575" />
-  <link rel="stylesheet" href="assets/theme-cosmic.css?v=20261222i" />
+  <link rel="stylesheet" href="assets/theme-cosmic.css?v=20261222j" />
   <script>
     (function () {
       var d = document.documentElement;
       d.classList.add("js");
       var stored = null;
       try { stored = localStorage.getItem("bn-theme"); } catch (e) {}
-      stored = "dark"; // preview is dark-only; ignore the stored preference
+      if (stored !== "light" && stored !== "dark") stored = "dark";
       d.setAttribute("data-theme", stored);
       var lang = null;
       try { lang = localStorage.getItem("bn-lang"); } catch (e) {}
@@ -38,19 +45,249 @@
     })();
   </script>
   <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@type": "ProfessionalService",
-    "name": "BasedNode",
-    "legalName": "Based Node",
-    "description": "AI and automation for small and mid-size businesses in Copenhagen. Missed-call agents, local visibility, workflow automation and AI cost work.",
-    "url": "https://www.basednode.xyz/",
-    "email": "omar@basednode.xyz",
-    "areaServed": { "@type": "City", "name": "Copenhagen" },
-    "identifier": "CVR 43750194",
-    "founder": { "@type": "Person", "name": "Omar Jennane", "jobTitle": "AI engineer" },
-    "priceRange": "From 4,000 DKK"
-  }
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "ProfessionalService",
+      "@id": "https://www.basednode.xyz/#organization",
+      "name": "BasedNode",
+      "legalName": "Based Node",
+      "description": "AI systems, workflow automation, missed-call agents, and defensive offensive-AI security audits for small and mid-size businesses in Copenhagen.",
+      "url": "https://www.basednode.xyz/",
+      "logo": "https://www.basednode.xyz/assets/icon-512.png",
+      "image": "https://www.basednode.xyz/assets/og-20261222.png",
+      "email": "omar@basednode.xyz",
+      "identifier": "CVR 43750194",
+      "priceRange": "1,500–25,000+ DKK",
+      "knowsLanguage": [
+        "da",
+        "en"
+      ],
+      "address": {
+        "@type": "PostalAddress",
+        "addressLocality": "Copenhagen",
+        "addressCountry": "DK"
+      },
+      "areaServed": [
+        {
+          "@type": "City",
+          "name": "Copenhagen"
+        },
+        {
+          "@type": "Country",
+          "name": "Denmark"
+        }
+      ],
+      "openingHoursSpecification": [
+        {
+          "@type": "OpeningHoursSpecification",
+          "dayOfWeek": [
+            "Monday",
+            "Tuesday",
+            "Wednesday",
+            "Thursday",
+            "Friday"
+          ],
+          "opens": "09:00",
+          "closes": "17:00"
+        }
+      ],
+      "founder": {
+        "@type": "Person",
+        "name": "Omar Jennane",
+        "jobTitle": "AI engineer",
+        "alumniOf": {
+          "@type": "CollegeOrUniversity",
+          "name": "Technical University of Denmark (DTU)"
+        },
+        "sameAs": [
+          "https://www.linkedin.com/in/omar-jennane-576a26265",
+          "https://github.com/IkkeOmar",
+          "https://t.me/IkkeOmar"
+        ]
+      },
+      "sameAs": [
+        "https://www.linkedin.com/in/omar-jennane-576a26265",
+        "https://github.com/IkkeOmar",
+        "https://t.me/IkkeOmar"
+      ],
+      "potentialAction": {
+        "@type": "ReserveAction",
+        "name": "Book a 30-minute introductory call",
+        "target": {
+          "@type": "EntryPoint",
+          "urlTemplate": "https://book.basednode.xyz/",
+          "actionPlatform": [
+            "http://schema.org/DesktopWebPlatform",
+            "http://schema.org/MobileWebPlatform"
+          ]
+        }
+      },
+      "hasOfferCatalog": {
+        "@type": "OfferCatalog",
+        "name": "BasedNode AI & Automation Systems",
+        "itemListElement": [
+          {
+            "@type": "Offer",
+            "itemOffered": {
+              "@type": "Service",
+              "name": "Missed-call AI voice & SMS agent"
+            }
+          },
+          {
+            "@type": "Offer",
+            "itemOffered": {
+              "@type": "Service",
+              "name": "Local visibility & ad automation"
+            }
+          },
+          {
+            "@type": "Offer",
+            "itemOffered": {
+              "@type": "Service",
+              "name": "Booking, reminders & invoicing automation"
+            }
+          },
+          {
+            "@type": "Offer",
+            "itemOffered": {
+              "@type": "Service",
+              "name": "Custom internal AI agents & LLM cost reduction"
+            }
+          },
+          {
+            "@type": "Offer",
+            "priceCurrency": "DKK",
+            "price": "1500",
+            "itemOffered": {
+              "@type": "Service",
+              "name": "Defensive offensive-AI security test & permanent patching"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://www.basednode.xyz/#website",
+      "url": "https://www.basednode.xyz/",
+      "name": "BasedNode",
+      "inLanguage": [
+        "en",
+        "da-DK"
+      ],
+      "publisher": {
+        "@id": "https://www.basednode.xyz/#organization"
+      }
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://www.basednode.xyz/#webpage",
+      "url": "https://www.basednode.xyz/",
+      "isPartOf": {
+        "@id": "https://www.basednode.xyz/#website"
+      },
+      "about": {
+        "@id": "https://www.basednode.xyz/#organization"
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://www.basednode.xyz/#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "What does the missed-call agent actually do?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "When a call comes in and nobody picks up, an AI voice agent answers. It says plainly that nobody is at the phone and that it is an AI. Then it offers to book a time there and then, or to take the request and pass it on to you. It asks the questions a quote needs: what is wrong, where, and when you are free. And it asks for a name and contact details if the number is not already known. The details are used only for the booking. I handle them as data processor under the GDPR, with a written data-processing agreement, and the telephony and SMS provider is named in it. If the caller hangs up instead, they get an SMS with a link to book themselves. You get the whole conversation in one place, and nothing is lost because you were on a ladder."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What types of businesses do you work with?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Small and mid-size companies, typically one to twenty people, with processes that cost time or money, and no technical person on staff. Trades, clinics, shops, studios, offices, and companies that already use AI but have not made it work as one system. If you have an idea for a product and no idea where to start, that is a conversation too. If I like the project and can see real value in what you bring beyond the loose idea, I can come on as technical co-founder."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How long does a typical project take?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "It depends entirely on what I am building. A focused agent for one narrow problem is usually done in a week or two. A full system for one part of the business typically takes 2–8 weeks, and a system across several departments can take a couple of months. I do not spend more time than the job needs. If you want a real assessment, contact me with your specifics. No sales talk. I try to be as transparent as possible about both time and price."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What if I do not want to pay up front?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "That is fine. Depending on the project, you may not need an upfront payment at all. When I am building software, the normal arrangement is a fixed total price, paid as a deposit and then against each agreed milestone. The other option is performance-based: a percentage of the company's revenue over a defined period instead of a fixed fee. In some cases it is settled on the profit from the customers my solution directly brought you. That is what I usually do when I can help you get significantly more out of a process, rather than delivering a product and leaving."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can you integrate with the software I already use?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "That is the whole point. I do not want to fix what is not broken, so I optimise what you already do. Accounting, webshop, inbox, CRM, calendar, files: if it has an API, it can be connected. If I see that something you use is unnecessarily expensive or slow, I will tell you what I would change, and what it would cost you to leave it alone."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Do you need technical expertise to use it?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Not at all. It would be a complete failure on my part to leave you with a system you do not know how to operate. I design for real humans, not for other developers, and I train you personally. Where something genuinely cannot be simple, you get documentation written so someone who has never seen the code can follow it."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How do you handle data security and privacy?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "I treat your data like my own, because a breach would ruin my reputation overnight. In most cases the finished system and its data live with you, not with me. Where a model provider is involved, it is one your system genuinely needs, and it is documented inside the system itself. Where I process data for you, I do it as data processor under the GDPR, with a written data-processing agreement and the sub-processors named in it. I am not ISO 27001 certified, and I will tell you if your case needs something I do not have."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can you host it for me if I do not want to run it myself?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes, and it is a normal part of the work. I host it on infrastructure I maintain, keep it patched and backed up, and put it on your invoice as a clearly stated line at a fair fixed price sized to the system. You are never paying a hidden margin inside the build price, and you can move the system to your own server at any point without losing anything."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What does the shared stack mean?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "It is an option, not a condition. If you want a lower price, I keep the right to reuse how I solved your problem in later projects and to ship improvements back to other customers. What is shared is the method, never your business or your data, and your system still runs on your own machine. Most clients say yes, because they did not build the software themselves."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Does the agent have to say that it is an AI?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes, and it is a legal duty, not a style choice. Since 2 August 2026, Article 50 of the EU AI Act requires that people are told when they are talking to an AI system. The agent does it in its first sentence. Article 4 also requires that the people using the system know how to use it, and that is part of the handover."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What happens after the system is delivered?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "The system is yours: the code, the data and the documentation. After handover it is yours to run, and I usually give you an AI agent that can maintain it for you if you are not technical. You are not left alone with it. If a project does not include that, you will know before we start."
+          }
+        }
+      ]
+    }
+  ]
+}
   </script>
 </head>
 <body data-page="home">
@@ -429,11 +666,11 @@
           </article>
           <article class="tpl__col" data-reveal>
             <h4 class="tpl__name" data-i18n="tpl3_title">Already using AI</h4>
-            <p class="tpl__limit"><span class="tpl__label" data-i18n="tpl_limit">What limits you</span><span data-i18n="tpl3_limit">AI that is not connected to your work.</span></p>
+            <p class="tpl__limit"><span class="tpl__label" data-i18n="tpl_limit">What limits you</span><span data-i18n="tpl3_limit">AI that is not connected to your work — and tools that stay frozen while models move on.</span></p>
             <ul class="tpl__list">
               <li data-i18n="tpl3_l1">One agent working inside your own systems, with clear rules on what it may touch.</li>
-              <li data-i18n="tpl3_l2">A look at what you pay for the models, and whether it can be cheaper.</li>
-              <li data-i18n="tpl3_l3">Documentation, so someone else can take it over.</li>
+              <li data-i18n="tpl3_l2">A setup that gets better over time: as stronger, cheaper models arrive, your system upgrades with them — and I cut what you overpay today.</li>
+              <li data-i18n="tpl3_l3">Clean documentation and model-agnostic code, so you own it and never get locked in.</li>
             </ul>
           </article>
           </div>
@@ -931,13 +1168,13 @@
               </div>
               <p class="scard__price" data-i18n="v3_security_price">1,500–2,000 DKK · excl. VAT</p>
               <figure class="scard__fig">
-                <svg class="sfig" viewBox="0 0 320 128" role="img" aria-label="A scan sweeps a grid, finds four holes and seals them"><defs><linearGradient id="sf11_g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7c5cfc"/><stop offset="1" stop-color="#38bdf8"/></linearGradient><linearGradient id="sf11_gt" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#38bdf8"/><stop offset="1" stop-color="#2dd4bf"/></linearGradient><linearGradient id="sf11_card" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="var(--svg-card-top)" stop-opacity="0.94"/><stop offset="1" stop-color="var(--svg-card-bot)" stop-opacity="0.94"/></linearGradient><radialGradient id="sf11_halo" cx="0.5" cy="0.5" r="0.5"><stop offset="0" stop-color="#7c5cfc" stop-opacity="0.34"/><stop offset="0.6" stop-color="#38bdf8" stop-opacity="0.10"/><stop offset="1" stop-color="var(--bg)" stop-opacity="0"/></radialGradient><radialGradient id="sf11_chalo" cx="0.5" cy="0.5" r="0.5"><stop offset="0" stop-color="#38bdf8" stop-opacity="0.28"/><stop offset="1" stop-color="var(--bg)" stop-opacity="0"/></radialGradient></defs><rect x="16" y="12" width="288" height="90" rx="10" fill="url(#sf11_card)" stroke="rgba(124,92,252,0.36)" stroke-width="1.1"/><line x1="26" y1="12.7" x2="294" y2="12.7" stroke="var(--svg-rim)" stroke-width="0.9" stroke-linecap="round"/><rect x="34" y="25" width="15" height="15" rx="3.5" fill="rgba(255,255,255,0.025)" stroke="var(--line)" stroke-width="0.9"/><rect x="55" y="25" width="15" height="15" rx="3.5" fill="rgba(251,113,133,0.16)" stroke="#fb7185" stroke-width="1.3" stroke-dasharray="2 2"/><rect x="55" y="25" width="15" height="15" rx="3.5" fill="url(#sf11_gt)"><animate attributeName="opacity" values="0;0;0.92;0.92;0" keyTimes="0;0.14;0.20;0.90;1" dur="6s" repeatCount="indefinite"/></rect><rect x="76" y="25" width="15" height="15" rx="3.5" fill="rgba(255,255,255,0.025)" stroke="var(--line)" stroke-width="0.9"/><rect x="97" y="25" width="15" height="15" rx="3.5" fill="rgba(255,255,255,0.025)" stroke="var(--line)" stroke-width="0.9"/><rect x="118" y="25" width="15" height="15" rx="3.5" fill="rgba(255,255,255,0.025)" stroke="var(--line)" stroke-width="0.9"/><rect x="139" y="25" width="15" height="15" rx="3.5" fill="rgba(255,255,255,0.025)" stroke="var(--line)" stroke-width="0.9"/><rect x="160" y="25" width="15" height="15" rx="3.5" fill="rgba(255,255,255,0.025)" stroke="var(--line)" stroke-width="0.9"/><rect x="181" y="25" width="15" height="15" rx="3.5" fill="rgba(255,255,255,0.025)" stroke="var(--line)" stroke-width="0.9"/><rect x="202" y="25" width="15" height="15" rx="3.5" fill="rgba(255,255,255,0.025)" stroke="var(--line)" stroke-width="0.9"/><rect x="223" y="25" width="15" height="15" rx="3.5" fill="rgba(255,255,255,0.025)" stroke="var(--line)" stroke-width="0.9"/><rect x="244" y="25" width="15" height="15" rx="3.5" fill="rgba(251,113,133,0.16)" stroke="#fb7185" stroke-width="1.3" stroke-dasharray="2 2"/><rect x="244" y="25" width="15" height="15" rx="3.5" fill="url(#sf11_gt)"><animate attributeName="opacity" values="0;0;0.92;0.92;0" keyTimes="0;0.62;0.68;0.90;1" dur="6s" repeatCount="indefinite"/></rect><rect x="265" y="25" width="15" height="15" rx="3.5" fill="rgba(255,255,255,0.025)" stroke="var(--line)" stroke-width="0.9"/><rect x="34" y="48" width="15" height="15" rx="3.5" fill="rgba(255,255,255,0.025)" stroke="var(--line)" stroke-width="0.9"/><rect x="55" y="48" width="15" height="15" rx="3.5" fill="rgba(255,255,255,0.025)" stroke="var(--line)" stroke-width="0.9"/><rect x="76" y="48" width="15" height="15" rx="3.5" fill="rgba(255,255,255,0.025)" stroke="var(--line)" stroke-width="0.9"/><rect x="97" y="48" width="15" height="15" rx="3.5" fill="rgba(255,255,255,0.025)" stroke="var(--line)" stroke-width="0.9"/><rect x="118" y="48" width="15" height="15" rx="3.5" fill="rgba(251,113,133,0.16)" stroke="#fb7185" stroke-width="1.3" stroke-dasharray="2 2"/><rect x="118" y="48" width="15" height="15" rx="3.5" fill="url(#sf11_gt)"><animate attributeName="opacity" values="0;0;0.92;0.92;0" keyTimes="0;0.30;0.36;0.90;1" dur="6s" repeatCount="indefinite"/></rect><rect x="139" y="48" width="15" height="15" rx="3.5" fill="rgba(255,255,255,0.025)" stroke="var(--line)" stroke-width="0.9"/><rect x="160" y="48" width="15" height="15" rx="3.5" fill="rgba(255,255,255,0.025)" stroke="var(--line)" stroke-width="0.9"/><rect x="181" y="48" width="15" height="15" rx="3.5" fill="rgba(255,255,255,0.025)" stroke="var(--line)" stroke-width="0.9"/><rect x="202" y="48" width="15" height="15" rx="3.5" fill="rgba(255,255,255,0.025)" stroke="var(--line)" stroke-width="0.9"/><rect x="223" y="48" width="15" height="15" rx="3.5" fill="rgba(255,255,255,0.025)" stroke="var(--line)" stroke-width="0.9"/><rect x="244" y="48" width="15" height="15" rx="3.5" fill="rgba(255,255,255,0.025)" stroke="var(--line)" stroke-width="0.9"/><rect x="265" y="48" width="15" height="15" rx="3.5" fill="rgba(255,255,255,0.025)" stroke="var(--line)" stroke-width="0.9"/><rect x="34" y="71" width="15" height="15" rx="3.5" fill="rgba(255,255,255,0.025)" stroke="var(--line)" stroke-width="0.9"/><rect x="55" y="71" width="15" height="15" rx="3.5" fill="rgba(255,255,255,0.025)" stroke="var(--line)" stroke-width="0.9"/><rect x="76" y="71" width="15" height="15" rx="3.5" fill="rgba(255,255,255,0.025)" stroke="var(--line)" stroke-width="0.9"/><rect x="97" y="71" width="15" height="15" rx="3.5" fill="rgba(255,255,255,0.025)" stroke="var(--line)" stroke-width="0.9"/><rect x="118" y="71" width="15" height="15" rx="3.5" fill="rgba(255,255,255,0.025)" stroke="var(--line)" stroke-width="0.9"/><rect x="139" y="71" width="15" height="15" rx="3.5" fill="rgba(255,255,255,0.025)" stroke="var(--line)" stroke-width="0.9"/><rect x="160" y="71" width="15" height="15" rx="3.5" fill="rgba(255,255,255,0.025)" stroke="var(--line)" stroke-width="0.9"/><rect x="181" y="71" width="15" height="15" rx="3.5" fill="rgba(251,113,133,0.16)" stroke="#fb7185" stroke-width="1.3" stroke-dasharray="2 2"/><rect x="181" y="71" width="15" height="15" rx="3.5" fill="url(#sf11_gt)"><animate attributeName="opacity" values="0;0;0.92;0.92;0" keyTimes="0;0.46;0.52;0.90;1" dur="6s" repeatCount="indefinite"/></rect><rect x="202" y="71" width="15" height="15" rx="3.5" fill="rgba(255,255,255,0.025)" stroke="var(--line)" stroke-width="0.9"/><rect x="223" y="71" width="15" height="15" rx="3.5" fill="rgba(255,255,255,0.025)" stroke="var(--line)" stroke-width="0.9"/><rect x="244" y="71" width="15" height="15" rx="3.5" fill="rgba(255,255,255,0.025)" stroke="var(--line)" stroke-width="0.9"/><rect x="265" y="71" width="15" height="15" rx="3.5" fill="rgba(255,255,255,0.025)" stroke="var(--line)" stroke-width="0.9"/><rect x="28" y="16" width="12" height="82" fill="url(#sf11_chalo)"><animate attributeName="x" values="28;280;280;28" keyTimes="0;0.70;0.82;1" dur="6s" repeatCount="indefinite"/><animate attributeName="opacity" values="0.9;0.9;0;0;0.9" keyTimes="0;0.70;0.74;0.96;1" dur="6s" repeatCount="indefinite"/></rect><rect x="33" y="16" width="2.2" height="82" rx="1" fill="var(--ok)"><animate attributeName="x" values="33;285;285;33" keyTimes="0;0.70;0.82;1" dur="6s" repeatCount="indefinite"/><animate attributeName="opacity" values="0.95;0.95;0;0;0.95" keyTimes="0;0.70;0.74;0.96;1" dur="6s" repeatCount="indefinite"/></rect><text x="18" y="120" font-size="10" fill="var(--ok)" data-i18n="f11_s1">Scan</text><text x="302" y="120" font-size="10" fill="var(--c-g4)" text-anchor="end" data-i18n="f11_s2">Report</text></svg>
+                <svg class="sfig" viewBox="0 0 320 128" role="img" aria-label="A scan sweeps a grid, finds four holes and seals them"><defs><linearGradient id="sf11_g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7c5cfc"/><stop offset="1" stop-color="#38bdf8"/></linearGradient><linearGradient id="sf11_gt" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#38bdf8"/><stop offset="1" stop-color="#2dd4bf"/></linearGradient><linearGradient id="sf11_card" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="var(--svg-card-top)" stop-opacity="0.94"/><stop offset="1" stop-color="var(--svg-card-bot)" stop-opacity="0.94"/></linearGradient><radialGradient id="sf11_halo" cx="0.5" cy="0.5" r="0.5"><stop offset="0" stop-color="#7c5cfc" stop-opacity="0.34"/><stop offset="0.6" stop-color="#38bdf8" stop-opacity="0.10"/><stop offset="1" stop-color="var(--bg)" stop-opacity="0"/></radialGradient><radialGradient id="sf11_chalo" cx="0.5" cy="0.5" r="0.5"><stop offset="0" stop-color="#38bdf8" stop-opacity="0.28"/><stop offset="1" stop-color="var(--bg)" stop-opacity="0"/></radialGradient></defs><rect x="16" y="12" width="288" height="90" rx="10" fill="url(#sf11_card)" stroke="rgba(124,92,252,0.36)" stroke-width="1.1"/><line x1="26" y1="12.7" x2="294" y2="12.7" stroke="var(--svg-rim)" stroke-width="0.9" stroke-linecap="round"/><rect x="34" y="25" width="15" height="15" rx="3.5" fill="rgba(255,255,255,0.025)" stroke="var(--line)" stroke-width="0.9"/><rect x="55" y="25" width="15" height="15" rx="3.5" fill="rgba(251,113,133,0.16)" stroke="#fb7185" stroke-width="1.3" stroke-dasharray="2 2"/><rect x="55" y="25" width="15" height="15" rx="3.5" fill="url(#sf11_gt)"><animate attributeName="opacity" values="0;0;0.92;0.92;0" keyTimes="0;0.14;0.20;0.90;1" dur="6s" repeatCount="indefinite"/></rect><rect x="76" y="25" width="15" height="15" rx="3.5" fill="rgba(255,255,255,0.025)" stroke="var(--line)" stroke-width="0.9"/><rect x="97" y="25" width="15" height="15" rx="3.5" fill="rgba(255,255,255,0.025)" stroke="var(--line)" stroke-width="0.9"/><rect x="118" y="25" width="15" height="15" rx="3.5" fill="rgba(255,255,255,0.025)" stroke="var(--line)" stroke-width="0.9"/><rect x="139" y="25" width="15" height="15" rx="3.5" fill="rgba(255,255,255,0.025)" stroke="var(--line)" stroke-width="0.9"/><rect x="160" y="25" width="15" height="15" rx="3.5" fill="rgba(255,255,255,0.025)" stroke="var(--line)" stroke-width="0.9"/><rect x="181" y="25" width="15" height="15" rx="3.5" fill="rgba(255,255,255,0.025)" stroke="var(--line)" stroke-width="0.9"/><rect x="202" y="25" width="15" height="15" rx="3.5" fill="rgba(255,255,255,0.025)" stroke="var(--line)" stroke-width="0.9"/><rect x="223" y="25" width="15" height="15" rx="3.5" fill="rgba(255,255,255,0.025)" stroke="var(--line)" stroke-width="0.9"/><rect x="244" y="25" width="15" height="15" rx="3.5" fill="rgba(251,113,133,0.16)" stroke="#fb7185" stroke-width="1.3" stroke-dasharray="2 2"/><rect x="244" y="25" width="15" height="15" rx="3.5" fill="url(#sf11_gt)"><animate attributeName="opacity" values="0;0;0.92;0.92;0" keyTimes="0;0.62;0.68;0.90;1" dur="6s" repeatCount="indefinite"/></rect><rect x="265" y="25" width="15" height="15" rx="3.5" fill="rgba(255,255,255,0.025)" stroke="var(--line)" stroke-width="0.9"/><rect x="34" y="48" width="15" height="15" rx="3.5" fill="rgba(255,255,255,0.025)" stroke="var(--line)" stroke-width="0.9"/><rect x="55" y="48" width="15" height="15" rx="3.5" fill="rgba(255,255,255,0.025)" stroke="var(--line)" stroke-width="0.9"/><rect x="76" y="48" width="15" height="15" rx="3.5" fill="rgba(255,255,255,0.025)" stroke="var(--line)" stroke-width="0.9"/><rect x="97" y="48" width="15" height="15" rx="3.5" fill="rgba(255,255,255,0.025)" stroke="var(--line)" stroke-width="0.9"/><rect x="118" y="48" width="15" height="15" rx="3.5" fill="rgba(251,113,133,0.16)" stroke="#fb7185" stroke-width="1.3" stroke-dasharray="2 2"/><rect x="118" y="48" width="15" height="15" rx="3.5" fill="url(#sf11_gt)"><animate attributeName="opacity" values="0;0;0.92;0.92;0" keyTimes="0;0.30;0.36;0.90;1" dur="6s" repeatCount="indefinite"/></rect><rect x="139" y="48" width="15" height="15" rx="3.5" fill="rgba(255,255,255,0.025)" stroke="var(--line)" stroke-width="0.9"/><rect x="160" y="48" width="15" height="15" rx="3.5" fill="rgba(255,255,255,0.025)" stroke="var(--line)" stroke-width="0.9"/><rect x="181" y="48" width="15" height="15" rx="3.5" fill="rgba(255,255,255,0.025)" stroke="var(--line)" stroke-width="0.9"/><rect x="202" y="48" width="15" height="15" rx="3.5" fill="rgba(255,255,255,0.025)" stroke="var(--line)" stroke-width="0.9"/><rect x="223" y="48" width="15" height="15" rx="3.5" fill="rgba(255,255,255,0.025)" stroke="var(--line)" stroke-width="0.9"/><rect x="244" y="48" width="15" height="15" rx="3.5" fill="rgba(255,255,255,0.025)" stroke="var(--line)" stroke-width="0.9"/><rect x="265" y="48" width="15" height="15" rx="3.5" fill="rgba(255,255,255,0.025)" stroke="var(--line)" stroke-width="0.9"/><rect x="34" y="71" width="15" height="15" rx="3.5" fill="rgba(255,255,255,0.025)" stroke="var(--line)" stroke-width="0.9"/><rect x="55" y="71" width="15" height="15" rx="3.5" fill="rgba(255,255,255,0.025)" stroke="var(--line)" stroke-width="0.9"/><rect x="76" y="71" width="15" height="15" rx="3.5" fill="rgba(255,255,255,0.025)" stroke="var(--line)" stroke-width="0.9"/><rect x="97" y="71" width="15" height="15" rx="3.5" fill="rgba(255,255,255,0.025)" stroke="var(--line)" stroke-width="0.9"/><rect x="118" y="71" width="15" height="15" rx="3.5" fill="rgba(255,255,255,0.025)" stroke="var(--line)" stroke-width="0.9"/><rect x="139" y="71" width="15" height="15" rx="3.5" fill="rgba(255,255,255,0.025)" stroke="var(--line)" stroke-width="0.9"/><rect x="160" y="71" width="15" height="15" rx="3.5" fill="rgba(255,255,255,0.025)" stroke="var(--line)" stroke-width="0.9"/><rect x="181" y="71" width="15" height="15" rx="3.5" fill="rgba(251,113,133,0.16)" stroke="#fb7185" stroke-width="1.3" stroke-dasharray="2 2"/><rect x="181" y="71" width="15" height="15" rx="3.5" fill="url(#sf11_gt)"><animate attributeName="opacity" values="0;0;0.92;0.92;0" keyTimes="0;0.46;0.52;0.90;1" dur="6s" repeatCount="indefinite"/></rect><rect x="202" y="71" width="15" height="15" rx="3.5" fill="rgba(255,255,255,0.025)" stroke="var(--line)" stroke-width="0.9"/><rect x="223" y="71" width="15" height="15" rx="3.5" fill="rgba(255,255,255,0.025)" stroke="var(--line)" stroke-width="0.9"/><rect x="244" y="71" width="15" height="15" rx="3.5" fill="rgba(255,255,255,0.025)" stroke="var(--line)" stroke-width="0.9"/><rect x="265" y="71" width="15" height="15" rx="3.5" fill="rgba(255,255,255,0.025)" stroke="var(--line)" stroke-width="0.9"/><rect x="28" y="16" width="12" height="82" fill="url(#sf11_chalo)"><animate attributeName="x" values="28;280;280;28" keyTimes="0;0.70;0.82;1" dur="6s" repeatCount="indefinite"/><animate attributeName="opacity" values="0.9;0.9;0;0;0.9" keyTimes="0;0.70;0.74;0.96;1" dur="6s" repeatCount="indefinite"/></rect><rect x="33" y="16" width="2.2" height="82" rx="1" fill="var(--ok)"><animate attributeName="x" values="33;285;285;33" keyTimes="0;0.70;0.82;1" dur="6s" repeatCount="indefinite"/><animate attributeName="opacity" values="0.95;0.95;0;0;0.95" keyTimes="0;0.70;0.74;0.96;1" dur="6s" repeatCount="indefinite"/></rect><text x="18" y="120" font-size="10" fill="var(--ok)" data-i18n="f11_s1">Pen-test</text><text x="302" y="120" font-size="10" fill="var(--c-g4)" text-anchor="end" data-i18n="f11_s2">Patched</text></svg>
                 <figcaption class="scard__cap">
                   <span class="scard__cap--bef" data-i18n="v3_security_bef">Before: 4 open holes, nobody knew</span>
-                  <span class="scard__cap--aft" data-i18n="v3_security_aft">After: closed, with a plain report</span>
+                  <span class="scard__cap--aft" data-i18n="v3_security_aft">After: permanently patched & re-tested</span>
                 </figcaption>
               </figure>
-              <p class="scard__out" data-i18n="v3_security_out">Find exposed panels, leaks, and misconfigs before someone else does.</p>
+              <p class="scard__out" data-i18n="v3_security_out">Offensive AI pen-testing used defensively — I find the holes and patch 99% of them permanently, not just hand over a PDF.</p>
             </div>
             <div class="scard__foot">
               <button type="button" class="scard__more" data-open-svc="home-svc-security">
@@ -945,21 +1182,21 @@
               </button>
             </div>
             <div class="scard__detail" hidden>
-              <p class="drw__sum" data-i18n="v3_security_sum">Most small companies never test security because traditional pen-tests cost 40,000+ DKK. My focused bot swarm checks your site, booking, mail, and tools, gives you a plain report, and I fix quick wins for free.</p>
-              <p class="drw__ex" data-i18n="v3_security_ex">A small firm had an exposed staging database, missing SPF/DMARC mail protection, and an open admin login. Found in 1 afternoon, fixed the same week, with a 2-page PDF report.</p>
+              <p class="drw__sum" data-i18n="v3_security_sum">AI has democratized offensive penetration testing. Bad actors already use autonomous agents to probe small businesses; previously defending against that meant paying 40,000+ DKK for white-hat hackers. I run offensive penetration agents defensively on my own local open-source models to audit your site, booking, mail, and tools for 1,500–2,000 DKK — and it is not just a report. In 99% of small-business cases, the real holes are straightforward exploits or misconfigurations that I patch permanently and re-test. If a larger company has something genuinely complex, I document exact reproduction, severity, and scope so you can hand it straight to specialist security engineers without being overcharged.</p>
+              <p class="drw__ex" data-i18n="v3_security_ex">A small firm had an exposed staging database, missing SPF/DMARC mail protection, and an open admin login. Offensive agents mapped all three in one afternoon; every hole was permanently patched and verified closed the same week.</p>
               <ul class="drw__ideas">
-              <li data-i18n="v3_security_i1">Full perimeter check: website, DNS/email spoofing, exposed files</li>
-              <li data-i18n="v3_security_i2">Quick-fix pass for critical and easy issues included at no extra cost</li>
-              <li data-i18n="v3_security_i3">Plain-language brief if you ever need to bring in a specialist firm</li>
+              <li data-i18n="v3_security_i1">Offensive AI pen-test on local open-source models (site, DNS/mail, APIs, exposed panels)</li>
+              <li data-i18n="v3_security_i2">Permanent fixes included for the 99% of common misconfigs & quick exploits, then re-tested</li>
+              <li data-i18n="v3_security_i3">Clean technical handoff dossier if a larger system ever needs specialist security engineers</li>
               </ul>
               <ol class="drw__flow">
               <li><span class="drw__stepn">01</span><span data-i18n="v3_security_f1">Your stack</span></li>
-              <li><span class="drw__stepn">02</span><span data-i18n="v3_security_f2">Bot swarm</span></li>
-              <li><span class="drw__stepn">03</span><span data-i18n="v3_security_f3">Findings</span></li>
-              <li><span class="drw__stepn">04</span><span data-i18n="v3_security_f4">Report</span></li>
-              <li><span class="drw__stepn">05</span><span data-i18n="v3_security_f5">Fixes</span></li>
+              <li><span class="drw__stepn">02</span><span data-i18n="v3_security_f2">Pen-test agents</span></li>
+              <li><span class="drw__stepn">03</span><span data-i18n="v3_security_f3">Exploits found</span></li>
+              <li><span class="drw__stepn">04</span><span data-i18n="v3_security_f4">Permanent fix</span></li>
+              <li><span class="drw__stepn">05</span><span data-i18n="v3_security_f5">Re-test & brief</span></li>
               </ol>
-              <p class="drw__own" data-i18n="v3_security_own">Written PDF report of every finding, severity, and exact fix status.</p>
+              <p class="drw__own" data-i18n="v3_security_own">Closed holes, re-test verification, and a full written report of every finding, fix, and scope.</p>
             </div>
           </article>
         </div>
@@ -980,7 +1217,7 @@
             <h2 data-i18n="int_title">You already use AI. It just isn't doing the work yet.</h2>
             <p class="lead mt-3" data-i18n="int_desc">Most businesses here already have AI in the building: a chat window, a few subscriptions, someone pasting things in between tasks. It saves minutes and costs hours, and you are still paying for it. The problem is rarely the model. It is that nothing is connected to your systems, and nobody has set it up for your work.</p>
           </div>
-          <p class="lead" data-i18n="int_answer">That is what I build. An agent connected to the tools you already run, set up for your work, and finished enough that your team can simply use it. No rebuild, and nothing new to learn.</p>
+          <p class="lead" data-i18n="int_answer">That is what I build. An agent connected to the tools you already run, set up for your work, and built to get better over time as stronger, cheaper models arrive. No rebuild, and nothing new to learn.</p>
         </div>
 
         <div class="stack">
@@ -1091,13 +1328,13 @@
         <div class="sec__head">
           <span class="sec__eyebrow"><span class="sec__mark" aria-hidden="true"></span><span data-i18n="sec_eyebrow">Cyber security</span><span class="sec__new" data-i18n="sec_new">New service</span></span>
           <div class="sec__statement">
-            <h2 class="sec__title" id="secTitle" data-i18n="sec_title">I look for the holes in your systems, and I help you close them.</h2>
+            <h2 class="sec__title" id="secTitle" data-i18n="sec_title">Offensive AI pen-testing, used defensively — and I actually close the holes.</h2>
             <div class="sec__actions">
               <a class="btn btn--primary btn--lg" href="services.html#security" data-i18n="sec_link">See what goes into the test</a>
               <a class="btn btn--ghost btn--lg" href="contact.html" data-i18n="hero_cta2">Contact me</a>
             </div>
           </div>
-          <p class="lead sec__lead" data-i18n="sec_desc">Most small companies never get a security test, because a traditional one costs more than the systems it checks. It usually costs 1,500–2,000 DKK excl. VAT, which covers the test with my own bots and the written report. Small, non-critical findings, and critical ones that are quick to fix, I usually fix for free. Anything bigger or harder to fix I do not do myself: I help you put the report together, brief the right security firm, and make sure you are not overcharged.</p>
+          <p class="lead sec__lead" data-i18n="sec_desc">AI has democratized offensive penetration testing — bad actors already run automated agents against small businesses every day. Before, testing your own defences meant hiring white-hat hackers for 40,000+ DKK. I run offensive penetration agents defensively on my own local open-source models to audit your entire exposed stack for 1,500–2,000 DKK excl. VAT. And it is not just a report: in 99% of cases, the real holes are straightforward misconfigurations or exploits that I patch permanently and re-test. If your company is larger and we uncover something deeply complex, I document it properly — exact steps, severity, and scope — so you can hand it straight to security specialists without being overcharged.</p>
         </div>
 
         <figure class="sec__fig">
@@ -1110,46 +1347,46 @@
             </li>
             <li class="sec__step">
               <svg class="sec__glyph" viewBox="0 0 48 36" aria-hidden="true" focusable="false"><defs><linearGradient id="sg2_g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7c5cfc"/><stop offset="1" stop-color="#38bdf8"/></linearGradient><linearGradient id="sg2_gt" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#38bdf8"/><stop offset="1" stop-color="#2dd4bf"/></linearGradient><linearGradient id="sg2_c" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="var(--svg-card-top)" stop-opacity="0.95"/><stop offset="1" stop-color="var(--svg-card-bot)" stop-opacity="0.95"/></linearGradient></defs><rect x="1.5" y="1.5" width="45" height="33" rx="8" fill="url(#sg2_c)" stroke="rgba(124,92,252,0.48)" stroke-width="1.2"/><path d="M11 10 L31 18 M11 18 L31 18 M11 26 L31 18" stroke="url(#sg2_g)" stroke-opacity="0.55" stroke-width="1.2" stroke-dasharray="2 2"/><circle cx="10" cy="10" r="2.5" fill="rgba(56,189,248,0.22)" stroke="#38bdf8" stroke-width="1.2"/><circle cx="10" cy="18" r="2.5" fill="rgba(124,92,252,0.22)" stroke="#7c5cfc" stroke-width="1.2"/><circle cx="10" cy="26" r="2.5" fill="rgba(56,189,248,0.22)" stroke="#38bdf8" stroke-width="1.2"/><circle cx="33" cy="18" r="6.5" fill="rgba(124,92,252,0.16)" stroke="url(#sg2_g)" stroke-width="1.3"/><circle cx="33" cy="18" r="2.6" fill="#7c5cfc"><animate attributeName="r" values="2.2;3.6;2.2" dur="2.2s" repeatCount="indefinite"/></circle></svg>
-              <strong class="sec__name" data-i18n="sec_s2">Bot swarm</strong>
-              <span class="sec__sub" data-i18n="sec_s2_sub">each bot has one job</span>
+              <strong class="sec__name" data-i18n="sec_s2">Pen-test agents</strong>
+              <span class="sec__sub" data-i18n="sec_s2_sub">offensive AI checks run defensively</span>
             </li>
             <li class="sec__step">
               <svg class="sec__glyph" viewBox="0 0 48 36" aria-hidden="true" focusable="false"><defs><linearGradient id="sg3_g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7c5cfc"/><stop offset="1" stop-color="#38bdf8"/></linearGradient><linearGradient id="sg3_gt" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#38bdf8"/><stop offset="1" stop-color="#2dd4bf"/></linearGradient><linearGradient id="sg3_c" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="var(--svg-card-top)" stop-opacity="0.95"/><stop offset="1" stop-color="var(--svg-card-bot)" stop-opacity="0.95"/></linearGradient></defs><rect x="1.5" y="1.5" width="45" height="33" rx="8" fill="url(#sg3_c)" stroke="rgba(251,113,133,0.48)" stroke-width="1.2"/><circle cx="24" cy="18" r="10.5" fill="none" stroke="var(--line-2)" stroke-width="1" stroke-dasharray="2 2"/><circle cx="24" cy="18" r="5.5" fill="rgba(251,113,133,0.14)" stroke="#fb7185" stroke-width="1.2"/><path d="M24 5.5 V9 M24 27 V30.5 M11.5 18 H15 M33 18 H36.5" stroke="var(--text-3)" stroke-width="1.1" stroke-linecap="round"/><circle cx="24" cy="18" r="2.4" fill="#fb7185"><animate attributeName="r" values="2.0;3.6;2.0" dur="2s" repeatCount="indefinite"/></circle></svg>
               <strong class="sec__name" data-i18n="sec_s3">Findings</strong>
-              <span class="sec__sub" data-i18n="sec_s3_sub">what is open, and how bad</span>
+              <span class="sec__sub" data-i18n="sec_s3_sub">real exploits & open holes, ranked</span>
             </li>
             <li class="sec__step">
               <svg class="sec__glyph" viewBox="0 0 48 36" aria-hidden="true" focusable="false"><defs><linearGradient id="sg4_g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7c5cfc"/><stop offset="1" stop-color="#38bdf8"/></linearGradient><linearGradient id="sg4_gt" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#38bdf8"/><stop offset="1" stop-color="#2dd4bf"/></linearGradient><linearGradient id="sg4_c" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="var(--svg-card-top)" stop-opacity="0.95"/><stop offset="1" stop-color="var(--svg-card-bot)" stop-opacity="0.95"/></linearGradient></defs><rect x="1.5" y="1.5" width="45" height="33" rx="8" fill="url(#sg4_c)" stroke="rgba(168,144,255,0.46)" stroke-width="1.2"/><path d="M14 7h14l6 6v16H14z" fill="rgba(124,92,252,0.10)" stroke="url(#sg4_g)" stroke-width="1.2" stroke-linejoin="round"/><path d="M28 7v6h6" fill="none" stroke="#38bdf8" stroke-width="1.1" stroke-linejoin="round"/><line x1="18" y1="16.5" x2="29" y2="16.5" stroke="#fb7185" stroke-width="1.8" stroke-linecap="round"/><line x1="18" y1="21" x2="27" y2="21" stroke="#a890ff" stroke-width="1.8" stroke-linecap="round"/><line x1="18" y1="25.5" x2="24" y2="25.5" stroke="#38bdf8" stroke-width="1.8" stroke-linecap="round"/></svg>
-              <strong class="sec__name" data-i18n="sec_s4">Written report</strong>
-              <span class="sec__sub" data-i18n="sec_s4_sub">everything I found</span>
+              <strong class="sec__name" data-i18n="sec_s4">Permanent fixes</strong>
+              <span class="sec__sub" data-i18n="sec_s4_sub">99% of issues patched directly</span>
             </li>
             <li class="sec__step">
               <svg class="sec__glyph" viewBox="0 0 48 36" aria-hidden="true" focusable="false"><defs><linearGradient id="sg5_g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7c5cfc"/><stop offset="1" stop-color="#38bdf8"/></linearGradient><linearGradient id="sg5_gt" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#38bdf8"/><stop offset="1" stop-color="#2dd4bf"/></linearGradient><linearGradient id="sg5_c" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="var(--svg-card-top)" stop-opacity="0.95"/><stop offset="1" stop-color="var(--svg-card-bot)" stop-opacity="0.95"/></linearGradient></defs><rect x="1.5" y="1.5" width="45" height="33" rx="8" fill="url(#sg5_c)" stroke="rgba(45,212,191,0.52)" stroke-width="1.2"/><path d="M24 6.5 L34.5 10.5 V18.5 C34.5 24.5 29.8 28.4 24 30.2 C18.2 28.4 13.5 24.5 13.5 18.5 V10.5 Z" fill="rgba(45,212,191,0.16)" stroke="url(#sg5_gt)" stroke-width="1.4" stroke-linejoin="round"/><path d="M19.5 18.5 l3.2 3.2 6.2-6.6" fill="none" stroke="#2dd4bf" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-              <strong class="sec__name" data-i18n="sec_s5">Fixes</strong>
-              <span class="sec__sub" data-i18n="sec_s5_sub">small ones I fix, the rest goes to a firm</span>
+              <strong class="sec__name" data-i18n="sec_s5">Re-test & handoff</strong>
+              <span class="sec__sub" data-i18n="sec_s5_sub">verified closed, or documented for specialists</span>
             </li>
           </ol>
           <p class="sec__loop"><span data-i18n="sec_loop">Fixed, then tested again</span></p>
           <!-- Caption source: Imperva (Thales) 2026 Bad Bot Report, full-year 2025 data, https://www.imperva.com/bad-bot-report/ -->
           <figcaption class="sec__cap"><span data-i18n="sec_cap">Bots are now more than half of all web traffic: 53% in 2025, up from 51% the year before.</span><a class="sec__ref" href="https://www.imperva.com/bad-bot-report/" target="_blank" rel="noopener noreferrer" aria-label="Source: Imperva 2026 Bad Bot Report" data-i18n-aria="sec_src_aria">1</a></figcaption>
           <p class="sec__refer">
-            <span class="sec__label" data-i18n="sec_refer_label">When it is more than a quick fix</span>
-            <span data-i18n="sec_refer">Anything bigger or harder to fix I do not do myself. I help you put the report together, brief the right security firm, and make sure you are not overcharged.</span>
+            <span class="sec__label" data-i18n="sec_refer_label">When a larger system needs specialists</span>
+            <span data-i18n="sec_refer">For 99% of small-business findings, I apply a permanent fix and verify it closed. If a larger company has a deep architectural flaw outside that scope, I do not bluff: I write a clean technical handoff so specialist security engineers can fix it fast without overcharging you.</span>
           </p>
         </figure>
 
         <div class="sec__why">
           <div class="sec__point">
-            <span class="sec__label" data-i18n="sec_w1_label">Bots do the checking</span>
-            <p data-i18n="sec_w1">The same checks run every time, on every part of your systems. Nothing is skipped because someone was busy.</p>
+            <span class="sec__label" data-i18n="sec_w1_label">White-hat rigor at small-business cost</span>
+            <p data-i18n="sec_w1">Offensive AI agents probe every exposed surface with the same methods bad actors use — no 40,000 DKK consultancy retainer, and nothing skipped because someone was busy.</p>
           </div>
           <div class="sec__point">
-            <span class="sec__label" data-i18n="sec_w2_label">Nothing leaves my machines</span>
-            <p data-i18n="sec_w2">The models that read the results are open source and run on my own machines. Details of your systems are not sent to a third-party AI service.</p>
+            <span class="sec__label" data-i18n="sec_w2_label">Local open-source models only</span>
+            <p data-i18n="sec_w2">Every model that audits your systems is open source and runs on my own machines. Your vulnerabilities and system details never touch a third-party cloud AI.</p>
           </div>
           <div class="sec__point">
-            <span class="sec__label" data-i18n="sec_w3_label">You see everything</span>
-            <p data-i18n="sec_w3">Every finding goes in the report, with what it means and how to fix it, and what was not checked. You decide what gets fixed.</p>
+            <span class="sec__label" data-i18n="sec_w3_label">Permanent fixes, not just a PDF</span>
+            <p data-i18n="sec_w3">A report alone leaves the door open. I permanently patch the 99% of trivial and common holes, re-test to prove they are sealed, and give you full documentation of every finding and what was tested.</p>
           </div>
 
 
@@ -1469,7 +1706,7 @@
 
   <nav class="spine" aria-label="Sections" data-i18n-aria="spine_label" data-spine></nav>
 
-  <script src="assets/i18n.js?v=20261222i"></script>
+  <script src="assets/i18n.js?v=20261222j"></script>
   <script>
     // This preview has one theme only, so pin the stored preference before app.js reads it.
     try { localStorage.setItem("bn-theme", "dark"); } catch (e) {}
