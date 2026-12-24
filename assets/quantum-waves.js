@@ -80,6 +80,7 @@
     let fieldImg = null, fieldData = null;
 
     let mouseX = 0.5, mouseY = 0.5;
+    let smoothX = 0.5, smoothY = 0.5;
     let time = 0;
     let scrollP = 0;
     let visible = true;
@@ -88,7 +89,7 @@
     let lastTs = 0;
 
     // Tunneling state
-    const packets = [{ x: 0.1, age: 0, sigma: 0.05, k: 42 }];
+    const packets = [{ x: 0.08, age: 0, sigma: 0.075, k: 16 }];
 
     function resize() {
       const rect = canvas.getBoundingClientRect();
@@ -149,12 +150,18 @@
     // sources far left so the fringes sweep the whole viewport, slower and wider
     // than the section field, and the pointer modulates the relative phase.
     function renderCoherent() {
-      const x1 = 0.16 * fieldW;
-      const sep = fieldH * (0.14 + 0.035 * Math.sin(time * 0.35));
+      // Smooth Apple-like pointer easing across the entire hero width & height
+      smoothX += (mouseX - smoothX) * 0.085;
+      smoothY += (mouseY - smoothY) * 0.085;
+
+      // Full X-axis range shifts both emitter focal point and phase across multiple fringes;
+      // Y-axis gently opens or tightens the twin-source separation.
+      const x1 = fieldW * (0.10 + smoothX * 0.34);
+      const sep = fieldH * (0.09 + smoothY * 0.16 + 0.025 * Math.sin(time * 0.32));
       const y1 = fieldH * 0.5 - sep;
       const y2 = fieldH * 0.5 + sep;
-      const phi = (mouseX - 0.5) * Math.PI * 2.5 + time * 0.25;
-      const k = 0.23, omega = 2.0;
+      const phi = (smoothX - 0.5) * Math.PI * 5.5 + time * 0.20;
+      const k = 0.22, omega = 1.75;
       let idx = 0;
 
       for (let y = 0; y < fieldH; y++) {
@@ -163,13 +170,10 @@
           const dx = x - x1;
           const r1 = Math.sqrt(dx * dx + dy1 * dy1) + 1e-3;
           const r2 = Math.sqrt(dx * dx + dy2 * dy2) + 1e-3;
-          const a1 = Math.sin(k * r1 - omega * time) / Math.pow(r1 * 0.055 + 1, 0.55);
-          const a2 = Math.sin(k * r2 - omega * time + phi) / Math.pow(r2 * 0.055 + 1, 0.55);
+          const a1 = Math.sin(k * r1 - omega * time) / Math.pow(r1 * 0.052 + 1, 0.55);
+          const a2 = Math.sin(k * r2 - omega * time + phi) / Math.pow(r2 * 0.052 + 1, 0.55);
           const amp = (a1 + a2) * 0.5;
           const intensity = Math.min(1, amp * amp * 1.55) * gain;
-          // The artifact mixes purple to cyan by path difference and scales the
-          // colour directly by intensity. The shared glow curve used by the
-          // section fields dims this mode to a smudge, so it is not used here.
           const m = Math.max(0, Math.min(1, mix + (r1 - r2) * 0.018));
           if (isLight()) {
             const a = Math.min(0.55, intensity * 0.52);
@@ -260,72 +264,106 @@
     }
 
     function renderTunneling(dt) {
-      ctx.fillStyle = isLight() ? '#f5f6fb' : '#0b0d17';
+      const light = isLight();
+      ctx.fillStyle = light ? '#f5f6fb' : '#0b0d17';
       ctx.fillRect(0, 0, W, H);
 
-      const bx1 = W * 0.48;
-      const bWidth = Math.max(20, W * 0.055);
-      const centerY = H / 2;
+      const bx1 = W * 0.49;
+      const bWidth = Math.max(18, W * 0.048);
+      const centerY = H * 0.52;
 
-      // Glass barrier
-      const bGrad = ctx.createLinearGradient(bx1, 0, bx1 + bWidth, H);
-      bGrad.addColorStop(0, 'rgba(124, 92, 252, 0.16)');
-      bGrad.addColorStop(0.5, 'rgba(56, 189, 248, 0.10)');
-      bGrad.addColorStop(1, 'rgba(124, 92, 252, 0.20)');
+      // Subtle, whisper-quiet Apple-style frosted glass barrier
+      const bGrad = ctx.createLinearGradient(bx1, H * 0.16, bx1 + bWidth, H * 0.84);
+      bGrad.addColorStop(0, light ? 'rgba(104, 70, 240, 0.06)' : 'rgba(124, 92, 252, 0.10)');
+      bGrad.addColorStop(0.5, light ? 'rgba(2, 132, 199, 0.05)' : 'rgba(56, 189, 248, 0.07)');
+      bGrad.addColorStop(1, light ? 'rgba(104, 70, 240, 0.06)' : 'rgba(124, 92, 252, 0.10)');
       ctx.fillStyle = bGrad;
-      ctx.fillRect(bx1, H * 0.12, bWidth, H * 0.76);
-      ctx.strokeStyle = 'rgba(124, 92, 252, 0.42)';
+      ctx.beginPath();
+      if (ctx.roundRect) ctx.roundRect(bx1, H * 0.16, bWidth, H * 0.68, 8);
+      else ctx.rect(bx1, H * 0.16, bWidth, H * 0.68);
+      ctx.fill();
+      ctx.strokeStyle = light ? 'rgba(104, 70, 240, 0.18)' : 'rgba(148, 163, 184, 0.18)';
       ctx.lineWidth = 1;
-      ctx.strokeRect(bx1, H * 0.12, bWidth, H * 0.76);
+      ctx.stroke();
 
-      if (packets[packets.length - 1].age > 3.6 && packets.length < 2) {
-        packets.push({ x: 0.06, age: 0, sigma: 0.05, k: 42 });
+      // Quiet baseline reference hairline
+      ctx.strokeStyle = light ? 'rgba(15, 23, 42, 0.05)' : 'rgba(255, 255, 255, 0.05)';
+      ctx.lineWidth = 1;
+      ctx.beginPath();
+      ctx.moveTo(0, centerY);
+      ctx.lineTo(W, centerY);
+      ctx.stroke();
+
+      // Gentle, unhurried packet cadence
+      if (packets[packets.length - 1].age > 6.2 && packets.length < 2) {
+        packets.push({ x: 0.04, age: 0, sigma: 0.075, k: 16 });
       }
 
-      const barrierNorm = 0.48;
+      const barrierNorm = 0.49;
       const bwNorm = bWidth / W;
-      const tAmp = Math.min(0.85, Math.max(0.2, Math.exp(-v0 * 1.4)));
-      const rAmp = Math.sqrt(Math.max(0.08, 1 - tAmp * tAmp));
-      const samples = W < 640 ? 160 : 280;
+      const tAmp = Math.min(0.82, Math.max(0.24, Math.exp(-v0 * 1.25)));
+      const rAmp = Math.sqrt(Math.max(0.08, 1 - tAmp * tAmp)) * 0.62;
+      const samples = W < 640 ? 140 : 240;
 
       for (let i = packets.length - 1; i >= 0; i--) {
         const p = packets[i];
         p.age += dt * speed;
-        p.x += dt * speed * 0.16;
+        p.x += dt * speed * 0.082;
 
-        const sigmaPx = p.sigma * W * (1 + p.age * 0.07);
-        ctx.beginPath();
+        const sigmaPx = p.sigma * W * (1 + p.age * 0.045);
+        const pts = [];
         for (let s = 0; s <= samples; s++) {
           const xn = s / samples;
           const x = xn * W;
           let amp = 0;
           if (xn < barrierNorm) {
             const dInc = (xn - p.x) * W;
-            amp += Math.exp(-(dInc * dInc) / (2 * sigmaPx * sigmaPx)) * Math.cos(p.k * xn - time * 9.0);
+            amp += Math.exp(-(dInc * dInc) / (2 * sigmaPx * sigmaPx)) * Math.cos(p.k * xn - time * 2.2);
             const dRefl = (xn - (2 * barrierNorm - p.x)) * W;
-            amp -= rAmp * Math.exp(-(dRefl * dRefl) / (2 * sigmaPx * sigmaPx)) * Math.cos(-p.k * xn - time * 9.0);
+            amp -= rAmp * Math.exp(-(dRefl * dRefl) / (2 * sigmaPx * sigmaPx)) * Math.cos(-p.k * xn - time * 2.2);
           } else if (xn <= barrierNorm + bwNorm) {
             const local = (xn - barrierNorm) / bwNorm;
             const dEdge = (barrierNorm - p.x) * W;
-            amp += Math.exp(-(dEdge * dEdge) / (2 * sigmaPx * sigmaPx)) * Math.exp(-local * 2.2 * v0) * Math.cos(p.k * barrierNorm - time * 9.0);
+            amp += Math.exp(-(dEdge * dEdge) / (2 * sigmaPx * sigmaPx)) * Math.exp(-local * 1.9 * v0) * Math.cos(p.k * barrierNorm - time * 2.2);
           } else {
             const dTrans = (xn - p.x) * W;
-            amp += tAmp * Math.exp(-(dTrans * dTrans) / (2 * sigmaPx * sigmaPx)) * Math.cos(p.k * xn - time * 9.0);
+            amp += tAmp * Math.exp(-(dTrans * dTrans) / (2 * sigmaPx * sigmaPx)) * Math.cos(p.k * xn - time * 2.2);
           }
-          const y = centerY - amp * (H * 0.34) * gain;
-          if (s === 0) ctx.moveTo(x, y);
-          else ctx.lineTo(x, y);
+          const y = centerY - amp * (H * 0.21) * gain;
+          pts.push([x, y]);
         }
 
         const wg = ctx.createLinearGradient(0, centerY, W, centerY);
-        wg.addColorStop(0, '#7c5cfc');
-        wg.addColorStop(0.5, '#38bdf8');
-        wg.addColorStop(1, '#7c5cfc');
+        wg.addColorStop(0, light ? 'rgba(104, 70, 240, 0.0)' : 'rgba(124, 92, 252, 0.0)');
+        wg.addColorStop(0.18, light ? 'rgba(104, 70, 240, 0.55)' : 'rgba(124, 92, 252, 0.72)');
+        wg.addColorStop(0.50, light ? 'rgba(14, 165, 233, 0.65)' : 'rgba(56, 189, 248, 0.85)');
+        wg.addColorStop(0.82, light ? 'rgba(13, 148, 136, 0.52)' : 'rgba(45, 212, 191, 0.68)');
+        wg.addColorStop(1, light ? 'rgba(13, 148, 136, 0.0)' : 'rgba(45, 212, 191, 0.0)');
+
+        // Soft luminous ambient halo stroke
+        ctx.save();
+        ctx.beginPath();
+        ctx.moveTo(pts[0][0], pts[0][1]);
+        for (let j = 1; j < pts.length - 1; j++) {
+          const xc = (pts[j][0] + pts[j + 1][0]) * 0.5;
+          const yc = (pts[j][1] + pts[j + 1][1]) * 0.5;
+          ctx.quadraticCurveTo(pts[j][0], pts[j][1], xc, yc);
+        }
         ctx.strokeStyle = wg;
-        ctx.lineWidth = 2;
+        ctx.lineWidth = 6;
+        ctx.globalAlpha = light ? 0.14 : 0.20;
         ctx.stroke();
 
-        if (p.age > 9.0) packets.splice(i, 1);
+        // Crisp hairline primary ribbon
+        ctx.lineWidth = 1.6;
+        ctx.globalAlpha = light ? 0.75 : 0.88;
+        ctx.stroke();
+        ctx.restore();
+
+        if (p.x > 1.32) {
+          packets.splice(i, 1);
+          if (packets.length === 0) packets.push({ x: 0.04, age: 0, sigma: 0.075, k: 16 });
+        }
       }
     }
 
