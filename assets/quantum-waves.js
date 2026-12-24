@@ -89,7 +89,7 @@
     let lastTs = 0;
 
     // Tunneling state
-    const packet = { x: -0.20, dir: 1, wait: 0, sigma: 0.10, k: 9 };
+    const packet = { x: -0.36, dir: 1, sigma: 0.09, k: 11 };
 
     function resize() {
       const rect = canvas.getBoundingClientRect();
@@ -292,24 +292,16 @@
       ctx.lineTo(W, centerY);
       ctx.stroke();
 
-      // Single boomerang packet: glides completely off-screen, pauses briefly, then returns
-      if (packet.wait > 0) {
-        packet.wait -= dt;
-        return;
-      }
+      // True continuous boomerang: glides completely off-screen (> 4*sigma beyond edges),
+      // reverses smoothly while invisible off-screen (zero teleport, zero pop-in).
+      packet.x += packet.dir * dt * speed * 0.115;
 
-      packet.x += packet.dir * dt * speed * 0.048;
-
-      if (packet.dir === 1 && packet.x > 1.28) {
+      if (packet.dir === 1 && packet.x >= 1.38) {
+        packet.x = 1.38;
         packet.dir = -1;
-        packet.x = 1.26;
-        packet.wait = 0.8;
-        return;
-      } else if (packet.dir === -1 && packet.x < -0.28) {
+      } else if (packet.dir === -1 && packet.x <= -0.38) {
+        packet.x = -0.38;
         packet.dir = 1;
-        packet.x = -0.26;
-        packet.wait = 0.8;
-        return;
       }
 
       const barrierLeft = 0.48;
@@ -331,35 +323,35 @@
           // Left -> Right
           if (xn < barrierLeft) {
             const dInc = (xn - packet.x) * W;
-            amp += Math.exp(-(dInc * dInc) / (2 * sigmaPx * sigmaPx)) * Math.cos(packet.k * xn - time * 0.85);
+            amp += Math.exp(-(dInc * dInc) / (2 * sigmaPx * sigmaPx)) * Math.cos(packet.k * xn - time * 1.15);
             const dRefl = (xn - (2 * barrierLeft - packet.x)) * W;
-            amp -= rAmp * Math.exp(-(dRefl * dRefl) / (2 * sigmaPx * sigmaPx)) * Math.cos(-packet.k * xn - time * 0.85);
+            amp -= rAmp * Math.exp(-(dRefl * dRefl) / (2 * sigmaPx * sigmaPx)) * Math.cos(-packet.k * xn - time * 1.15);
           } else if (xn <= barrierRight) {
             const local = (xn - barrierLeft) / bwNorm;
             const dEdge = (barrierLeft - packet.x) * W;
-            amp += Math.exp(-(dEdge * dEdge) / (2 * sigmaPx * sigmaPx)) * Math.exp(-local * 1.8 * v0) * Math.cos(packet.k * barrierLeft - time * 0.85);
+            amp += Math.exp(-(dEdge * dEdge) / (2 * sigmaPx * sigmaPx)) * Math.exp(-local * 1.8 * v0) * Math.cos(packet.k * barrierLeft - time * 1.15);
           } else {
             const dTrans = (xn - packet.x) * W;
-            amp += tAmp * Math.exp(-(dTrans * dTrans) / (2 * sigmaPx * sigmaPx)) * Math.cos(packet.k * xn - time * 0.85);
+            amp += tAmp * Math.exp(-(dTrans * dTrans) / (2 * sigmaPx * sigmaPx)) * Math.cos(packet.k * xn - time * 1.15);
           }
         } else {
           // Right -> Left (symmetric boomerang return!)
           if (xn > barrierRight) {
             const dInc = (xn - packet.x) * W;
-            amp += Math.exp(-(dInc * dInc) / (2 * sigmaPx * sigmaPx)) * Math.cos(-packet.k * xn - time * 0.85);
+            amp += Math.exp(-(dInc * dInc) / (2 * sigmaPx * sigmaPx)) * Math.cos(-packet.k * xn - time * 1.15);
             const dRefl = (xn - (2 * barrierRight - packet.x)) * W;
-            amp -= rAmp * Math.exp(-(dRefl * dRefl) / (2 * sigmaPx * sigmaPx)) * Math.cos(packet.k * xn - time * 0.85);
+            amp -= rAmp * Math.exp(-(dRefl * dRefl) / (2 * sigmaPx * sigmaPx)) * Math.cos(packet.k * xn - time * 1.15);
           } else if (xn >= barrierLeft) {
             const local = (barrierRight - xn) / bwNorm;
             const dEdge = (barrierRight - packet.x) * W;
-            amp += Math.exp(-(dEdge * dEdge) / (2 * sigmaPx * sigmaPx)) * Math.exp(-local * 1.8 * v0) * Math.cos(-packet.k * barrierRight - time * 0.85);
+            amp += Math.exp(-(dEdge * dEdge) / (2 * sigmaPx * sigmaPx)) * Math.exp(-local * 1.8 * v0) * Math.cos(-packet.k * barrierRight - time * 1.15);
           } else {
             const dTrans = (xn - packet.x) * W;
-            amp += tAmp * Math.exp(-(dTrans * dTrans) / (2 * sigmaPx * sigmaPx)) * Math.cos(-packet.k * xn - time * 0.85);
+            amp += tAmp * Math.exp(-(dTrans * dTrans) / (2 * sigmaPx * sigmaPx)) * Math.cos(-packet.k * xn - time * 1.15);
           }
         }
 
-        const y = centerY - amp * (H * 0.13) * gain;
+        const y = centerY - amp * (H * 0.15) * gain;
         pts.push([x, y]);
       }
 
