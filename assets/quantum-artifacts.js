@@ -29,9 +29,17 @@
     var canvas = wrap.querySelector('canvas');
     if (!canvas) return null;
     var ctx = canvas.getContext('2d');
-    var w = 0, h = 0, raf = null, t0 = performance.now();
-    var packets = [{ x: 0.08, t: 0 }];
+    var w = 0, h = 0, raf = null, lastTs = 0;
     var state = { visible: true, paused: false };
+
+    // Single continuous off-screen boomerang packet:
+    // Glides completely off-screen (-0.36 .. +1.36, > 4*sigma outside viewport),
+    // reverses smoothly while invisible off-screen — zero teleport, zero pop-in.
+    var pkt = { x: -0.36, dir: 1, sigma: 0.082, k: 18, phase: 0 };
+
+    function isLight() {
+      return document.documentElement.getAttribute('data-theme') === 'light';
+    }
 
     function resize() {
       var rect = wrap.getBoundingClientRect();
@@ -42,80 +50,148 @@
       canvas.height = h;
     }
 
-    wrap.addEventListener('click', function (e) {
-      var rect = wrap.getBoundingClientRect();
-      var u = Math.max(0.02, Math.min(0.42, (e.clientX - rect.left) / rect.width));
-      packets.push({ x: u, t: (performance.now() - t0) * 0.001 });
-      if (packets.length > 5) packets.shift();
-      if (reduced()) draw((performance.now() - t0) * 0.001);
-    });
     global.addEventListener('resize', resize, { passive: true });
 
-    function draw(t) {
+    function draw() {
+      var light = isLight();
       ctx.clearRect(0, 0, w, h);
-      var midY = h * 0.5, bx = w * 0.52, bw = Math.max(14, w * 0.032), bh = h * 0.78;
+      var midY = h * 0.5;
+      var bLeft = 0.485, bWidthN = 0.030, bRight = bLeft + bWidthN;
+      var bx = w * bLeft, bw = Math.max(12, w * bWidthN), bh = h * 0.72;
 
-      ctx.strokeStyle = 'rgba(255, 255, 255, 0.06)';
+      // Quiet baseline reference hairline
+      ctx.strokeStyle = light ? 'rgba(15, 23, 42, 0.07)' : 'rgba(255, 255, 255, 0.06)';
       ctx.lineWidth = 1;
       ctx.beginPath();
       ctx.moveTo(0, midY);
       ctx.lineTo(w, midY);
       ctx.stroke();
 
-      ctx.fillStyle = 'rgba(124, 92, 252, 0.14)';
-      ctx.strokeStyle = 'rgba(56, 189, 248, 0.4)';
-      ctx.fillRect(bx - bw * 0.5, midY - bh * 0.5, bw, bh);
-      ctx.strokeRect(bx - bw * 0.5, midY - bh * 0.5, bw, bh);
-
-      var samples = 260;
+      // Subtle Apple-style frosted glass barrier
+      var bGrad = ctx.createLinearGradient(bx, midY - bh * 0.5, bx + bw, midY + bh * 0.5);
+      bGrad.addColorStop(0, light ? 'rgba(104, 70, 240, 0.08)' : 'rgba(124, 92, 252, 0.11)');
+      bGrad.addColorStop(0.5, light ? 'rgba(2, 132, 199, 0.07)' : 'rgba(56, 189, 248, 0.09)');
+      bGrad.addColorStop(1, light ? 'rgba(104, 70, 240, 0.08)' : 'rgba(124, 92, 252, 0.11)');
+      ctx.fillStyle = bGrad;
+      ctx.strokeStyle = light ? 'rgba(104, 70, 240, 0.24)' : 'rgba(56, 189, 248, 0.26)';
       ctx.beginPath();
+      if (ctx.roundRect) ctx.roundRect(bx, midY - bh * 0.5, bw, bh, 6);
+      else ctx.rect(bx, midY - bh * 0.5, bw, bh);
+      ctx.fill();
+      ctx.stroke();
+
+      var samples = 240;
+      var sigma = pkt.sigma;
+      var k = pkt.k;
+      var dir = pkt.dir;
+      var c = pkt.x;
+      var ph = pkt.phase;
+      var tAmp = 0.56;
+      var rAmp = 0.34;
+      var pts = [];
+
       for (var i = 0; i <= samples; i++) {
-        var u = i / samples, x = u * w, yVal = 0;
-        for (var p = 0; p < packets.length; p++) {
-          var pk = packets[p], age = t - pk.t, center = pk.x + age * 0.22, sigma = 0.052;
-          if (u < 0.504) {
-            var inc = Math.exp(-Math.pow((u - center) / sigma, 2)) * Math.cos(95 * (u - center));
-            var refC = 1.008 - center;
-            var ref = center > 0.48
-              ? 0.58 * Math.exp(-Math.pow((u - refC) / sigma, 2)) * Math.cos(95 * (u - refC))
-              : 0;
-            yVal += inc + ref;
-          } else if (u <= 0.536) {
-            var ev = Math.exp(-30 * (u - 0.504));
-            var incAtB = Math.exp(-Math.pow((0.504 - center) / sigma, 2));
-            yVal += incAtB * ev * Math.cos(40 * (u - center));
+        var u = i / samples;
+        var x = u * w;
+        var yVal = 0;
+
+        if (dir === 1) {
+          // Left -> Right
+          if (u < bLeft) {
+            var dInc = (u - c) / sigma;
+            yVal += Math.exp(-dInc * dInc) * Math.cos(k * (u - c) - ph);
+            var refC = 2 * bLeft - c;
+            if (c > bLeft - sigma * 2.5) {
+              var dRef = (u - refC) / sigma;
+              yVal -= rAmp * Math.exp(-dRef * dRef) * Math.cos(-k * (u - refC) - ph);
+            }
+          } else if (u <= bRight) {
+            var local = (u - bLeft) / bWidthN;
+            var dB = (bLeft - c) / sigma;
+            yVal += Math.exp(-dB * dB) * Math.exp(-local * 1.45) * Math.cos(k * (bLeft - c) - ph);
           } else {
-            yVal += 0.4 * Math.exp(-Math.pow((u - center) / (sigma * 1.15), 2)) * Math.cos(95 * (u - center));
+            var dTr = (u - c) / (sigma * 1.08);
+            yVal += tAmp * Math.exp(-dTr * dTr) * Math.cos(k * (u - c) - ph);
+          }
+        } else {
+          // Right -> Left (symmetric boomerang return)
+          if (u > bRight) {
+            var dIncR = (u - c) / sigma;
+            yVal += Math.exp(-dIncR * dIncR) * Math.cos(-k * (u - c) - ph);
+            var refCR = 2 * bRight - c;
+            if (c < bRight + sigma * 2.5) {
+              var dRefR = (u - refCR) / sigma;
+              yVal -= rAmp * Math.exp(-dRefR * dRefR) * Math.cos(k * (u - refCR) - ph);
+            }
+          } else if (u >= bLeft) {
+            var localR = (bRight - u) / bWidthN;
+            var dBR = (bRight - c) / sigma;
+            yVal += Math.exp(-dBR * dBR) * Math.exp(-localR * 1.45) * Math.cos(-k * (bRight - c) - ph);
+          } else {
+            var dTrR = (u - c) / (sigma * 1.08);
+            yVal += tAmp * Math.exp(-dTrR * dTrR) * Math.cos(-k * (u - c) - ph);
           }
         }
-        var y = midY + yVal * h * 0.3;
-        if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+
+        pts.push([x, midY - yVal * h * 0.24]);
       }
 
       var grad = ctx.createLinearGradient(0, 0, w, 0);
-      grad.addColorStop(0, 'rgba(56, 189, 248, 0.9)');
-      grad.addColorStop(0.52, 'rgba(124, 92, 252, 0.95)');
-      grad.addColorStop(1, 'rgba(56, 189, 248, 0.72)');
+      grad.addColorStop(0, light ? 'rgba(104, 70, 240, 0.0)' : 'rgba(56, 189, 248, 0.0)');
+      grad.addColorStop(0.14, light ? 'rgba(104, 70, 240, 0.72)' : 'rgba(56, 189, 248, 0.80)');
+      grad.addColorStop(0.50, light ? 'rgba(14, 165, 233, 0.85)' : 'rgba(124, 92, 252, 0.90)');
+      grad.addColorStop(0.86, light ? 'rgba(13, 148, 136, 0.70)' : 'rgba(45, 212, 191, 0.76)');
+      grad.addColorStop(1, light ? 'rgba(13, 148, 136, 0.0)' : 'rgba(45, 212, 191, 0.0)');
+
+      ctx.save();
+      ctx.beginPath();
+      ctx.moveTo(pts[0][0], pts[0][1]);
+      for (var j = 1; j < pts.length - 1; j++) {
+        var xc = (pts[j][0] + pts[j + 1][0]) * 0.5;
+        var yc = (pts[j][1] + pts[j + 1][1]) * 0.5;
+        ctx.quadraticCurveTo(pts[j][0], pts[j][1], xc, yc);
+      }
       ctx.strokeStyle = grad;
-      ctx.lineWidth = Math.max(1.8, w * 0.0022);
+      ctx.lineWidth = Math.max(4, w * 0.005);
+      ctx.globalAlpha = light ? 0.12 : 0.18;
       ctx.stroke();
+
+      ctx.lineWidth = Math.max(1.4, w * 0.0016);
+      ctx.globalAlpha = light ? 0.78 : 0.88;
+      ctx.stroke();
+      ctx.restore();
     }
 
     function frame(now) {
-      var t = (now - t0) * 0.001;
-      draw(t);
-      if (t - packets[packets.length - 1].t > 4.6) {
-        packets.push({ x: 0.06, t: t });
-        if (packets.length > 4) packets.shift();
+      var dt = Math.min(0.05, (now - lastTs) * 0.001 || 0.016);
+      lastTs = now;
+
+      // Smooth continuous off-screen boomerang (~14s across screen, ~22s full sweep)
+      pkt.x += pkt.dir * dt * 0.085;
+      pkt.phase += dt * 1.35;
+
+      if (pkt.dir === 1 && pkt.x >= 1.36) {
+        pkt.x = 1.36;
+        pkt.dir = -1;
+      } else if (pkt.dir === -1 && pkt.x <= -0.36) {
+        pkt.x = -0.36;
+        pkt.dir = 1;
       }
+
+      draw();
       raf = requestAnimationFrame(frame);
     }
 
-    function start() { if (!raf && !state.paused && state.visible && !reduced()) raf = requestAnimationFrame(frame); }
+    function start() {
+      if (!raf && !state.paused && state.visible && !reduced()) {
+        lastTs = performance.now();
+        raf = requestAnimationFrame(frame);
+      }
+    }
     function stop() { if (raf) { cancelAnimationFrame(raf); raf = null; } }
 
     resize();
-    draw(0);
+    draw();
     observe(wrap, state, start, stop);
 
     var inst = {
