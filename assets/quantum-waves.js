@@ -89,7 +89,7 @@
     let lastTs = 0;
 
     // Tunneling state
-    const packets = [{ x: 0.08, age: 0, sigma: 0.105, k: 9 }];
+    const packet = { x: -0.20, dir: 1, wait: 0, sigma: 0.10, k: 9 };
 
     function resize() {
       const rect = canvas.getBoundingClientRect();
@@ -150,17 +150,15 @@
     // sources far left so the fringes sweep the whole viewport, slower and wider
     // than the section field, and the pointer modulates the relative phase.
     function renderCoherent() {
-      // Smooth Apple-like pointer easing across the entire hero width & height
-      smoothX += (mouseX - smoothX) * 0.085;
-      smoothY += (mouseY - smoothY) * 0.085;
+      // Smooth pointer easing; emitters stay completely stationary so the
+      // background never shifts around — mouseX ONLY modulates the diffraction pattern.
+      smoothX += (mouseX - smoothX) * 0.08;
 
-      // Full X-axis range shifts both emitter focal point and phase across multiple fringes;
-      // Y-axis gently opens or tightens the twin-source separation.
-      const x1 = fieldW * (0.10 + smoothX * 0.34);
-      const sep = fieldH * (0.09 + smoothY * 0.16 + 0.025 * Math.sin(time * 0.32));
+      const x1 = 0.16 * fieldW;
+      const sep = fieldH * (0.14 + 0.025 * Math.sin(time * 0.30));
       const y1 = fieldH * 0.5 - sep;
       const y2 = fieldH * 0.5 + sep;
-      const phi = (smoothX - 0.5) * Math.PI * 5.5 + time * 0.20;
+      const phi = (smoothX - 0.5) * Math.PI * 5.0 + time * 0.18;
       const k = 0.22, omega = 1.75;
       let idx = 0;
 
@@ -268,11 +266,11 @@
       ctx.fillStyle = light ? '#f5f6fb' : '#0b0d17';
       ctx.fillRect(0, 0, W, H);
 
-      const bx1 = W * 0.49;
-      const bWidth = Math.max(18, W * 0.048);
+      const bx1 = W * 0.48;
+      const bWidth = Math.max(18, W * 0.045);
       const centerY = H * 0.52;
 
-      // Subtle, whisper-quiet Apple-style frosted glass barrier
+      // Subtle Apple-style frosted glass barrier
       const bGrad = ctx.createLinearGradient(bx1, H * 0.16, bx1 + bWidth, H * 0.84);
       bGrad.addColorStop(0, light ? 'rgba(104, 70, 240, 0.06)' : 'rgba(124, 92, 252, 0.10)');
       bGrad.addColorStop(0.5, light ? 'rgba(2, 132, 199, 0.05)' : 'rgba(56, 189, 248, 0.07)');
@@ -294,77 +292,101 @@
       ctx.lineTo(W, centerY);
       ctx.stroke();
 
-      // Gentle, unhurried packet cadence
-      if (packets[packets.length - 1].age > 11.0 && packets.length < 2) {
-        packets.push({ x: 0.02, age: 0, sigma: 0.105, k: 9 });
+      // Single boomerang packet: glides completely off-screen, pauses briefly, then returns
+      if (packet.wait > 0) {
+        packet.wait -= dt;
+        return;
       }
 
-      const barrierNorm = 0.49;
+      packet.x += packet.dir * dt * speed * 0.048;
+
+      if (packet.dir === 1 && packet.x > 1.28) {
+        packet.dir = -1;
+        packet.x = 1.26;
+        packet.wait = 0.8;
+        return;
+      } else if (packet.dir === -1 && packet.x < -0.28) {
+        packet.dir = 1;
+        packet.x = -0.26;
+        packet.wait = 0.8;
+        return;
+      }
+
+      const barrierLeft = 0.48;
       const bwNorm = bWidth / W;
-      const tAmp = Math.min(0.82, Math.max(0.24, Math.exp(-v0 * 1.25)));
-      const rAmp = Math.sqrt(Math.max(0.08, 1 - tAmp * tAmp)) * 0.32;
+      const barrierRight = barrierLeft + bwNorm;
+      const tAmp = Math.min(0.82, Math.max(0.28, Math.exp(-v0 * 1.20)));
+      const rAmp = Math.sqrt(Math.max(0.08, 1 - tAmp * tAmp)) * 0.30;
       const samples = W < 640 ? 140 : 240;
+      const sigmaPx = packet.sigma * W;
+      const dir = packet.dir;
 
-      for (let i = packets.length - 1; i >= 0; i--) {
-        const p = packets[i];
-        p.age += dt * speed;
-        p.x += dt * speed * 0.036;
+      const pts = [];
+      for (let s = 0; s <= samples; s++) {
+        const xn = s / samples;
+        const x = xn * W;
+        let amp = 0;
 
-        const sigmaPx = p.sigma * W * (1 + p.age * 0.045);
-        const pts = [];
-        for (let s = 0; s <= samples; s++) {
-          const xn = s / samples;
-          const x = xn * W;
-          let amp = 0;
-          if (xn < barrierNorm) {
-            const dInc = (xn - p.x) * W;
-            amp += Math.exp(-(dInc * dInc) / (2 * sigmaPx * sigmaPx)) * Math.cos(p.k * xn - time * 0.85);
-            const dRefl = (xn - (2 * barrierNorm - p.x)) * W;
-            amp -= rAmp * Math.exp(-(dRefl * dRefl) / (2 * sigmaPx * sigmaPx)) * Math.cos(-p.k * xn - time * 0.85);
-          } else if (xn <= barrierNorm + bwNorm) {
-            const local = (xn - barrierNorm) / bwNorm;
-            const dEdge = (barrierNorm - p.x) * W;
-            amp += Math.exp(-(dEdge * dEdge) / (2 * sigmaPx * sigmaPx)) * Math.exp(-local * 1.9 * v0) * Math.cos(p.k * barrierNorm - time * 0.85);
+        if (dir === 1) {
+          // Left -> Right
+          if (xn < barrierLeft) {
+            const dInc = (xn - packet.x) * W;
+            amp += Math.exp(-(dInc * dInc) / (2 * sigmaPx * sigmaPx)) * Math.cos(packet.k * xn - time * 0.85);
+            const dRefl = (xn - (2 * barrierLeft - packet.x)) * W;
+            amp -= rAmp * Math.exp(-(dRefl * dRefl) / (2 * sigmaPx * sigmaPx)) * Math.cos(-packet.k * xn - time * 0.85);
+          } else if (xn <= barrierRight) {
+            const local = (xn - barrierLeft) / bwNorm;
+            const dEdge = (barrierLeft - packet.x) * W;
+            amp += Math.exp(-(dEdge * dEdge) / (2 * sigmaPx * sigmaPx)) * Math.exp(-local * 1.8 * v0) * Math.cos(packet.k * barrierLeft - time * 0.85);
           } else {
-            const dTrans = (xn - p.x) * W;
-            amp += tAmp * Math.exp(-(dTrans * dTrans) / (2 * sigmaPx * sigmaPx)) * Math.cos(p.k * xn - time * 0.85);
+            const dTrans = (xn - packet.x) * W;
+            amp += tAmp * Math.exp(-(dTrans * dTrans) / (2 * sigmaPx * sigmaPx)) * Math.cos(packet.k * xn - time * 0.85);
           }
-          const y = centerY - amp * (H * 0.13) * gain;
-          pts.push([x, y]);
+        } else {
+          // Right -> Left (symmetric boomerang return!)
+          if (xn > barrierRight) {
+            const dInc = (xn - packet.x) * W;
+            amp += Math.exp(-(dInc * dInc) / (2 * sigmaPx * sigmaPx)) * Math.cos(-packet.k * xn - time * 0.85);
+            const dRefl = (xn - (2 * barrierRight - packet.x)) * W;
+            amp -= rAmp * Math.exp(-(dRefl * dRefl) / (2 * sigmaPx * sigmaPx)) * Math.cos(packet.k * xn - time * 0.85);
+          } else if (xn >= barrierLeft) {
+            const local = (barrierRight - xn) / bwNorm;
+            const dEdge = (barrierRight - packet.x) * W;
+            amp += Math.exp(-(dEdge * dEdge) / (2 * sigmaPx * sigmaPx)) * Math.exp(-local * 1.8 * v0) * Math.cos(-packet.k * barrierRight - time * 0.85);
+          } else {
+            const dTrans = (xn - packet.x) * W;
+            amp += tAmp * Math.exp(-(dTrans * dTrans) / (2 * sigmaPx * sigmaPx)) * Math.cos(-packet.k * xn - time * 0.85);
+          }
         }
 
-        const wg = ctx.createLinearGradient(0, centerY, W, centerY);
-        wg.addColorStop(0, light ? 'rgba(104, 70, 240, 0.0)' : 'rgba(124, 92, 252, 0.0)');
-        wg.addColorStop(0.18, light ? 'rgba(104, 70, 240, 0.55)' : 'rgba(124, 92, 252, 0.72)');
-        wg.addColorStop(0.50, light ? 'rgba(14, 165, 233, 0.65)' : 'rgba(56, 189, 248, 0.85)');
-        wg.addColorStop(0.82, light ? 'rgba(13, 148, 136, 0.52)' : 'rgba(45, 212, 191, 0.68)');
-        wg.addColorStop(1, light ? 'rgba(13, 148, 136, 0.0)' : 'rgba(45, 212, 191, 0.0)');
-
-        // Soft luminous ambient halo stroke
-        ctx.save();
-        ctx.beginPath();
-        ctx.moveTo(pts[0][0], pts[0][1]);
-        for (let j = 1; j < pts.length - 1; j++) {
-          const xc = (pts[j][0] + pts[j + 1][0]) * 0.5;
-          const yc = (pts[j][1] + pts[j + 1][1]) * 0.5;
-          ctx.quadraticCurveTo(pts[j][0], pts[j][1], xc, yc);
-        }
-        ctx.strokeStyle = wg;
-        ctx.lineWidth = 5;
-        ctx.globalAlpha = light ? 0.10 : 0.15;
-        ctx.stroke();
-
-        // Crisp hairline primary ribbon
-        ctx.lineWidth = 1.4;
-        ctx.globalAlpha = light ? 0.62 : 0.74;
-        ctx.stroke();
-        ctx.restore();
-
-        if (p.x > 1.32) {
-          packets.splice(i, 1);
-          if (packets.length === 0) packets.push({ x: 0.02, age: 0, sigma: 0.105, k: 9 });
-        }
+        const y = centerY - amp * (H * 0.13) * gain;
+        pts.push([x, y]);
       }
+
+      const wg = ctx.createLinearGradient(0, centerY, W, centerY);
+      wg.addColorStop(0, light ? 'rgba(104, 70, 240, 0.0)' : 'rgba(124, 92, 252, 0.0)');
+      wg.addColorStop(0.16, light ? 'rgba(104, 70, 240, 0.55)' : 'rgba(124, 92, 252, 0.72)');
+      wg.addColorStop(0.50, light ? 'rgba(14, 165, 233, 0.65)' : 'rgba(56, 189, 248, 0.85)');
+      wg.addColorStop(0.84, light ? 'rgba(13, 148, 136, 0.52)' : 'rgba(45, 212, 191, 0.68)');
+      wg.addColorStop(1, light ? 'rgba(13, 148, 136, 0.0)' : 'rgba(45, 212, 191, 0.0)');
+
+      ctx.save();
+      ctx.beginPath();
+      ctx.moveTo(pts[0][0], pts[0][1]);
+      for (let j = 1; j < pts.length - 1; j++) {
+        const xc = (pts[j][0] + pts[j + 1][0]) * 0.5;
+        const yc = (pts[j][1] + pts[j + 1][1]) * 0.5;
+        ctx.quadraticCurveTo(pts[j][0], pts[j][1], xc, yc);
+      }
+      ctx.strokeStyle = wg;
+      ctx.lineWidth = 5;
+      ctx.globalAlpha = light ? 0.10 : 0.15;
+      ctx.stroke();
+
+      ctx.lineWidth = 1.4;
+      ctx.globalAlpha = light ? 0.62 : 0.74;
+      ctx.stroke();
+      ctx.restore();
     }
 
     function renderAharonovBohm() {
