@@ -89,7 +89,7 @@
     let lastTs = 0;
 
     // Tunneling state
-    const packets = [{ x: 0.08, age: 0, sigma: 0.075, k: 16 }];
+    const packets = [{ x: 0.08, age: 0, sigma: 0.105, k: 9 }];
 
     function resize() {
       const rect = canvas.getBoundingClientRect();
@@ -295,20 +295,20 @@
       ctx.stroke();
 
       // Gentle, unhurried packet cadence
-      if (packets[packets.length - 1].age > 6.2 && packets.length < 2) {
-        packets.push({ x: 0.04, age: 0, sigma: 0.075, k: 16 });
+      if (packets[packets.length - 1].age > 11.0 && packets.length < 2) {
+        packets.push({ x: 0.02, age: 0, sigma: 0.105, k: 9 });
       }
 
       const barrierNorm = 0.49;
       const bwNorm = bWidth / W;
       const tAmp = Math.min(0.82, Math.max(0.24, Math.exp(-v0 * 1.25)));
-      const rAmp = Math.sqrt(Math.max(0.08, 1 - tAmp * tAmp)) * 0.62;
+      const rAmp = Math.sqrt(Math.max(0.08, 1 - tAmp * tAmp)) * 0.32;
       const samples = W < 640 ? 140 : 240;
 
       for (let i = packets.length - 1; i >= 0; i--) {
         const p = packets[i];
         p.age += dt * speed;
-        p.x += dt * speed * 0.082;
+        p.x += dt * speed * 0.036;
 
         const sigmaPx = p.sigma * W * (1 + p.age * 0.045);
         const pts = [];
@@ -318,18 +318,18 @@
           let amp = 0;
           if (xn < barrierNorm) {
             const dInc = (xn - p.x) * W;
-            amp += Math.exp(-(dInc * dInc) / (2 * sigmaPx * sigmaPx)) * Math.cos(p.k * xn - time * 2.2);
+            amp += Math.exp(-(dInc * dInc) / (2 * sigmaPx * sigmaPx)) * Math.cos(p.k * xn - time * 0.85);
             const dRefl = (xn - (2 * barrierNorm - p.x)) * W;
-            amp -= rAmp * Math.exp(-(dRefl * dRefl) / (2 * sigmaPx * sigmaPx)) * Math.cos(-p.k * xn - time * 2.2);
+            amp -= rAmp * Math.exp(-(dRefl * dRefl) / (2 * sigmaPx * sigmaPx)) * Math.cos(-p.k * xn - time * 0.85);
           } else if (xn <= barrierNorm + bwNorm) {
             const local = (xn - barrierNorm) / bwNorm;
             const dEdge = (barrierNorm - p.x) * W;
-            amp += Math.exp(-(dEdge * dEdge) / (2 * sigmaPx * sigmaPx)) * Math.exp(-local * 1.9 * v0) * Math.cos(p.k * barrierNorm - time * 2.2);
+            amp += Math.exp(-(dEdge * dEdge) / (2 * sigmaPx * sigmaPx)) * Math.exp(-local * 1.9 * v0) * Math.cos(p.k * barrierNorm - time * 0.85);
           } else {
             const dTrans = (xn - p.x) * W;
-            amp += tAmp * Math.exp(-(dTrans * dTrans) / (2 * sigmaPx * sigmaPx)) * Math.cos(p.k * xn - time * 2.2);
+            amp += tAmp * Math.exp(-(dTrans * dTrans) / (2 * sigmaPx * sigmaPx)) * Math.cos(p.k * xn - time * 0.85);
           }
-          const y = centerY - amp * (H * 0.21) * gain;
+          const y = centerY - amp * (H * 0.13) * gain;
           pts.push([x, y]);
         }
 
@@ -350,19 +350,19 @@
           ctx.quadraticCurveTo(pts[j][0], pts[j][1], xc, yc);
         }
         ctx.strokeStyle = wg;
-        ctx.lineWidth = 6;
-        ctx.globalAlpha = light ? 0.14 : 0.20;
+        ctx.lineWidth = 5;
+        ctx.globalAlpha = light ? 0.10 : 0.15;
         ctx.stroke();
 
         // Crisp hairline primary ribbon
-        ctx.lineWidth = 1.6;
-        ctx.globalAlpha = light ? 0.75 : 0.88;
+        ctx.lineWidth = 1.4;
+        ctx.globalAlpha = light ? 0.62 : 0.74;
         ctx.stroke();
         ctx.restore();
 
         if (p.x > 1.32) {
           packets.splice(i, 1);
-          if (packets.length === 0) packets.push({ x: 0.04, age: 0, sigma: 0.075, k: 16 });
+          if (packets.length === 0) packets.push({ x: 0.02, age: 0, sigma: 0.105, k: 9 });
         }
       }
     }
@@ -491,7 +491,7 @@
       // scrolling scrubs the field: the animation clock advances with the scroll
       // position, so the interference pattern moves while the page moves
       setScroll: function (p) {
-        time += (p - scrollP) * 6.0;
+        if (mode !== 'tunneling') time += (p - scrollP) * 6.0;
         scrollP = p;
       },
       destroy: function () {
