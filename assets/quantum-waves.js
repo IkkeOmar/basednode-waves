@@ -31,11 +31,14 @@
     const bBase = 252 * (1 - pBias) + 248 * pBias;
     const glow = Math.pow(g, 1.35);
     if (isLight()) {
-      const a = Math.min(0.62, glow * 0.56);
+      const rL = 91 * (1 - pBias) + 2 * pBias;
+      const gL = 61 * (1 - pBias) + 132 * pBias;
+      const bL = 240 * (1 - pBias) + 199 * pBias;
+      const a = Math.min(0.88, Math.pow(g, 1.05) * 0.86);
       return [
-        Math.max(0, Math.round(LBG_R + (rBase - LBG_R) * a)),
-        Math.max(0, Math.round(LBG_G + (gBase - LBG_G) * a)),
-        Math.max(0, Math.round(LBG_B + (bBase - LBG_B) * a))
+        Math.max(0, Math.round(LBG_R + (rL - LBG_R) * a)),
+        Math.max(0, Math.round(LBG_G + (gL - LBG_G) * a)),
+        Math.max(0, Math.round(LBG_B + (bL - LBG_B) * a))
       ];
     }
     const core = Math.pow(g, 3.0) * 180;
@@ -174,8 +177,8 @@
           const intensity = Math.min(1, amp * amp * 1.55) * gain;
           const m = Math.max(0, Math.min(1, mix + (r1 - r2) * 0.018));
           if (isLight()) {
-            const a = Math.min(0.55, intensity * 0.52);
-            const rB = 104 + (2 - 104) * m, gB = 70 + (132 - 70) * m, bB = 240 + (199 - 240) * m;
+            const a = Math.min(0.86, intensity * 0.85);
+            const rB = 91 + (2 - 91) * m, gB = 61 + (132 - 61) * m, bB = 240 + (199 - 240) * m;
             fieldData[idx++] = Math.round(LBG_R + (rB - LBG_R) * a);
             fieldData[idx++] = Math.round(LBG_G + (gB - LBG_G) * a);
             fieldData[idx++] = Math.round(LBG_B + (bB - LBG_B) * a);
@@ -372,11 +375,11 @@
       }
       ctx.strokeStyle = wg;
       ctx.lineWidth = 5;
-      ctx.globalAlpha = light ? 0.10 : 0.15;
+      ctx.globalAlpha = light ? 0.20 : 0.15;
       ctx.stroke();
 
       ctx.lineWidth = 1.4;
-      ctx.globalAlpha = light ? 0.62 : 0.74;
+      ctx.globalAlpha = light ? 0.88 : 0.74;
       ctx.stroke();
       ctx.restore();
     }

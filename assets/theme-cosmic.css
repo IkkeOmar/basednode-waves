@@ -1861,3 +1861,14 @@ html.is-motion-off *::after {
     padding: 2px 15px;
   }
 }
+
+/* === LIGHT MODE WAVE VISIBILITY BOOST === */
+[data-theme="light"] .hero canvas[data-quantum-wave] {
+  opacity: 0.68 !important;
+}
+[data-theme="light"] .wave-divider canvas[data-quantum-wave] {
+  opacity: 0.44 !important;
+}
+[data-theme="light"] #faq canvas[data-quantum-wave] {
+  opacity: 0.28 !important;
+}
